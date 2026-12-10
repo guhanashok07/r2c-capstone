@@ -1,0 +1,2114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper2Code Workspace · Paper map</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF;color:#0B0B0B;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#3D7300}a:hover{color:#2E5700}
+*{box-sizing:border-box}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+.app{display:flex;flex-direction:column;height:100vh;min-height:760px}
+.bar{height:56px;flex:none;display:flex;align-items:center;gap:20px;padding:0 20px;border-bottom:1px solid #0B0B0B;background:#FFFFFF}
+.brand{font-weight:900;font-size:20px;letter-spacing:-0.02em}
+.crumbs{flex:1;min-width:0;font-size:13px;color:#5F5F5F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs b{color:#0B0B0B}
+.qbtn{display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1.5px solid #0B0B0B;min-height:40px;padding:0 14px;font-size:13px;font-weight:700}
+.qbtn:hover{background:#F5FFE6}
+.qmeta{font-size:11.5px;font-weight:500;color:#5F5F5F}
+.panes{flex:1;display:flex;min-height:0}
+.side{width:260px;flex:none;border-right:1px solid #0B0B0B;background:#F3F3F1;overflow:auto;display:flex;flex-direction:column}
+.center{flex:1;min-width:0;display:flex;flex-direction:column;background:#FAFAF8;min-height:0}
+.chat{width:370px;flex:none;border-left:1px solid #0B0B0B;background:#FFFFFF;display:flex;flex-direction:column;min-height:0}
+.cap{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#5F5F5F;text-transform:uppercase}
+.side-h{display:flex;justify-content:space-between;align-items:center;padding:18px 16px 12px}
+.up-btn{background:#0B0B0B;color:#FFFFFF;border:0;min-height:36px;padding:0 12px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.proj{border-top:1px solid #D4D4D4;padding:14px 16px}
+.proj-t{font-weight:700;font-size:14px;line-height:1.4}
+.proj-m{font-size:12px;color:#5F5F5F;margin-top:3px}
+.items{display:grid;gap:2px;margin-top:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;padding:0 10px;font-size:13px;background:transparent;border:0;text-align:left;width:100%}
+.item.on{background:#FFFFFF;outline:1px solid #0B0B0B;font-weight:700}
+.st{font-size:11px;color:#5F5F5F;font-weight:500;white-space:nowrap}
+.st.hot{color:#3D7300;font-weight:700}
+.brand-b{background:transparent;border:0;padding:0 4px;min-height:40px}
+.brand-b:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs{display:flex;align-items:center;gap:8px}
+.crb{background:transparent;border:0;padding:0;font-size:13px;color:#5F5F5F;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.crb:hover{color:#0B0B0B;text-decoration:underline;text-underline-offset:3px}
+.sep{color:#BDBDBD}
+.allp{font-weight:700;color:#0B0B0B;font-size:12.5px}
+.x-btn.sm{width:36px;height:36px}
+.side.mini{width:56px}
+.rail{display:grid;gap:6px;padding:12px 8px;justify-items:center}
+.rb{width:40px;height:40px;background:#FFFFFF;border:1px solid #BDBDBD;display:flex;align-items:center;justify-content:center;padding:0;font-size:13px;font-weight:800}
+.rb:hover{border-color:#0B0B0B}
+.rb-needs{background:#C6FF3D;border:1.5px solid #0B0B0B}
+.pp-row{display:flex;align-items:center;gap:6px;min-width:0}
+.pchev.sm{color:#5F5F5F;flex:none}
+.ps.ind{padding-left:16px}
+.plist{padding:6px 12px 12px;display:grid;gap:2px}
+.pgrp-h{width:100%;background:transparent;border:0;display:flex;justify-content:space-between;align-items:center;padding:6px 4px;font-size:12px;font-weight:800;min-height:36px;text-align:left}
+.pg-n{display:flex;align-items:center;gap:6px}
+.pchev{display:inline-flex;transition:transform .15s}
+.pchev.open{transform:rotate(90deg)}
+.pg-hint{display:flex;align-items:center;gap:6px;font-size:11.5px;padding:0 4px 6px 24px;color:#0B0B0B}
+.home{flex:1;overflow:auto;background:#FAFAF8;min-height:0}
+.home-in{max-width:1180px;margin:0 auto;padding:36px 32px 80px}
+.home-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:20px;border-bottom:3px solid #0B0B0B}
+.home-h h1{margin:6px 0 4px;font-size:48px;font-weight:900;letter-spacing:-0.04em;line-height:1}
+.home-h p{margin:0;font-size:14px;color:#5F5F5F}
+.hh-a{display:flex;gap:8px;flex-wrap:wrap}
+.needs-row{margin-top:24px;display:grid;gap:10px}
+.nd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.nd-card{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:start;text-align:left;background:#FFFFFF;border:1.5px solid #0B0B0B;padding:14px 16px;min-height:64px;font-size:13px;line-height:1.45}
+.nd-card:hover{background:#F5FFE6}
+.nd-card b{display:block}
+.nd-card .go{font-weight:700;font-size:12.5px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fc{font-weight:500;opacity:.75}
+.srch input{border:1px solid #BDBDBD;background:#FFFFFF;min-height:40px;padding:0 12px;font-size:13px;width:260px}
+.srch input:focus{outline:2px solid #0B0B0B;outline-offset:0}
+.hg{margin-top:28px}
+.hg-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1.5px solid #0B0B0B}
+.hg-h b{font-size:17px}
+.hg-h span{font-size:12.5px;color:#5F5F5F}
+.htab-wrap{overflow-x:auto}
+.htab{width:100%;border-collapse:collapse;font-size:13.5px;background:#FFFFFF;min-width:820px}
+.htab th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#5F5F5F;font-weight:500;padding:10px 12px;border-bottom:1px solid #D4D4D4}
+.htab td{padding:12px;border-bottom:1px solid #E3E3E3;vertical-align:middle}
+.htab tr.cur td{background:#F5FFE6}
+.plink{background:transparent;border:0;padding:0;font-weight:700;font-size:14px;text-align:left;min-height:32px;text-decoration:underline;text-decoration-color:#BDBDBD;text-underline-offset:3px}
+.plink:hover{text-decoration-color:#0B0B0B}
+.lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;border:1px solid rgba(0,0,0,.25);vertical-align:-1px}
+.muted{color:#5F5F5F}
+.empty{font-size:13px;color:#5F5F5F;padding:12px 0;margin:0}
+.scope{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 20px;background:#F3F3F1;border-bottom:1px solid #D4D4D4;font-size:12.5px;line-height:1.5}
+.sc-i b{font-weight:800;margin-right:6px}
+.scope .lk{margin-left:auto}
+.rv-scope{border:1px solid #D4D4D4;margin-bottom:16px;padding:12px 16px}
+.done-card .card-h{border-bottom:1px solid #D4D4D4}
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 20px 14px;font-size:13px;color:#262626;align-items:center}
+.sum-i{display:inline-flex;align-items:center;gap:6px}
+.yes.sm{font-size:12px;padding:2px 8px 2px 5px;gap:5px}
+.yes.sm .gl{width:9px;height:9px;box-shadow:none;border-width:1.5px}
+.plan-card{border-style:dashed}
+.plan-b{padding:16px 20px 22px;display:grid;gap:14px}
+.plan-b p{margin:0;font-size:13.5px;color:#3D3D3D;line-height:1.55}
+.skel{display:grid;gap:10px}
+.skel span{display:block;height:12px;background:linear-gradient(90deg,#EFEFEC 0%,#F8F8F6 50%,#EFEFEC 100%);background-size:200% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.skel span{animation:none}}
+.plan-card.ready{border-style:solid}
+.pl-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #D4D4D4}
+.pl-k{padding:14px 18px;border-right:1px solid #D4D4D4;display:grid;gap:4px}
+.pl-k:last-child{border-right:0}
+.pl-k b{font-size:24px;font-weight:900;letter-spacing:-0.02em;line-height:1.1}
+.pl-k span:last-child{font-size:12px;color:#5F5F5F;line-height:1.35}
+.pl-k.hl{background:#F5FFE6}
+.pl-bar{display:flex;gap:2px;margin:16px 20px 4px;height:22px}
+.pb{display:flex;align-items:center;justify-content:center;background:#D4D4D4;min-width:22px}
+.pb i{font-style:normal;font-size:10.5px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.pb.smoke{background:#C6FF3D}
+.pb.long{background:#BDBDBD}
+.pb.skip{background:repeating-linear-gradient(135deg,#EFEFEC 0 5px,#FFFFFF 5px 10px)}
+.pl-bar-l{display:flex;justify-content:space-between;margin:0 20px 6px;font-size:11px;color:#5F5F5F}
+.sm-mk{color:#0B0B0B;font-weight:700;margin-left:9%;margin-right:auto}
+.steps{list-style:none;margin:6px 0 0;padding:0}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr) 120px;gap:14px;padding:14px 20px;border-top:1px solid #EBEBEB;align-items:start}
+.step.smoke{background:#F5FFE6}
+.step.active{box-shadow:inset 3px 0 0 #0B0B0B}
+.sn{width:26px;height:26px;border-radius:50%;border:1.5px solid #0B0B0B;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.sb{display:grid;gap:5px;min-width:0}
+.st-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st-h b{font-size:14.5px}
+.smk{font-size:10.5px;font-weight:800;background:#0B0B0B;color:#C6FF3D;padding:2px 7px;letter-spacing:.04em;text-transform:uppercase}
+.st-get,.st-uses{font-size:13px;line-height:1.5;color:#262626}
+.st-uses{color:#5F5F5F;font-size:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#5F5F5F;margin-right:8px}
+.pend{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;padding:1px 6px;background:#F3F3F1;border:1px solid #D4D4D4;color:#3D3D3D}
+.se{display:grid;gap:6px;justify-items:end;text-align:right}
+.se b{font-size:14px;font-family:'JetBrains Mono',monospace}
+.sst{font-size:11px;font-weight:700;padding:2px 8px}
+.sst.q{background:#F3F3F1;color:#3D3D3D}
+.sst.run{background:#0B0B0B;color:#FFFFFF}
+.sst.skip{background:#FFFFFF;color:#5F5F5F;border:1px dashed #BDBDBD}
+.pl-note{margin:0;padding:12px 20px;border-top:1px solid #EBEBEB;font-size:12.5px;color:#3D3D3D;line-height:1.55}
+@media (max-width:980px){.pl-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:30px minmax(0,1fr)}.se{grid-column:2;justify-items:start;text-align:left;grid-auto-flow:column;justify-content:start}}
+.dlink{font-size:12px;font-weight:700;justify-self:end;white-space:nowrap}
+.row-h:hover .dlink{text-decoration:underline}
+.dv-now{display:grid;gap:4px;padding:12px 14px;background:#F3F3F1}
+.dv-now .fv{font-size:15px}
+.dv-now .d{font-size:12px;color:#5F5F5F}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.sendchk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:12.5px;font-weight:700}
+.sendchk.big{margin:0;padding:10px 12px;background:#F5FFE6;border:1px solid #0B0B0B}
+.sendchk.big > span{flex:1 1 100%;font-size:13px}
+.lg-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #E3E3E3;font-size:13.5px;background:#FFFFFF}
+.lg-row b{display:block}
+.lg-row .d{font-size:12.5px;color:#5F5F5F;font-family:'JetBrains Mono',monospace}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:#0B0B0B;color:#FFFFFF;padding:10px 16px;display:flex;align-items:center;gap:14px;font-size:13px;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast .lk{min-height:32px}
+.needs{margin:0 12px 6px;padding:10px 12px;background:#FFFFFF;border:1.5px solid #0B0B0B;display:grid;gap:4px}
+.nd{display:grid;grid-template-columns:10px minmax(0,1fr);gap:8px;align-items:start;text-align:left;background:transparent;border:0;padding:6px 0;font-size:12.5px;line-height:1.35;min-height:36px}
+.nd b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd .d{color:#3D3D3D;font-size:12px}
+.nd:hover b{text-decoration:underline}
+.dot-hot{width:8px;height:8px;border-radius:50%;background:#C6FF3D;border:1.5px solid #0B0B0B;margin-top:4px}
+.pgrp{padding:14px 12px 4px}
+.pgrp-h{display:flex;justify-content:space-between;align-items:center;padding:0 4px 6px;font-size:12px;font-weight:800;letter-spacing:.01em}
+.pgrp-h .pc{font-weight:500;color:#5F5F5F}
+.pp{border-radius:0;margin-bottom:2px}
+.pp.cur{background:#FFFFFF;outline:1px solid #0B0B0B}
+.pp-h{width:100%;background:transparent;border:0;text-align:left;padding:8px 8px;display:grid;gap:3px;min-height:44px}
+.pp-h:hover{background:#ECECE9}
+.pp.cur .pp-h:hover{background:#FAFAF8}
+.pp-t{font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp.cur .pp-t{font-weight:800}
+.ps{font-size:11px;color:#5F5F5F;line-height:1.3}
+.ps.hot{color:#0B0B0B;font-weight:700}
+.ps.hot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#C6FF3D;border:1.5px solid #0B0B0B;margin-right:5px;vertical-align:0}
+.ps.run{color:#0B0B0B}
+.pp .items{margin:0;padding:0 6px 8px}
+.pp .item{min-height:32px;font-size:12.5px;padding:0 8px}
+.pp .item.on{background:#F5FFE6;outline:0;font-weight:700}
+.prop{border:1.5px solid #0B0B0B;background:#FFFFFF;padding:12px 14px;display:grid;gap:8px;font-size:13px;line-height:1.5}
+.prop .ph{font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5F5F5F}
+.prop .dv{font-family:'JetBrains Mono',monospace;font-size:12.5px;display:grid;gap:2px}
+.prop .old{text-decoration:line-through;color:#5F5F5F}
+.prop .new{font-weight:700}
+.prop .pa{display:flex;gap:6px}
+.prop .done{font-size:12.5px;background:#F5FFE6;padding:6px 8px}
+.tabs{flex:none;display:flex;padding:0 20px;border-bottom:1px solid #0B0B0B;background:#FFFFFF}
+.tab{background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px;padding:0 16px;font-size:13px;font-weight:600;color:#5F5F5F;display:flex;align-items:center;gap:8px}
+.tab.on{border-bottom-color:#0B0B0B;color:#0B0B0B}
+.tcnt{font-size:11px;background:#C6FF3D;color:#0B0B0B;padding:2px 6px;font-weight:700}
+.scroll{flex:1;overflow:auto;min-height:0}
+.stream{max-width:860px;margin:0 auto;padding:28px 28px 80px;display:grid;gap:16px}
+.mini{background:#FFFFFF;border:1px solid #D4D4D4;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-size:13px}
+.ok{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#0B0B0B;color:#FFFFFF;font-size:11px;flex:none}
+.card{background:#FFFFFF;border:1.5px solid #0B0B0B}
+.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #0B0B0B}
+.card-t{font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;background:#C6FF3D;color:#0B0B0B}
+.badge.done{background:#0B0B0B;color:#FFFFFF}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px 8px}
+.sec.top{border-top:1px solid #0B0B0B}
+.lk{background:transparent;border:0;padding:0;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #D4D4D4;border-bottom:1px solid #D4D4D4}
+.tier{background:#FFFFFF;border:0;border-right:1px solid #D4D4D4;padding:16px 18px 14px;display:grid;gap:6px;align-content:start;position:relative;text-align:left}
+.tier:hover{background:#FAFAF8}
+.tier:last-child{border-right:0}
+.tn{font-size:36px;font-weight:900;letter-spacing:-0.04em;line-height:1}
+.tl{font-size:12.5px;line-height:1.4;color:#3D3D3D}
+.ts{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5F5F5F;letter-spacing:.06em;text-transform:uppercase}
+.tg{font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.tier.act{background:#C6FF3D}
+.tier.act:hover{background:#B8F52A}
+.tier.act .tl,.tier.act .ts{color:#0B0B0B}
+.arrow{position:absolute;right:-9px;top:22px;width:16px;height:16px;background:#FFFFFF;border:1px solid #D4D4D4;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.sbar{display:flex;height:10px;margin:12px 20px 6px;gap:2px}
+.sbar span{display:block;height:100%}
+.sb-ok{background:#D4D4D4}
+.sb-lo{background:#F6E2A6}
+.sb-hi{background:#F08C4B}
+.sb-leg{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 20px 10px;font-size:11.5px;color:#3D3D3D}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.hrb{width:100%;background:#FFFFFF;border:0;border-top:1px solid #EBEBEB;text-align:left;display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.2fr) 52px;gap:12px;align-items:center;padding:8px 20px;font-size:13px;min-height:44px}
+.hrb:hover{background:#FAFAF8}
+.hrb:hover .pen{text-decoration:underline}
+.hi-name{font-weight:700}
+.hi-fill{color:#5F5F5F;font-size:12px;line-height:1.5}
+.fv{font-family:'JetBrains Mono',monospace;color:#0B0B0B}
+.pen{font-size:12px;font-weight:700;justify-self:end;display:flex;align-items:center;gap:4px}
+.vt{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.vt.tmp{background:#F3F3F1;color:#3D3D3D;border:1px solid #D4D4D4}
+.vt.you{background:#0B0B0B;color:#FFFFFF}
+.vt.conf{background:#3BB273;color:#0B0B0B}
+.vt.acc{background:#FFFFFF;color:#3D3D3D;border:1px solid #BDBDBD}
+.morel{padding:10px 20px;border-top:1px solid #EBEBEB;font-size:12.5px;color:#3D3D3D}
+.imp{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border:1.5px solid #0B0B0B;white-space:nowrap;line-height:1.3}
+.imp.High{background:#F08C4B;border-color:#F08C4B;color:#0B0B0B}
+.imp.Medium{background:#F2C94C;border-color:#F2C94C;color:#0B0B0B}
+.imp.Low{background:#E3E3E3;border-color:#E3E3E3;color:#3D3D3D}
+.imp.Same{background:#FFFFFF;border-color:#D4D4D4;color:#5F5F5F;font-weight:500}
+.imp.Info{background:#FFFFFF;border-color:#0B0B0B;color:#0B0B0B;font-weight:600}
+.dmini{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 58px;gap:0 12px;padding:0 20px 4px;font-size:13px;align-items:center}
+.dmini .h{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#5F5F5F;padding:6px 0;border-bottom:1px solid #0B0B0B}
+.dmini .c{padding:8px 0;border-bottom:1px solid #EBEBEB}
+.dmini .nm{font-weight:700}
+.dmini .vv{font-family:'JetBrains Mono',monospace;font-size:12px}
+.dmini .yv{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.seeall{padding:6px 20px 12px}
+.vmini{padding:0 20px 14px}
+.vmini .cl{font-size:12.5px;color:#3D3D3D;margin:0 0 6px;line-height:1.5}
+.vax{position:relative;height:120px;margin:8px 0 0}
+.vline{position:absolute;left:0;right:0;top:64px;height:2px;background:#0B0B0B}
+.vtick{position:absolute;top:60px;width:1px;height:10px;background:#0B0B0B}
+.vtl{position:absolute;top:74px;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:11px;color:#5F5F5F}
+.vband{position:absolute;top:38px;height:26px;background:#CFC8FF}
+.vband.wide{background:repeating-linear-gradient(135deg,#ECE9FF 0 6px,#FFFFFF 6px 12px);border:1px dashed #9A8FE0;top:30px;height:34px}
+.vpaper{position:absolute;top:10px;bottom:46px;width:3px;background:#0B0B0B;transform:translateX(-50%)}
+.vpl{position:absolute;top:-8px;transform:translateX(-50%);font-size:12px;font-weight:800;white-space:nowrap;background:#C6FF3D;padding:1px 6px}
+.vbl{position:absolute;top:94px;transform:translateX(-50%);font-size:11.5px;color:#3D3D3D;white-space:nowrap}
+.vmini .vax{height:76px}
+.vmini .vline{top:44px}
+.vmini .vtick{top:40px}
+.vmini .vtl{top:52px;font-size:10px}
+.vmini .vband{top:24px;height:20px}
+.vmini .vband.wide{top:18px;height:26px}
+.vmini .vpaper{top:6px;bottom:30px}
+.vmini .vpl{top:-10px;font-size:11px}
+.vmini p.cap2{margin:2px 0 0;font-size:12.5px;color:#3D3D3D;line-height:1.5}
+.concl{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);border-top:1.5px solid #0B0B0B}
+.ck{padding:16px 20px;display:grid;gap:10px;align-content:start;min-width:0}
+.ck + .ck{border-left:1px solid #0B0B0B}
+.ck-v{font-size:22px;font-weight:900;letter-spacing:-0.02em;line-height:1.1}
+.go-v{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.yes{display:inline-flex;align-items:center;gap:8px;background:#3BB273;color:#0B0B0B;padding:4px 12px 4px 8px;border-radius:999px;font-size:18px}
+.gl{width:14px;height:14px;border-radius:50%;background:#C8F7D6;border:2px solid #0B0B0B;box-shadow:0 0 0 3px rgba(59,178,115,.35)}
+.go-sub{font-size:15px;font-weight:700;letter-spacing:0}
+.pr{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px;line-height:1.4}
+.pr .d{color:#5F5F5F}
+.ic{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;background:#0B0B0B;color:#FFFFFF}
+.sld{position:relative;height:30px;margin:4px 0 4px}
+.sld-track{position:absolute;left:0;right:0;top:50%;height:10px;transform:translateY(-50%);border-radius:999px;background:linear-gradient(90deg,#E5484D 0%,#F08C4B 30%,#F2C94C 50%,#A8DB5C 70%,#3BB273 100%)}
+.sld-tick{position:absolute;top:50%;width:2px;height:10px;background:rgba(255,255,255,.75);transform:translate(-50%,-50%)}
+.sld-knob{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:3px solid #0B0B0B;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .25s}
+.sld-ghost{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;border:2px dashed #0B0B0B;background:rgba(255,255,255,.55);transform:translate(-50%,-50%)}
+.sld.big{height:44px}
+.sld.big .sld-track,.sld.big .sld-tick{height:14px}
+.sld.big .sld-knob{width:34px;height:34px}
+.sld.big .sld-ghost{width:28px;height:28px}
+.sld-lab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.sld-lab span{font-size:10.5px;color:#5F5F5F;text-align:center;line-height:1.25}
+.sld-lab span.cur{color:#0B0B0B;font-weight:700}
+.sld.big + .sld-lab span{font-size:12px}
+.dots-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:#5F5F5F;margin-top:6px}
+.dl{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2.5px solid #0B0B0B;background:#FFFFFF}
+.dl.p{border:1.5px dashed #5F5F5F}
+.why{display:grid;gap:6px;margin-top:2px}
+.why-h{font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5F5F5F}
+.wr{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:12.5px;line-height:1.4;padding:5px 0;border-top:1px solid #EBEBEB}
+.wr .src{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5F5F5F;text-transform:uppercase;letter-spacing:.04em}
+.wr .imp{justify-self:end}
+.card-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1.5px solid #0B0B0B}
+.linkbtn{background:transparent;border:0;padding:0;min-height:44px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.warn-t{font-size:12.5px;color:#3D3D3D}
+.primary{display:inline-flex;align-items:center;justify-content:center;background:#0B0B0B;color:#FFFFFF;border:0;min-height:44px;padding:0 18px;font-weight:700;font-size:14px;text-decoration:none}
+a.primary:hover{color:#FFFFFF;background:#262626}
+.primary:disabled{background:#BDBDBD;color:#3D3D3D}
+.ghost{background:#FFFFFF;border:1px solid #0B0B0B;min-height:40px;padding:0 14px;font-weight:600;font-size:13px}
+.gen{display:grid;gap:12px;padding:18px 20px}
+.track{height:6px;background:#E3E3E3}
+.track span{display:block;height:6px;width:12%;background:#0B0B0B}
+.files{display:grid;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5F5F5F}
+.files span{display:flex;gap:16px}
+.files i{font-style:normal;color:#0B0B0B;min-width:180px}
+.rv{max-width:980px;margin:0 auto;padding:28px 28px 80px}
+.rv-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:18px}
+.rv-h h1{margin:6px 0 0;font-size:40px;font-weight:900;letter-spacing:-0.04em;line-height:1}
+.rv-meta{font-family:'JetBrains Mono',monospace;font-size:12.5px !important;color:#5F5F5F !important}
+.rv-sub{margin:8px 0 0;font-size:14px;color:#3D3D3D;line-height:1.55;max-width:640px}
+.box{border:1.5px solid #0B0B0B;background:#FFFFFF}
+.rv-concl{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr)}
+.rv-concl .ck{padding:22px 24px}
+.part{margin-top:44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:12px;border-bottom:3px solid #0B0B0B}
+.part h2{margin:4px 0 0;font-size:30px;font-weight:900;letter-spacing:-0.03em}
+.part p{margin:6px 0 0;font-size:13.5px;color:#3D3D3D;line-height:1.55;max-width:640px}
+.pnum{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0B0B0B;color:#FFFFFF;font-size:13px;font-weight:800;margin-right:10px;vertical-align:4px}
+.lvl-n{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#5F5F5F;text-transform:uppercase}
+.verdict-pill{font-size:13px;font-weight:700;padding:6px 10px;border:1.5px solid #0B0B0B}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:24px 12px 10px;border-bottom:1px solid #0B0B0B}
+.sub b{font-size:16px}
+.sub span{font-size:12.5px;color:#5F5F5F}
+.toggle{background:transparent;border:0;padding:0;min-height:36px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.stage{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #E3E3E3;align-items:start}
+.stage-n{font-weight:700;font-size:13px;padding-top:6px}
+.stage-n span{display:block;font-weight:400;color:#5F5F5F;font-size:12px;margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;padding:5px 10px;border:1px solid #D4D4D4;background:#FFFFFF;color:#3D3D3D;line-height:1.3}
+.pill.lo{background:#FBF0CF;border-color:#F2C94C;color:#0B0B0B}
+.pill.hi{background:#F08C4B;border-color:#F08C4B;color:#0B0B0B;font-weight:700}
+.row{border-bottom:1px solid #E3E3E3;padding:14px 12px;background:#FFFFFF}
+.row.row-sel{background:#F6F5FF}
+.row-h{width:100%;background:transparent;border:0;padding:0;text-align:left;display:grid;grid-template-columns:32px minmax(0,1.3fr) minmax(0,1.1fr) 72px;gap:14px;align-items:center;min-height:44px}
+.rnum{font-family:'JetBrains Mono',monospace;font-size:12px;color:#5F5F5F}
+.rname{font-weight:700;font-size:15px;line-height:1.35;display:block}
+.status{display:block;font-size:12px;color:#5F5F5F;margin-top:3px}
+.status.warn{color:#9A3412;font-weight:700}
+.fill{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.4}
+.fill .k{display:block;font-family:'Archivo',sans-serif;font-size:11px;color:#5F5F5F;margin-bottom:2px}
+.fill .srcl{display:block;font-family:'Archivo',sans-serif;font-size:11.5px;color:#5F5F5F;margin-top:3px}
+.chev{display:flex;justify-content:center;transition:transform .15s}
+.chev.up{transform:rotate(180deg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0 46px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #0B0B0B;min-height:36px;padding:0 12px;font-size:12px;font-weight:500;white-space:nowrap;color:#0B0B0B;text-decoration:none}
+.chip:hover{background:#F3F3F1;color:#0B0B0B}
+.chip.on{background:#0B0B0B;color:#FFFFFF}
+.chip.ask{border-color:#0B0B0B}
+.chip.ask.on{background:#C6FF3D;color:#0B0B0B;font-weight:700;border-color:#C6FF3D}
+.chip.edit{font-weight:700}
+.qs{font-size:11px;font-weight:700;padding:3px 8px;white-space:nowrap}
+.qs.draft{background:#F3F3F1;color:#3D3D3D;border:1px solid #D4D4D4}
+.qs.sent{background:#0B0B0B;color:#FFFFFF}
+.qs.applied{background:#3BB273;color:#0B0B0B}
+.q{margin:10px 0 0 46px;font-size:13px;line-height:1.55;padding:10px 12px;background:#F5FFE6}
+.q b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#3D7300;display:block;margin-bottom:2px}
+.detail{margin:10px 0 2px 46px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:14px;background:#F3F3F1}
+.dt{font-size:11px;color:#5F5F5F;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+.dd{font-size:13px;line-height:1.55}
+.code{font-family:'JetBrains Mono',monospace;font-size:12px}
+.dtab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px;background:#FFFFFF}
+.dtab th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5F5F5F;font-weight:500;padding:12px 10px 8px;border-bottom:1px solid #0B0B0B}
+.dtab td{padding:14px 10px;border-bottom:1px solid #E3E3E3;vertical-align:top;line-height:1.5}
+.dtab .nm{font-weight:700}
+.dtab .vv{font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.dtab td.yv{font-weight:700}
+.dtab .note{font-size:12px;color:#5F5F5F;margin-top:4px}
+.dtab tr.same td{color:#5F5F5F}
+.dtab tr.same td.yv{font-weight:500}
+.dtab .chips{margin:8px 0 0}
+.same-wrap{padding:12px 10px;border-bottom:1px solid #E3E3E3}
+.claims{display:grid;gap:8px;margin-top:16px}
+.claim{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #D4D4D4;background:#FFFFFF;padding:12px 14px}
+.claim.on{border:2px solid #0B0B0B;padding:11px 13px}
+.claim .cn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.claim .ct{font-size:13.5px;line-height:1.45}
+.claim .ct span{display:block;font-size:12px;color:#5F5F5F;margin-top:2px}
+.claim .cs{font-size:11px;font-weight:700;padding:3px 8px;background:#E3E3E3;white-space:nowrap}
+.claim.on .cs{background:#C6FF3D}
+.vbox{border:1.5px solid #0B0B0B;background:#FFFFFF;padding:22px 24px;margin-top:18px}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;color:#3D3D3D;margin-top:8px}
+.vsw{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.vnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid #E3E3E3}
+.vnotes b{display:block;font-size:13px;margin-bottom:4px}
+.vnotes span{font-size:12.5px;color:#3D3D3D;line-height:1.55}
+.raise{margin-top:12px;padding-top:12px;border-top:1px dashed #BDBDBD;font-size:12.5px;line-height:1.6;color:#262626}
+.raise b{display:block;font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5F5F5F;font-weight:500;margin-bottom:2px}
+.rv-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:18px;border-top:2px solid #0B0B0B}
+.chat-h{padding:16px 18px;border-bottom:1px solid #0B0B0B;display:flex;justify-content:space-between;align-items:center}
+.chat-b{flex:1;overflow:auto;padding:18px;display:grid;gap:14px;align-content:start}
+.msg{font-size:13.5px;line-height:1.65}
+.msg .who{font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:4px;color:#5F5F5F;text-transform:uppercase}
+.msg.me{background:#F3F3F1;padding:10px 14px;justify-self:end;max-width:85%}
+.ref{font-family:'JetBrains Mono',monospace;font-size:12px;background:#F08C4B;padding:1px 5px}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
+.sug{background:#FFFFFF;border:1px solid #BDBDBD;min-height:36px;padding:0 12px;font-size:12px;text-align:left}
+.sug:hover{border-color:#0B0B0B}
+.composer{border-top:1px solid #0B0B0B;padding:12px 14px;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;min-height:44px;max-height:120px;resize:none;border:1px solid #BDBDBD;padding:10px 12px;font-size:13px;background:#FFFFFF}
+.send{width:44px;height:44px;background:#0B0B0B;color:#FFFFFF;border:0;display:flex;align-items:center;justify-content:center;padding:0}
+.sr{position:absolute;left:-9999px}
+.scrim{position:fixed;inset:0;background:rgba(11,11,11,.45);z-index:20;border:0;width:100%;padding:0}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;background:#FFFFFF;border:2px solid #0B0B0B;z-index:21;display:grid}
+.m-h{padding:20px 22px 14px;border-bottom:1px solid #D4D4D4;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.m-h h3{margin:6px 0 4px;font-size:20px;font-weight:800;letter-spacing:-0.01em}
+.m-h p{margin:0;font-size:12.5px;color:#5F5F5F;line-height:1.5}
+.m-b{padding:16px 22px;display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;text-align:left;background:#FFFFFF;border:1px solid #BDBDBD;padding:12px 14px;min-height:44px;width:100%}
+.opt:hover{border-color:#0B0B0B}
+.opt.on{border:2px solid #0B0B0B;padding:11px 13px;background:#FAFAF8}
+.radio{width:16px;height:16px;border-radius:50%;border:2px solid #0B0B0B;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.radio i{width:8px;height:8px;border-radius:50%;background:#0B0B0B;display:block}
+.opt-t{font-size:13.5px;font-weight:700;display:block}
+.opt-t .fv{font-weight:500}
+.opt-d{font-size:12px;color:#5F5F5F;line-height:1.45;display:block;margin-top:3px}
+.fld{display:grid;gap:4px;font-size:12px;font-weight:700}
+.fld input,.qta,.rep{border:1px solid #BDBDBD;background:#FFFFFF;padding:9px 11px;font-size:13px;font-weight:400;min-height:40px;width:100%}
+.fld input:focus,.qta:focus,.rep:focus{outline:2px solid #0B0B0B;outline-offset:0;border-color:#0B0B0B}
+.fld span{font-weight:400;color:#5F5F5F}
+.custom{display:grid;gap:10px;padding:12px 14px;background:#F3F3F1}
+.ed-note{margin:0;font-size:12.5px;line-height:1.55;color:#262626;padding:10px 12px;border-left:3px solid #0B0B0B;background:#FAFAF8}
+.cbx{display:flex;gap:10px;align-items:center;font-size:13px;min-height:36px}
+.cbx input{width:18px;height:18px;accent-color:#0B0B0B}
+.m-f{padding:14px 22px;border-top:1px solid #D4D4D4;display:flex;justify-content:flex-end;gap:10px}
+.x-btn{background:#FFFFFF;border:1px solid #BDBDBD;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#FFFFFF;z-index:21;display:flex;flex-direction:column;border-left:2px solid #0B0B0B}
+.dr-h{padding:20px 22px;border-bottom:1px solid #0B0B0B;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dr-h h2{margin:6px 0 4px;font-size:22px;font-weight:900;letter-spacing:-0.02em}
+.dr-h p{margin:0;font-size:12.5px;color:#5F5F5F;line-height:1.5}
+.counts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dr-b{flex:1;overflow:auto;padding:8px 22px 22px;display:grid;gap:0;align-content:start}
+.qi{padding:16px 0;border-bottom:1px solid #E3E3E3;display:grid;gap:8px}
+.qi-h{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px}
+.qta{min-height:76px;resize:vertical;line-height:1.5}
+.qtx{margin:0;font-size:13px;line-height:1.55}
+.qi-a{font-size:12px;color:#5F5F5F}
+.qi-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.reply{display:grid;gap:8px;padding:12px;background:#F3F3F1}
+.rep{min-height:60px;resize:vertical;line-height:1.5}
+.applied{font-size:12.5px;padding:8px 10px;background:#EAF7EF;line-height:1.5}
+.dr-f{padding:14px 22px;border-top:1.5px solid #0B0B0B;display:grid;gap:10px}
+.dr-f-row{display:flex;gap:8px;flex-wrap:wrap}
+.dr-f-row > *{flex:1}
+.fnote{font-size:12px;color:#5F5F5F}
+@media (max-width:980px){
+.app{height:auto}
+.panes{flex-direction:column}
+.side,.chat{width:100%;border:0;border-bottom:1px solid #0B0B0B}
+.chat{height:560px}
+.center{min-height:auto}
+.scroll{overflow:visible}
+.stream,.rv{padding:16px 16px 48px}
+.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tier{border-bottom:1px solid #D4D4D4}
+.arrow{display:none}
+.concl,.rv-concl,.vnotes{grid-template-columns:minmax(0,1fr)}
+.ck + .ck{border-left:0;border-top:1px solid #0B0B0B}
+.hrb{grid-template-columns:28px minmax(0,1fr) 44px}
+.hrb .hi-fill{grid-column:2 / -1;grid-row:2}
+.dmini{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.dmini .c:nth-child(4n),.dmini .h:nth-child(4n){display:none}
+.stage{grid-template-columns:minmax(0,1fr)}
+.row-h{grid-template-columns:28px minmax(0,1fr)}
+.row-h .fill{grid-column:2}
+.row-h .dlink{display:none}
+.dg{grid-template-columns:minmax(0,1fr)}
+.chips,.detail,.q{margin-left:0}
+.detail{grid-template-columns:minmax(0,1fr)}
+.dtab th:nth-child(4),.dtab td:nth-child(4){display:none}
+.qmeta{display:none}
+}
+.tab:disabled{color:#8A8A8A;cursor:not-allowed}
+.map{max-width:1080px;margin:0 auto;padding:28px 28px 64px}
+.map-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:18px}
+.map-h h1{margin:6px 0 0;font-size:40px;font-weight:900;letter-spacing:-0.04em;line-height:1}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);background:#F3F3F1}
+.bf{padding:16px 18px;border-right:1px solid #D4D4D4;display:grid;gap:6px;align-content:start}
+.bf:last-child{border-right:0}
+.bf p{margin:0;font-size:13.5px;line-height:1.5;color:#262626}
+.bf.vd-cell{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #0B0B0B}
+.bf .big{display:block;font-size:26px;font-weight:900;letter-spacing:-0.03em;line-height:1.1;color:#0B0B0B;font-family:'JetBrains Mono',monospace}
+.pp .item.stp{font-weight:800;font-size:12.5px;margin-top:6px;min-height:34px}
+.pp .item.stp:first-child{margin-top:0}
+.pp .item.sub{padding-left:22px;font-size:12.5px;min-height:32px}
+.pp .item.rec{margin-top:8px;border-top:1px solid #D4D4D4;padding-top:2px;font-weight:700;font-size:12.5px;min-height:36px}
+.pp .item.on{font-weight:800}
+.lg-box{overflow-x:auto}
+.lgr{display:grid;grid-template-columns:28px minmax(220px,1.8fr) 80px 170px 52px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #E3E3E3;font-size:13px;min-width:620px}
+.lgr:last-child{border-bottom:0}
+.lgh{padding-top:10px;padding-bottom:8px;border-bottom:1px solid #0B0B0B}
+.lg-sub{display:block;font-size:12px;color:#5F5F5F;margin-top:2px}
+.lg-st{font-size:12px;color:#262626}
+.phs{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;background:#F3F3F1;border:1px solid #D4D4D4;width:max-content}
+.hist{display:grid;grid-template-columns:110px 96px minmax(0,1fr);gap:12px;align-items:start;padding:12px 16px;border-bottom:1px solid #E3E3E3;font-size:13px;line-height:1.5}
+.hist:last-child{border-bottom:0}
+.bas{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;margin-left:8px;vertical-align:1px;border:1px solid #0B0B0B;background:#FFFFFF;color:#0B0B0B;white-space:nowrap}
+.bas.c{border-style:solid;border-color:#5F5F5F;color:#262626}
+.bas.k{border-style:dashed;border-color:#5F5F5F;color:#3D3D3D}
+.bas.g{background:#FFF4EC;border:1px dashed #C2571A;color:#8A3A0E}
+.bas.a{background:#3BB273;border-color:#3BB273;color:#0B0B0B}
+.prov{padding:10px 20px;background:#F3F3F1;border-bottom:1px solid #D4D4D4;font-size:12.5px;color:#262626}
+.hrb2{grid-template-columns:28px minmax(0,1fr) minmax(0,1.4fr) 76px}
+.ngap{margin:0 20px 16px;padding:14px 16px;border:1.5px solid #0B0B0B;background:#FFFFFF;display:grid;gap:6px;font-size:13px}
+.ngap-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.ngap-d{color:#3D3D3D;font-size:12.5px;line-height:1.5}
+.hist2{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #E3E3E3;font-size:13.5px;background:#FFFFFF}
+.hist2 b{display:block}
+.hist2 .d{font-size:12.5px;color:#5F5F5F;font-family:'JetBrains Mono',monospace}
+.row .phs{margin-left:8px}
+.empty-w{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.empty-c{max-width:520px;display:grid;gap:12px;justify-items:start}
+.empty-c h1{margin:0;font-size:40px;font-weight:900;letter-spacing:-0.04em;line-height:1}
+.empty-c p{margin:0;font-size:14px;line-height:1.55;color:#3D3D3D}
+.empty-c .skel{width:100%;margin-top:6px}
+.cst{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;width:max-content;max-width:100%}
+.cst.yes{background:#FFFFFF;border:1.5px solid #0B0B0B;color:#0B0B0B}
+.cst.no{background:#F3F3F1;border:1.5px dashed #8A8A8A;color:#3D3D3D;font-weight:600}
+.cst .ico{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#0B0B0B;color:#FFFFFF;font-size:10px;flex:none}
+.cst.no .ico{background:transparent;border:1.5px solid #8A8A8A;color:#5F5F5F}
+.needs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.mchip{font-size:11.5px;font-weight:700;padding:2px 8px;border:1px solid #0B0B0B;background:#FFFFFF}
+.mchip.miss{border-style:dashed;border-color:#8A8A8A;color:#5F5F5F;font-weight:600}
+.cl-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.cs{background:#FFFFFF;border:1px solid #D4D4D4;padding:10px 12px;display:grid;gap:6px;align-content:start}
+.cs.no{background:#F3F3F1}
+.cs-t{font-size:12.5px;line-height:1.35}
+.cs-t b{margin-right:4px}
+.mfor{font-size:11.5px;color:#3D3D3D}
+.adv{display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:0 16px;min-height:44px;font-size:13px;font-weight:700;width:100%;text-align:left;border-top:1px solid #E3E3E3}
+.adv:hover{background:#F3F3F1}
+.adv .muted{font-weight:500;font-size:12px}
+.wn.sup{background:#FFFFFF;box-shadow:inset 0 0 0 2px #0B0B0B}
+.wn.sup b{font-weight:900}
+.og.core{background:#0B0B0B;color:#C6FF3D;border:1.5px solid #0B0B0B}
+.whatnew{margin-top:12px;background:#F3F3F1;padding:12px 10px 10px}
+.ktx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;padding:0 8px 4px}
+.ktx-i{display:grid;gap:4px;align-content:start}
+.ktx-i b{font-size:14.5px;line-height:1.35;font-weight:900}
+.ktx-i p{margin:0;font-size:13px;line-height:1.5;color:#262626}
+.ktx-i .muted{font-size:12px}
+.mstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:12px}
+.gx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:4px;row-gap:6px}
+.gx-lab{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;gap:2px;padding:4px 10px 4px 0;min-width:0;transition:opacity .15s}
+.gx-lab b{font-size:14px;line-height:1.3;font-weight:900}
+.gx-lab span{font-size:12px;color:#3D3D3D}
+.gx-bar{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;border:0;padding:8px 12px;min-height:52px;transition:opacity .15s;min-width:0}
+.gx-bar::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:2px;background:#0B0B0B}
+.gx-bar.core{background:#C6FF3D;color:#0B0B0B}
+.gx-bar.sup{background:#FFFFFF;box-shadow:inset 0 0 0 2px #0B0B0B;color:#0B0B0B}
+.gx-bar:hover{outline:2px solid #0B0B0B;outline-offset:2px}
+.gx-bar.on{outline:3px solid #0B0B0B;outline-offset:2px}
+.gx-parts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;font-weight:700}
+.gx-more{font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gx-mod{border:0;text-align:left;cursor:pointer;background:#FFFFFF;padding:8px 10px;display:grid;gap:4px;align-content:start;min-width:0;transition:opacity .15s}
+.gx-mod:hover{outline:2px solid #0B0B0B;outline-offset:-2px}
+.gx-mod b{font-size:12.5px;line-height:1.25}
+.gx-mod.core{background:#C6FF3D}
+.gx-mod.new{box-shadow:inset 0 0 0 2px #0B0B0B}
+.gx-mod.reu,.gx-mod.mod{background:#FAFAF8;color:#3D3D3D}
+.gx-det{grid-column:1 / -1;background:#FFFFFF;padding:12px 16px;display:grid;gap:6px;font-size:13px;line-height:1.5}
+.gx-det p{margin:0}
+.gx-foot{font-size:11.5px;color:#5F5F5F;padding:8px 2px 0}
+.cm{display:grid;grid-template-columns:minmax(260px,1.7fr) repeat(6,minmax(0,1fr));gap:4px}
+.cm-corner{padding:4px 8px;align-self:end}
+.cm-mh{background:#FFFFFF;padding:8px 10px;display:grid;gap:4px;align-content:start;transition:opacity .15s;min-width:0}
+.cm-mh b{font-size:12.5px;line-height:1.25}
+.cm-mh.core{background:#C6FF3D}
+.cm-mh.new{box-shadow:inset 0 0 0 2px #0B0B0B}
+.cm-k{display:grid;gap:5px;align-content:start;text-align:left;border:0;padding:12px 14px;transition:opacity .15s;min-width:0}
+.cm-k p{margin:0;font-size:12.5px;line-height:1.45}
+.cm-k .ctr-n{font-size:14.5px}
+.cm-k.core{background:#C6FF3D}
+.cm-k.sup{background:#FFFFFF;box-shadow:inset 0 0 0 2px #0B0B0B}
+.cm-k.inh{background:transparent;cursor:default;color:#3D3D3D}
+.cm-k.core:hover,.cm-k.sup:hover{outline:2px solid #0B0B0B;outline-offset:2px}
+.cm-k.on{outline:3px solid #0B0B0B;outline-offset:2px}
+.cm-c{display:flex;align-items:stretch;transition:opacity .15s;min-width:0}
+.cm-c .fill{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 10px;font-size:12px;line-height:1.35;font-weight:700}
+.cm-c.core .fill{background:#C6FF3D;color:#0B0B0B}
+.cm-c.sup .fill{background:#FFFFFF;box-shadow:inset 0 0 0 2px #0B0B0B;color:#0B0B0B}
+.cm-c.inh .fill{background:#FFFFFF;color:#3D3D3D;font-weight:500}
+.cm-c.none{border-left:1px dashed #D4D4D4;border-right:1px dashed #D4D4D4;opacity:.6}
+.cm-c .mlab{display:none;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500}
+.dim{opacity:.3}
+.wn-h{padding:0 8px 8px !important}
+.ctr-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,0.8fr);gap:6px}
+.ctr{display:grid;gap:6px;align-content:start;text-align:left;border:0;padding:14px 16px;min-height:44px;transition:opacity .15s}
+.ctr p{margin:0;font-size:13px;line-height:1.45}
+.ctr-n{font-size:16px;font-weight:900;letter-spacing:-0.01em;line-height:1.3}
+.ctr-l{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:700}
+.ctr-l span{white-space:nowrap}
+.ctr.core{background:#C6FF3D;color:#0B0B0B}
+.ctr.sup{background:#FFFFFF;box-shadow:inset 0 0 0 2px #0B0B0B}
+.ctr.inh{background:transparent;color:#3D3D3D;cursor:default}
+.ctr.inh .ctr-n{font-size:14px;font-weight:700}
+.ctr.core:hover,.ctr.sup:hover{outline:2px solid #0B0B0B;outline-offset:2px}
+.ctr.on{outline:3px solid #0B0B0B;outline-offset:2px}
+.ctr.dim{opacity:.35}
+.ctr-hint{font-size:11.5px;color:#5F5F5F;padding:8px 8px 4px}
+.wn-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:12px 18px 0}
+.wn-sum{font-size:13px;color:#262626}
+.wn-row{display:grid;gap:6px;padding:4px 0 0}
+.wn{display:grid;gap:4px;align-content:start;padding:8px 12px;transition:opacity .15s;min-width:0}
+.wn b{font-size:13px;line-height:1.25}
+.wn-d{font-size:12px;color:#3D3D3D;line-height:1.4}
+.wn.reu b{font-weight:700;color:#3D3D3D}
+.wn.reu .wn-d{color:#5F5F5F}
+.wn.mod{background:#FFFFFF}
+.wn.isnew{background:#C6FF3D}
+.wn.isnew .mn{color:#0B0B0B}
+.wn.isnew b{font-weight:900}
+.wn.isnew .wn-d{font-size:13.5px;font-weight:700;color:#0B0B0B}
+.wn.isnew .og.core{font-size:11px}
+.wn.dim{opacity:.35}
+.seg-w{margin-top:28px;border-bottom:1.5px solid #0B0B0B}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-1.5px;max-width:100%}
+.seg button{background:#E3E3E0;border:1.5px solid #BDBDBD;border-bottom-color:#0B0B0B;min-height:48px;padding:0 18px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;color:#3D3D3D}
+.seg button:hover{background:#FFFFFF;border-color:#0B0B0B;color:#0B0B0B}
+.seg button.on,.seg button.on:hover{background:#F5FFE6;border:2px solid #0B0B0B;border-bottom-color:#F5FFE6;color:#0B0B0B;font-weight:800;cursor:default}
+.seg .sub{font-weight:600;font-size:11.5px;padding:2px 7px;background:#FFFFFF;color:#3D3D3D;border:1px solid #D4D4D4}
+.seg button.on .sub{border-color:#0B0B0B;color:#0B0B0B}
+.qs-row .chip:hover{background:#F3F3F1;border-color:#0B0B0B}
+.qs-row .chip.on,.qs-row .chip.on:hover{background:#0B0B0B;color:#FFFFFF;border-color:#0B0B0B;font-weight:700}
+.qs-row .chip.on::before,.mode button.on::before{content:"✓";font-weight:800;margin-right:6px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.verdict.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.vd{background:#FFFFFF;border:1px solid #D4D4D4;padding:12px 16px;display:grid;gap:6px;align-content:start}
+.vd p{margin:0;font-size:13.5px;line-height:1.5}
+.vd.risk{background:#FFF4EC;border-color:#F08C4B}
+.qs-row{display:flex;flex-wrap:wrap;gap:6px}
+.blk{margin-top:28px}
+.blk-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:1.5px solid #0B0B0B}
+.blk-h b{font-size:17px}
+.blk-h span{font-size:12.5px;color:#5F5F5F}
+.prem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pm{background:#FFFFFF;border:1px solid #D4D4D4;padding:14px 16px;display:grid;gap:8px;align-content:start;transition:opacity .15s}
+.pm.lit{border:2px solid #0B0B0B;background:#F5FFE6}
+.pm.dim{opacity:.4}
+.pm-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pid{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.pm p{margin:0;font-size:13.5px;line-height:1.5}
+.pm-src{font-size:12px;color:#5F5F5F;line-height:1.4}
+.ptag{font-size:10.5px;font-weight:800;padding:2px 7px;white-space:nowrap}
+.ptag.tested{background:#0B0B0B;color:#FFFFFF}
+.ptag.borrowed{background:#FFFFFF;color:#0B0B0B;border:1.5px solid #0B0B0B}
+.ptag.assumed{background:#F08C4B;color:#0B0B0B}
+.cl-list{display:grid;gap:10px;margin-top:12px}
+.clr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#FFFFFF;border:1.5px solid #0B0B0B}
+.clr.off{border-color:#BDBDBD}
+.clr.sel .cl-main{background:#F5FFE6}
+.clr.sel{box-shadow:0 0 0 2px #0B0B0B}
+.clr.sel .cl-t{font-weight:800}
+.cl-main{padding:14px 18px 16px;display:grid;gap:10px;align-content:start;border-right:1px solid #D4D4D4}
+.cl-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.cb{width:44px;height:44px;margin:-8px -6px -8px -12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cb input{width:18px;height:18px;accent-color:#0B0B0B;margin:0;cursor:pointer}
+.cb input:disabled{cursor:not-allowed}
+.cl-pick{background:transparent;border:0;padding:0;text-align:left;display:flex;gap:10px;align-items:flex-start;min-height:28px}
+.cl-pick:hover .cl-t{text-decoration:underline;text-underline-offset:3px}
+.cid{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:2px 6px;border:1.5px solid #0B0B0B;flex:none;margin-top:1px}
+.clr.sel .cid{background:#FFFFFF}
+.cl-t{font-size:15px;font-weight:700;line-height:1.4}
+.tgt{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:12.5px;color:#3D3D3D;padding-left:34px}
+.tgt .num{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:#0B0B0B}
+.rests{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;padding-left:34px}
+.rests .k{margin-right:2px}
+.rchip{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border:1px solid #0B0B0B;background:#FFFFFF}
+.rchip.risk{background:#F08C4B;border-color:#F08C4B}
+.cl-off{font-size:12.5px;background:#F3F3F1;padding:8px 10px;line-height:1.45;margin-left:34px}
+.cl-ev{padding:14px 18px 16px;display:grid;gap:10px;align-content:start;background:#FAFAF8}
+.str{display:flex;align-items:center;gap:10px}
+.str b{font-size:14px}
+.meter{display:flex;gap:3px}
+.meter i{display:block;width:18px;height:10px;background:#FFFFFF;border:1px solid #BDBDBD}
+.meter i.f{background:#0B0B0B;border-color:#0B0B0B}
+.evl{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:12.5px;line-height:1.45;color:#262626}
+.evl li{position:relative;padding-left:14px}
+.evl li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;background:#0B0B0B}
+.cost{display:grid;gap:4px;font-size:12px;color:#5F5F5F;border-top:1px solid #E3E3E3;padding-top:8px;line-height:1.45}
+.cost b{color:#0B0B0B}
+.cost .mono{font-family:'JetBrains Mono',monospace}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#3D3D3D;margin-top:20px;align-items:center}
+.legend > span{display:inline-flex;align-items:center;gap:6px}
+.swm{display:inline-block;width:22px;height:14px;border:1px solid #BDBDBD;background:repeating-linear-gradient(135deg,#ECECE9 0 4px,#FFFFFF 4px 8px)}
+.og{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;letter-spacing:.02em;width:max-content;white-space:nowrap}
+.og.new{background:#C6FF3D;color:#0B0B0B;border:1.5px solid #0B0B0B}
+.og.mod{background:#FFFFFF;color:#0B0B0B;border:1.5px dashed #0B0B0B}
+.og.reu{background:#E3E3E3;color:#3D3D3D;border:1.5px solid #E3E3E3}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid #0B0B0B;background:#FFFFFF;margin-top:12px}
+.mt{position:relative;background:#FFFFFF;border-right:1px solid #D4D4D4;display:flex;flex-direction:column;min-width:0}
+.mt:last-child{border-right:0}
+.mt-ck{padding:4px 10px;border-bottom:1px solid #E3E3E3;background:#FFFFFF}
+.mt-b{flex:1;background:transparent;border:0;text-align:left;padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;min-height:140px;cursor:pointer}
+.mt-b:hover{background:#F3F3F1}
+.mt.mine .mt-b{background:repeating-linear-gradient(135deg,#F3F3F1 0 6px,#FFFFFF 6px 12px)}
+.mt.mine .mt-b:hover{background:repeating-linear-gradient(135deg,#E3E3E0 0 6px,#F3F3F1 6px 12px)}
+.mt.cur{outline:2px solid #0B0B0B;outline-offset:-2px;z-index:1}
+.mt.cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#0B0B0B;pointer-events:none}
+.mt.cur .mt-ck,.mt.cur .mt-b,.mt.cur .mt-b:hover{background:#F5FFE6}
+.mt.cur .mt-b{cursor:default}
+.mt.cur.mine .mt-b,.mt.cur.mine .mt-b:hover{background:repeating-linear-gradient(135deg,#E8F7CF 0 6px,#F5FFE6 6px 12px)}
+.mt.cur .mname{font-weight:900}
+.mgo{font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:auto}
+.mt:not(.cur) .mgo{text-decoration:underline;text-underline-offset:3px}
+.flow-hint{font-size:12.5px;color:#3D3D3D;margin-top:14px}
+.mn{font-family:'JetBrains Mono',monospace;font-size:11px;color:#5F5F5F}
+.mname{font-size:15px;font-weight:800;line-height:1.25}
+.mmeta{font-size:12px;color:#3D3D3D;line-height:1.4}
+.ckrow{display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:0 4px;min-height:44px;font-size:13px;font-weight:800;text-align:left;color:#0B0B0B;width:100%}
+.ckrow:focus-visible{outline:2px solid #0B0B0B;outline-offset:2px}
+.ckb{width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;border:2px solid #0B0B0B;color:#FFFFFF}
+.ckb.on,.ckb.mixed{background:#0B0B0B}
+.ckrow:hover .ckb:not(.on):not(.mixed){background:#E3E3E0}
+.ckrow:hover .ckb.on,.ckrow:hover .ckb.mixed{background:#3D3D3D;border-color:#3D3D3D}
+.ckrow:disabled{cursor:not-allowed;color:#5F5F5F}
+.ckrow:disabled .ckb,.ckrow:disabled:hover .ckb{background:#FFFFFF;border-color:#BDBDBD}
+.ckrow:disabled .ckb.on,.ckrow:disabled:hover .ckb.on{background:#8A8A8A;border-color:#8A8A8A}
+.ckrow.big{font-size:14px;width:auto}
+.legend .ckb{width:18px;height:18px}
+.lg-sep{width:1px;height:16px;background:#BDBDBD}
+.parts{border-bottom:1px solid #D4D4D4}
+.parts-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:6px 16px;background:#F3F3F1;border-bottom:1px solid #D4D4D4}
+.parts-n{font-size:12.5px;font-weight:700;color:#3D3D3D}
+.pt-head,.pt{display:grid;grid-template-columns:minmax(0,1.3fr) 92px minmax(0,1.2fr);gap:12px;align-items:center;padding:0 16px}
+.pt-head{padding-top:10px;padding-bottom:4px}
+.pt{border-bottom:1px solid #EBEBEB;min-height:48px}
+.pt:last-of-type{border-bottom:0}
+.pt.off .ckrow{color:#5F5F5F;font-weight:600}
+.pt-note{font-size:12px;color:#5F5F5F;display:flex;align-items:center;gap:6px;line-height:1.4}
+.gr.out{opacity:.45}
+.md-c:last-child{grid-column:1 / -1;border-bottom:0}
+.md{border:1.5px solid #0B0B0B;border-top:0;background:#FFFFFF}
+.md-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px;border-bottom:1px solid #D4D4D4}
+.md-h h2{margin:4px 0 6px;font-size:26px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.md-h p{margin:0;font-size:13.5px;color:#3D3D3D;line-height:1.5;max-width:560px}
+.mode-w{display:grid;gap:6px;justify-items:start;flex:none}
+.mode{display:flex;gap:4px;padding:4px;background:#E3E3E0}
+.mode button{background:transparent;border:0;min-height:44px;padding:0 16px;font-size:13px;font-weight:700;color:#3D3D3D}
+.mode button:hover{background:#FFFFFF;color:#0B0B0B}
+.mode button.on,.mode button.on:hover{background:#0B0B0B;color:#FFFFFF;cursor:default}
+.mine-note{padding:12px 20px;background:#F3F3F1;border-bottom:1px solid #D4D4D4;font-size:13px;line-height:1.5}
+.md-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.md-c{padding:16px 20px;border-right:1px solid #E3E3E3;border-bottom:1px solid #E3E3E3;display:grid;gap:8px;align-content:start;min-width:0}
+.md-c:nth-child(2n){border-right:0}
+.mp{margin:0;font-size:13px;line-height:1.5;color:#262626}
+.mp.muted{color:#5F5F5F;font-size:12.5px}
+.comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #F0F0EE;font-size:13px}
+.io{font-family:'JetBrains Mono',monospace;font-size:12px;display:grid;gap:6px;line-height:1.45}
+.aic{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;width:max-content}
+.aic.High{background:#0B0B0B;color:#FFFFFF}
+.aic.Medium{background:#FFFFFF;color:#0B0B0B;border:1.5px solid #0B0B0B}
+.gr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px solid #F0F0EE}
+.box .gr{padding:12px 16px;border-bottom:1px solid #E3E3E3}
+.box .gr:last-child{border-bottom:0}
+.gr-h{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:10px 16px;border-bottom:1px solid #0B0B0B}
+.scopebar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px 20px;border-top:1.5px solid #0B0B0B;background:#FFFFFF}
+.sb-i{display:grid;gap:2px;min-width:0}
+.sb-i b{font-size:14px;font-weight:800;white-space:nowrap}
+.scopebar .primary{margin-left:auto}
+.done-t{font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+@media (max-width:980px){
+.ktx{grid-template-columns:minmax(0,1fr)}
+.mstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gx{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gx-lab,.gx-bar{grid-column:1 / -1 !important}
+.gx-lab{align-items:flex-start;text-align:left;padding:8px 0 0}
+.gx-bar::before{display:none}
+.cm{grid-template-columns:minmax(0,1fr)}
+.cm-corner,.cm-mh,.cm-c.none{display:none}
+.cm-c .mlab{display:block}
+.cm-k{margin-top:10px}
+.cl-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wn-row{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.ctr-row{grid-template-columns:minmax(0,1fr)}
+.brief,.prem,.verdict,.verdict.two,.md-g{grid-template-columns:minmax(0,1fr)}
+.bf{border-right:0;border-bottom:1px solid #D4D4D4}
+.bf:last-child{border-bottom:0}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mt{border-bottom:1px solid #D4D4D4;min-height:0}
+.clr{grid-template-columns:minmax(0,1fr)}
+.cl-main{border-right:0;border-bottom:1px solid #D4D4D4}
+.md-c{border-right:0}
+.md-c:nth-last-child(-n+2){border-bottom:1px solid #E3E3E3}
+.map{padding:16px 16px 40px}
+.seg{width:100%}
+.seg button{flex:1 1 200px}
+.scopebar .primary{margin-left:0;width:100%}
+}
+</style>
+</helmet>
+<div class="app">
+
+<header class="bar">
+<button class="brand brand-b" aria-label="Paper2Code · all projects">Paper2Code</button>
+<nav class="crumbs" aria-label="Breadcrumb"><button class="crb">Projects</button><sc-if value="{{paperReady}}" hint-placeholder-val="{{ true }}"><span class="sep">/</span><b>Generalized Cross Entropy Loss for Training Deep Neural Networks with Noisy Labels</b></sc-if></nav>
+<sc-if value="{{paperReady}}" hint-placeholder-val="{{ true }}"><button class="qbtn" onClick="{{openBasket}}" aria-label="Questions for the authors">Questions for authors <span class="tcnt">{{askN}}</span><span class="qmeta">{{basketMeta}}</span></button></sc-if>
+</header>
+
+<div class="panes">
+
+<nav class="side" aria-label="Projects">
+<div class="side-h">
+<span class="cap">Projects</span>
+<label class="up-btn" for="up-in" style="cursor: pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Upload<input id="up-in" class="sr" type="file" accept="application/pdf,.pdf" aria-label="Upload a paper PDF" onChange="{{onUpload}}"></label>
+</div>
+<div class="plist">
+<sc-for list="{{papers}}" as="pp" hint-placeholder-count="5">
+<div class="{{pp.cls}}">
+<button class="pp-h" aria-expanded="{{pp.expanded}}" onClick="{{pp.toggle}}"><span class="pp-row"><span class="{{pp.chevCls}}"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></span><span class="pp-t">{{pp.title}}</span></span><span class="{{pp.stCls}}">{{pp.status}}</span></button>
+<sc-if value="{{pp.open}}" hint-placeholder-val="{{ false }}">
+<div class="items">
+<sc-for list="{{pp.items}}" as="it" hint-placeholder-count="4">
+<button class="{{it.cls}}" onClick="{{it.go}}">{{it.label}}<span class="{{it.stCls}}">{{it.st}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</nav>
+
+<main class="center">
+<sc-if value="{{notReady}}" hint-placeholder-val="{{ false }}">
+<div class="empty-w">
+<div class="empty-c">
+<sc-if value="{{noPaper}}" hint-placeholder-val="{{ true }}">
+<span class="cap">Start here</span>
+<h1>Upload a paper</h1>
+<p>Paper2Code reads the PDF, maps its claims and modules, and lists what the paper leaves out before any code is written.</p>
+<label class="primary" for="up-in2" style="cursor: pointer">Upload a PDF<input id="up-in2" class="sr" type="file" accept="application/pdf,.pdf" aria-label="Upload a paper PDF" onChange="{{onUpload}}"></label>
+</sc-if>
+<sc-if value="{{parsing}}" hint-placeholder-val="{{ false }}">
+<span class="cap">Parsing the paper</span>
+<h1>Reading the PDF…</h1>
+<p>Finding the problem, contributions, claims and modules.</p>
+<div class="skel" aria-hidden="true"><span style="width: 82%"></span><span style="width: 64%"></span><span style="width: 74%"></span></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{paperReady}}" hint-placeholder-val="{{ true }}">
+<div class="tabs" role="tablist" aria-label="Workspace views">
+<button class="{{tabMapCls}}" role="tab" aria-selected="{{tabMapSel}}" onClick="{{goMap}}">1 · Review the paper</button>
+<button class="{{tabScopeCls}}" role="tab" aria-selected="{{tabScopeSel}}" onClick="{{goMods}}">2 · Set the scope<sc-if value="{{mapNeeds}}" hint-placeholder-val="{{ true }}"> <span class="tcnt">To do</span></sc-if></button>
+<button class="{{tabStreamCls}}" role="tab" aria-selected="{{tabStreamSel}}" onClick="{{goStream}}">3 · Generate the code<sc-if value="{{showPend}}" hint-placeholder-val="{{ false }}"> <span class="tcnt">{{pendingHigh}}</span></sc-if></button>
+<button class="tab" role="tab" aria-selected="false" disabled="{{ true }}">4 · Validate the claims <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></button>
+<button class="{{tabLogCls}}" role="tab" aria-selected="{{tabLogSel}}" onClick="{{goLog}}" style="margin-left: auto">Alignment log</button>
+</div>
+<div class="scroll" id="scroll">
+
+<sc-if value="{{isMapOrScope}}" hint-placeholder-val="{{ true }}">
+<div class="map">
+<div class="map-h">
+<div>
+<div class="cap">{{pageCap}}</div>
+<h1>{{pageTitle}}</h1>
+<p class="rv-sub rv-meta">Zhang &amp; Sabuncu · NeurIPS 2018 · arXiv 1805.07836 · no official code</p>
+</div>
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}"><div class="hh-a"><button class="ghost" onClick="{{share}}">Share</button></div></sc-if>
+</div>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div class="brief" aria-label="The paper in brief">
+<div class="bf"><span class="cap">Problem</span><p>Deep networks memorize wrong labels. Cross entropy overfits to them; MAE resists noise but barely trains on harder datasets.</p></div>
+<div class="bf"><span class="cap">Headline result</span><p><span class="big">62.64%</span>vs. 48.20% cross entropy and 9.03% MAE · CIFAR-100, 40% uniform noise</p></div>
+<div class="bf vd-cell"><span class="cap">Verdict</span><p><b>No blockers found before the run.</b> Whether the numbers match is only known after running. Main risks: the optimizer is stated two ways (setting 01), and the open-set result (C4) rests on one run with an undescribed model.</p></div>
+</div>
+
+<section class="whatnew" aria-label="Contributions">
+<div class="wn-h"><span class="cap">Contributions · what the paper proposes</span></div>
+<div class="ktx">
+<sc-for list="{{ktext}}" as="k" hint-placeholder-count="2">
+<div class="ktx-i"><span class="{{k.tagCls}}">{{k.tag}}</span><b>{{k.name}}</b><p>{{k.text}}</p><span class="muted">{{k.backed}} · {{k.where}} · in {{k.mods}}</span></div>
+</sc-for>
+</div>
+<div class="mstrip">
+<sc-for list="{{newStrip}}" as="w" hint-placeholder-count="6">
+<button class="{{w.cls}}" onClick="{{w.go}}" aria-label="{{w.name}}: open in Set the scope"><span class="mn">{{w.label}}</span><b>{{w.name}}</b><span class="{{w.ogCls}}">{{w.ogLabel}}</span></button>
+</sc-for>
+</div>
+</section>
+
+
+<section class="blk" aria-label="Premises">
+<div class="blk-h"><b>What it builds on</b><span>Premises the claims stand on, and where their support comes from</span></div>
+<div class="prem">
+<sc-for list="{{prems}}" as="p" hint-placeholder-count="3">
+<div class="{{p.cls}}">
+<div class="pm-h"><span class="pid">{{p.id}}</span><span class="{{p.tagCls}}">{{p.tag}}</span></div>
+<p>{{p.text}}</p>
+<span class="pm-src">{{p.src}}</span>
+<span class="pm-src">Used by {{p.usedBy}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="blk" aria-label="Claims">
+<div class="blk-h"><b>What it claims</b><span>Select a claim to trace what it rests on. Which claims can be checked follows from the modules you build.</span></div>
+<div class="cl-list">
+<sc-for list="{{claims}}" as="c" hint-placeholder-count="4">
+<article class="{{c.cls}}">
+<div class="cl-main">
+<button class="cl-pick" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}"><span class="cid">{{c.id}}</span><span class="cl-t">{{c.text}}</span></button>
+<div class="tgt" style="padding-left: 0"><span class="num">{{c.num}}</span><span>{{c.vs}}</span><span class="muted">{{c.where}}</span></div>
+<div class="rests" style="padding-left: 0"><span class="k">Rests on</span><sc-for list="{{c.restChips}}" as="r" hint-placeholder-count="2"><span class="{{r.cls}}">{{r.id}}</span></sc-for></div>
+<div class="needs"><span class="k">Needs built</span><sc-for list="{{c.needChips}}" as="n" hint-placeholder-count="1"><span class="{{n.cls}}">{{n.label}}</span></sc-for></div>
+</div>
+<div class="cl-ev">
+<div class="str"><span class="meter" aria-hidden="true"><i class="{{c.m1}}"></i><i class="{{c.m2}}"></i><i class="{{c.m3}}"></i></span><b>{{c.strength}} evidence</b></div>
+<ul class="evl">
+<sc-for list="{{c.ev}}" as="e" hint-placeholder-count="2"><li>{{e.t}}</li></sc-for>
+</ul>
+<div class="cost">
+<span>Compared against · <b>{{c.compare}}</b></span>
+<span>To check · <b class="mono">{{c.cost}}</b> · {{c.costNote}}</span>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isScope}}" hint-placeholder-val="{{ false }}">
+<div class="verdict two">
+<div class="vd"><span class="cap">Choose what to build</span><p>Tick the modules to build from the paper. Unticked modules become interface stubs for your own code. The claims below show which ones your scope covers.</p></div>
+<div class="vd"><span class="cap">Quick scope</span><div class="qs-row"><button class="{{buildAllCls}}" aria-pressed="{{buildAllOn}}" onClick="{{buildAll}}">Reproduce the paper</button><button class="{{lossCls}}" aria-pressed="{{lossOn}}" onClick="{{onlyLoss}}">Core method only</button><button class="{{newCls}}" aria-pressed="{{newOn}}" onClick="{{allNew}}">All new parts</button><sc-if value="{{customScope}}" hint-placeholder-val="{{ false }}"><span class="chip on">Custom</span></sc-if></div></div>
+</div>
+<div class="legend">
+<span><span class="ckb on"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg></span>Build from the paper</span>
+<span><span class="ckb mixed"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M3 8h10"></path></svg></span>Some parts</span>
+<span><span class="ckb"></span>Yours · R2C leaves an interface stub</span>
+</div>
+<div class="cl-strip" aria-label="Claims in your scope">
+<sc-for list="{{claimStrip}}" as="cs" hint-placeholder-count="4">
+<div class="{{cs.cls}}"><div class="cs-t"><b>{{cs.id}}</b>{{cs.text}}</div><div class="{{cs.stCls}}"><span class="ico" aria-hidden="true">{{cs.stIcon}}</span>{{cs.stText}}</div></div>
+</sc-for>
+</div>
+<div class="flow" style="margin-top: 8px">
+<sc-for list="{{mods}}" as="m" hint-placeholder-count="5">
+<div class="{{m.cls}}">
+<div class="mt-ck">
+<button class="ckrow" role="checkbox" aria-checked="{{m.aria}}" aria-label="Build {{m.name}} from the paper" onClick="{{m.toggle}}"><span class="{{m.boxCls}}" aria-hidden="true"><sc-if value="{{m.isOn}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3L13 4.5"></path></svg></sc-if><sc-if value="{{m.isMixed}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M3 8h10"></path></svg></sc-if></span><span>{{m.ckLabel}}</span></button>
+</div>
+<button class="mt-b" aria-pressed="{{m.pressed}}" onClick="{{m.pick}}">
+<span class="mn">{{m.label}}</span>
+<span class="mname">{{m.name}}</span>
+<span class="{{m.ogCls}}">{{m.ogLabel}}</span>
+<span class="mmeta">{{m.gapText}}</span>
+<span class="mfor">{{m.forText}}</span>
+<span class="mgo">{{m.goLabel}}</span>
+</button>
+<sc-if value="{{m.arrow}}" hint-placeholder-val="{{ true }}"><span class="arrow" aria-hidden="true"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#0B0B0B" stroke-width="1.5"><path d="M2.5 1.5L5 4 2.5 6.5"></path></svg></span></sc-if>
+</div>
+</sc-for>
+</div>
+<section class="md" aria-label="Module details">
+<div class="md-h">
+<div>
+<span class="cap">{{md.label}} · {{md.anchor}}</span>
+<h2>{{md.name}}</h2>
+<p>{{md.what}}</p>
+</div>
+</div>
+<div class="parts">
+<div class="parts-h">
+<button class="ckrow big" role="checkbox" aria-checked="{{md.aria}}" onClick="{{md.toggle}}"><span class="{{md.boxCls}}" aria-hidden="true"><sc-if value="{{md.isOn}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3L13 4.5"></path></svg></sc-if><sc-if value="{{md.isMixed}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M3 8h10"></path></svg></sc-if></span><span>Build this module from the paper</span></button>
+<span class="parts-n">{{md.partsText}}</span>
+</div>
+<button class="adv" aria-expanded="{{md.partsOpenAria}}" onClick="{{md.togglePartsOpen}}"><span class="{{md.chevCls}}"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></span>Parts <span class="muted">· {{md.partsShort}} · tick single parts to build only some</span></button>
+<sc-if value="{{md.partsOpen}}" hint-placeholder-val="{{ false }}">
+<div class="pt-head"><span class="cap">Parts · tick the ones to build</span><span class="cap">Origin</span><span class="cap"></span></div>
+<sc-for list="{{md.parts}}" as="pt" hint-placeholder-count="3">
+<div class="{{pt.cls}}">
+<button class="ckrow" role="checkbox" aria-checked="{{pt.aria}}" disabled="{{pt.locked}}" onClick="{{pt.toggle}}"><span class="{{pt.boxCls}}" aria-hidden="true"><sc-if value="{{pt.on}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3L13 4.5"></path></svg></sc-if></span><span>{{pt.name}}</span></button>
+<span class="{{pt.ogCls}}">{{pt.ogLabel}}</span>
+<span class="pt-note"><sc-if value="{{pt.locked}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></sc-if>{{pt.note}}</span>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{md.showNote}}" hint-placeholder-val="{{ false }}"><div class="mine-note">{{md.note}}</div></sc-if>
+</div>
+<div class="md-g">
+<div class="md-c"><span class="cap">Where it comes from</span><span class="{{md.ogCls}}">{{md.ogLabel}}</span><p class="mp">{{md.from}}</p></div>
+<div class="md-c"><span class="cap">Can R2C build it alone?</span><span class="{{md.aiCls}}">{{md.ai}} confidence</span><p class="mp">{{md.aiWhy}}</p></div>
+<div class="md-c"><span class="cap">Interface</span>
+<div class="io"><div><span class="k">In</span>{{md.inp}}</div><div><span class="k">Out</span>{{md.out}}</div></div>
+<p class="mp muted">Match these to swap in your own code.</p>
+</div>
+
+<div class="md-c"><span class="cap">Claims that depend on it</span>
+<div class="qs-row"><sc-for list="{{md.claimChips}}" as="cc" hint-placeholder-count="2"><span class="rchip">{{cc.id}}</span></sc-for></div>
+<p class="mp muted">{{md.claimNote}}</p>
+</div>
+</div>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isStream}}" hint-placeholder-val="{{ false }}">
+<div class="stream">
+<div class="mini">
+<span class="ok" aria-hidden="true">✓</span>
+<span><b>Paper parsed</b> · 6 modules · 4 claims</span>
+<span style="color: #5F5F5F">No official code</span>
+</div>
+
+<sc-if value="{{notGenerating}}" hint-placeholder-val="{{ true }}">
+<section class="card" aria-label="Pre-run alignment">
+<div class="card-h">
+<div class="card-t">Pre-run alignment<span class="{{alBadgeCls}}">{{alBadge}}</span></div>
+<span class="cap">Step 1 of 3 · before code</span>
+</div>
+<sc-if value="{{notConfirmed}}" hint-placeholder-val="{{ false }}">
+<div class="prov">Provisional: this list follows your scope, which isn’t confirmed yet. Confirming here confirms both.</div>
+</sc-if>
+
+<div class="sec"><span class="cap">1 · Missing from the paper</span></div>
+<div class="tiers">
+<button class="tier" onClick="{{goLogAll}}"><span class="ts">All settings</span><span class="tn">{{allSettings}}</span><span class="tl">settings in scope affect the results</span><span class="tg">See all {{allSettings}} →</span><span class="arrow" aria-hidden="true"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#0B0B0B" stroke-width="1.5"><path d="M2.5 1.5L5 4 2.5 6.5"></path></svg></span></button>
+<button class="tier" onClick="{{goLogAll}}"><span class="ts">Not clearly defined</span><span class="tn">{{alignN}}</span><span class="tl">missing, partial or contradictory in the paper</span><span class="tg">See {{alignN}} →</span><span class="arrow" aria-hidden="true"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#0B0B0B" stroke-width="1.5"><path d="M2.5 1.5L5 4 2.5 6.5"></path></svg></span></button>
+<button class="tier" onClick="{{goLogHigh}}"><span class="ts">High impact</span><span class="tn">{{alignHigh}}</span><span class="tl">could move your numbers by several points</span><span class="tg">See {{alignHigh}} →</span><span class="arrow" aria-hidden="true"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#0B0B0B" stroke-width="1.5"><path d="M2.5 1.5L5 4 2.5 6.5"></path></svg></span></button>
+<button class="tier act" onClick="{{goLogHigh}}"><span class="ts">Needs your review</span><span class="tn">{{pendingHigh}}</span><span class="tl">temporary values are in place, and questions for the authors are drafted</span><span class="tg">Review now →</span></button>
+</div>
+<div class="sbar" aria-hidden="true">
+<span class="sb-ok" style="flex: {{statedN}}"></span>
+<span class="sb-lo" style="flex: {{lowN}}"></span>
+<span class="sb-hi" style="flex: {{alignHigh}}"></span>
+</div>
+<div class="sb-leg">
+<span><span class="sw" style="background: #D4D4D4"></span>{{statedN}} clearly stated</span>
+<span><span class="sw" style="background: #F6E2A6"></span>{{lowN}} unclear, lower impact · R2C fills</span>
+<span><span class="sw" style="background: #F08C4B"></span>{{alignHigh}} unclear, high impact · needs your review</span>
+</div>
+<sc-for list="{{hiCard}}" as="h" hint-placeholder-count="4">
+<button class="hrb hrb2" onClick="{{h.open}}" aria-label="{{h.aria}}">
+<span class="rnum">{{h.num}}</span>
+<span class="hi-name">{{h.name}}</span>
+<span class="hi-fill"><span class="{{h.tagCls}}">{{h.tag}}</span><span class="fv">{{h.value}}</span><span class="{{h.basCls}}">{{h.basis}}</span></span>
+<span class="pen">Details →</span>
+</button>
+</sc-for>
+<sc-if value="{{noHigh}}" hint-placeholder-val="{{ false }}"><div class="morel">No high-impact gaps in your scope.</div></sc-if>
+<div class="morel">+ {{lowN}} lower-impact gaps R2C fills automatically. <button class="lk" onClick="{{goLogLow}}">See all</button></div>
+
+<div class="sec top"><span class="cap">2 · Differs from the paper’s setup</span><button class="lk" onClick="{{goLogDiff}}">{{diffCount}} differ · {{sameCount}} match</button></div>
+<div class="dmini" role="table" aria-label="Setup differences">
+<span class="h" role="columnheader">Setting</span><span class="h" role="columnheader">Paper</span><span class="h" role="columnheader">Your run</span><span class="h" role="columnheader">Impact</span>
+<sc-for list="{{diffOpen}}" as="d" hint-placeholder-count="3">
+<span class="c nm" role="cell">{{d.name}}</span><span class="c vv" role="cell">{{d.paper}}</span><span class="c yv" role="cell">{{d.yours}}</span><span class="c" role="cell"><span class="imp {{d.impact}}">{{d.impShort}}</span></span>
+</sc-for>
+</div>
+<div class="seeall"><button class="lk" onClick="{{goLogDiff}}">See all {{setupTotal}} setup items →</button></div>
+
+<div class="sec top"><span class="cap">3 · Expected variation</span></div>
+<sc-if value="{{showBand}}" hint-placeholder-val="{{ true }}">
+<div class="vmini">
+<p class="cl">Showing claim 1: <b>87.62%</b> on Table 1, CIFAR-10, uniform 40% noise, truncated Lq.</p>
+<div class="vax" aria-hidden="true">
+<span class="vband wide" style="left: 12%; width: 56%"></span>
+<span class="vband" style="left: 42.4%; width: 20%"></span>
+<span class="vpaper" style="left: 52.4%"><span class="vpl">Paper 87.62</span></span>
+<span class="vline"></span>
+<span class="vtick" style="left: 0%"></span><span class="vtl" style="left: 0%">85</span>
+<span class="vtick" style="left: 40%"></span><span class="vtl" style="left: 40%">87</span>
+<span class="vtick" style="left: 100%"></span><span class="vtl" style="left: 100%">90</span>
+</div>
+<p class="cap2">The paper reports ± 0.26 over 5 runs, so a faithful run lands within about <b>± 0.5 points</b> (solid). While {{pendingHigh}} settings are unconfirmed, the plausible range is wider (hatched).</p>
+</div>
+</sc-if>
+<sc-if value="{{noBand}}" hint-placeholder-val="{{ false }}">
+<div class="vmini"><p class="cl">Some modules are yours, so results are compared against your own baseline rather than the paper’s numbers. R2C reports the spread across your seeds after the run.</p></div>
+</sc-if>
+
+<div class="concl">
+<div class="ck">
+<span class="cap">Conclusion · Can it run?</span>
+<div class="ck-v go-v"><span class="yes"><span class="gl" aria-hidden="true"></span>Yes</span><span class="go-sub">Ready to run.</span></div>
+<div class="pr"><span class="ic" aria-hidden="true">✓</span><span><b>Datasets</b> <span class="d">· public</span></span></div>
+<div class="pr"><span class="ic" aria-hidden="true">✓</span><span><b>Pretrained weights</b> <span class="d">· none needed</span></span></div>
+<div class="pr"><span class="ic" aria-hidden="true">✓</span><span><b>Environment</b> <span class="d">· locked</span></span></div>
+<div class="pr"><span class="ic" aria-hidden="true">✓</span><span><b>Compute</b> <span class="d">· fits on 2 GPUs</span></span></div>
+<div class="pr"><span class="ic" aria-hidden="true">✓</span><span><b>Noisy labels</b> <span class="d">· regenerated</span></span><span class="imp Medium">Mid</span></div>
+</div>
+<div class="ck">
+<span class="cap">Conclusion · How close to the paper?</span>
+<div class="ck-v">{{confName}}</div>
+<div class="sld" role="img" aria-label="{{confName}}"><span class="sld-track"></span><span class="sld-tick" style="left: 10%"></span><span class="sld-tick" style="left: 30%"></span><span class="sld-tick" style="left: 50%"></span><span class="sld-tick" style="left: 70%"></span><span class="sld-tick" style="left: 90%"></span><span class="sld-knob" style="left: {{nowPos}}"></span></div>
+<div class="sld-lab"><sc-for list="{{levels}}" as="lv" hint-placeholder-count="5"><span class="{{lv.cls}}">{{lv.short}}</span></sc-for></div>
+<div class="why">
+<span class="why-h">Why it’s here</span>
+<sc-for list="{{whyRows}}" as="w" hint-placeholder-count="3">
+<div class="wr"><span class="src">{{w.src}}</span><span>{{w.text}}</span><span class="{{w.impCls}}">{{w.imp}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="card-f">
+<button class="linkbtn" onClick="{{goLog}}">Review all in Alignment log</button>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span class="warn-t">{{footWarn}}</span>
+<button class="primary" disabled="{{confirmDisabled}}" onClick="{{startGen}}">{{startLabel}}</button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{generating}}" hint-placeholder-val="{{ false }}">
+<section class="card done-card" aria-label="Pre-run alignment, confirmed">
+<div class="card-h">
+<div class="card-t">Pre-run alignment<span class="badge done">Confirmed</span></div>
+<button class="lk" onClick="{{reopen}}">Edit alignment</button>
+</div>
+<div class="sum">
+<span class="sum-i">{{confName}}</span>
+<span class="sum-i">{{pendingHigh}} high-impact settings on temporary values</span>
+<span class="sum-i">{{diffCount}} setup differences</span>
+<span class="sum-i">{{askN}} questions for the authors</span>
+</div>
+</section>
+<section class="card" aria-label="Generate modules">
+<div class="card-h"><div class="card-t">Generate modules<span class="badge done">In progress</span></div><span class="cap">Step 2 of 3</span></div>
+<ol class="steps">
+<sc-for list="{{genSteps}}" as="st" hint-placeholder-count="4">
+<li class="{{st.cls}}">
+<span class="sn">{{st.n}}</span>
+<div class="sb"><div class="st-h"><b>{{st.title}}</b></div><div class="st-uses"><span class="k">Builds</span>{{st.parts}}</div></div>
+<div class="se"><span class="{{st.stCls}}">{{st.state}}</span></div>
+</li>
+</sc-for>
+</ol>
+<sc-if value="{{newGapShow}}" hint-placeholder-val="{{ false }}">
+<div class="ngap" role="group" aria-label="New gap found while writing code">
+<div class="ngap-h"><span class="badge">New gap · needs alignment</span><span class="cap">Found while writing {{ng.mod}}</span></div>
+<b>{{ng.num}} · {{ng.name}}</b>
+<span class="ngap-d">{{ng.reason}}</span>
+<span class="hi-fill"><span class="{{ng.tagCls}}">{{ng.tag}}</span><span class="fv">{{ng.value}}</span><span class="{{ng.basCls}}">{{ng.basis}}</span></span>
+<div class="chips" style="margin: 4px 0 0"><button class="chip" onClick="{{ng.open}}">Details</button><button class="chip edit" onClick="{{ng.edit}}">Change value</button><button class="{{ng.askCls}}" aria-pressed="{{ng.askPressed}}" onClick="{{ng.toggleAsk}}">{{ng.askLabel}}</button></div>
+</div>
+</sc-if>
+</section>
+<section class="card plan-card" aria-label="Integrate and test">
+<div class="card-h"><div class="card-t">Integrate and test<span class="pend">After the modules</span></div><span class="cap">Step 3 of 3</span></div>
+<div class="plan-b"><p>Wires the modules into one pipeline and runs a smoke test on a small sample. Then you choose which claims in scope ({{scClaims}}) to run in full, with their compute.</p></div>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
+<div class="rv">
+<div class="rv-h">
+<div>
+<div class="cap">Every alignment decision, from scope to the last re-run</div>
+<h1>Alignment log</h1>
+<p class="rv-sub rv-meta">{{alignN}} settings in scope · {{alignHigh}} high impact · {{alignDrop}} left to your code · {{histN}} history entries</p>
+</div>
+</div>
+
+<div class="part" id="lvl-high"><div><div class="lvl-n">Settings</div><h2>{{alignHigh}} high impact · needs your review</h2><p>Change a value, or keep R2C’s until the authors reply.</p></div></div>
+<sc-for list="{{hiRows}}" as="r" hint-placeholder-count="4">
+<div class="{{r.rowCls}}">
+<button class="row-h" onClick="{{r.open}}" aria-label="Details for {{r.name}}">
+<span class="rnum">{{r.num}}</span>
+<span><span class="rname">{{r.name}}</span><span class="{{r.statusCls}}">Paper: {{r.status}} · {{r.mod}}</span><span class="phs">{{r.phase}}</span></span>
+<span class="fill"><span class="{{r.tagCls}}">{{r.tag}}</span>{{r.value}}<span class="{{r.basCls}}">{{r.basis}}</span></span>
+<span class="dlink">Details →</span>
+</button>
+<sc-if value="{{r.asking}}" hint-placeholder-val="{{ true }}"><div class="q"><b>Question for the authors</b>{{r.qtext}}</div></sc-if>
+<div class="chips">
+<button class="chip edit" onClick="{{r.edit}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z"></path></svg>Change value</button>
+<button class="{{r.askCls}}" aria-pressed="{{r.askPressed}}" onClick="{{r.toggleAsk}}">{{r.askLabel}}</button>
+<sc-if value="{{r.asking}}" hint-placeholder-val="{{ true }}"><span class="{{r.qsCls}}">{{r.qsLabel}}</span></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noHigh}}" hint-placeholder-val="{{ false }}"><p class="empty">No high-impact gaps in your scope.</p></sc-if>
+
+<div class="sub" id="lvl-low"><div><b>{{lowN}} lower impact · R2C fills</b></div><button class="toggle" onClick="{{acceptLowFn}}">{{acceptAllLabel}}</button></div>
+<sc-for list="{{loRows}}" as="r" hint-placeholder-count="4">
+<div class="{{r.rowCls}}">
+<button class="row-h" onClick="{{r.open}}" aria-label="Details for {{r.name}}">
+<span class="rnum">{{r.num}}</span>
+<span><span class="rname">{{r.name}}</span><span class="{{r.statusCls}}">Paper: {{r.status}} · {{r.sens}} impact · {{r.mod}}</span><span class="phs">{{r.phase}}</span></span>
+<span class="fill"><span class="{{r.tagCls}}">{{r.tag}}</span>{{r.value}}<span class="{{r.basCls}}">{{r.basis}}</span></span>
+<span class="dlink">Details →</span>
+</button>
+<sc-if value="{{r.asking}}" hint-placeholder-val="{{ false }}"><div class="q"><b>Question for the authors</b>{{r.qtext}}</div></sc-if>
+<div class="chips">
+<button class="{{r.accCls}}" aria-pressed="{{r.accPressed}}" onClick="{{r.accept}}">{{r.accLabel}}</button>
+<button class="chip edit" onClick="{{r.edit}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z"></path></svg>Change value</button>
+<button class="{{r.askCls}}" aria-pressed="{{r.askPressed}}" onClick="{{r.toggleAsk}}">{{r.askLabel}}</button>
+</div>
+</div>
+</sc-for>
+
+<div class="part" id="part2"><div><div class="lvl-n">Setup</div><h2>Differs from the paper’s setup</h2><p>Where your run won’t be the same as the paper’s, including files R2C regenerates.</p></div><span class="verdict-pill">{{diffCount}} differ · {{sameCount}} match</span></div>
+<div class="htab-wrap">
+<table class="dtab"><thead><tr><th>Setting</th><th>Paper</th><th>Your run</th><th>Impact</th><th>What R2C does</th></tr></thead><tbody>
+<sc-for list="{{setupRows}}" as="d" hint-placeholder-count="4">
+<tr class="{{d.rowCls}}"><td><span class="nm">{{d.name}}</span></td><td class="vv">{{d.paper}}</td><td class="vv yv">{{d.yours}}</td><td><span class="imp {{d.impact}}">{{d.impLabel}}</span></td><td>{{d.handle}}<div class="note">{{d.note}}</div>
+<sc-if value="{{d.canMatch}}" hint-placeholder-val="{{ false }}"><div class="chips"><sc-for list="{{d.chips}}" as="ch" hint-placeholder-count="2"><button class="{{ch.cls}}" aria-pressed="{{ch.pressed}}" onClick="{{ch.pick}}">{{ch.label}}</button></sc-for></div></sc-if>
+</td></tr>
+</sc-for>
+</tbody></table>
+</div>
+<div class="same-wrap"><button class="toggle" aria-expanded="{{sameOpenAttr}}" onClick="{{toggleSame}}">{{sameLabel}}</button></div>
+
+<section class="clog" aria-label="History">
+<div class="part"><div><div class="lvl-n">History</div><h2>{{histN}} entries · newest first</h2><p>Scope decisions, value changes and author answers, with their source. Included in the validation report.</p></div></div>
+<sc-for list="{{histRows}}" as="lg" hint-placeholder-count="2">
+<div class="hist2"><span class="phs">{{lg.phase}}</span><span><b>{{lg.label}}</b><span class="d">{{lg.detail}}</span></span><sc-if value="{{lg.canRevert}}" hint-placeholder-val="{{ false }}"><button class="chip" onClick="{{lg.revert}}">Revert</button></sc-if></div>
+</sc-for>
+</section>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div class="scopebar" aria-label="Next step"><span class="warn-t">Next: choose which modules to build from the paper.</span><button class="primary" onClick="{{goMods}}">Set the scope →</button></div>
+</sc-if>
+<sc-if value="{{isScope}}" hint-placeholder-val="{{ false }}">
+<div class="scopebar" aria-label="Scope for this run">
+<div class="sb-i"><span class="cap">Claims in scope</span><b>{{scClaims}}</b></div>
+<div class="sb-i"><span class="cap">Modules</span><b>{{scMods}}</b></div>
+<div class="sb-i"><span class="cap">To align next</span><b>{{scAlign}}</b></div>
+<div class="sb-i"><span class="cap">Compared against</span><b>{{scCmp}}</b></div>
+<div class="sb-i"><span class="cap">Compute · if all run</span><b>{{scCompute}}</b></div>
+<sc-if value="{{confirmed}}" hint-placeholder-val="{{ false }}"><span class="done-t"><span class="ok" aria-hidden="true">✓</span>Scope confirmed</span></sc-if>
+<button class="primary" disabled="{{confirmDisabled}}" onClick="{{confirm}}">{{confirmLabel}}</button>
+</div>
+</sc-if>
+</sc-if>
+</main>
+
+<sc-if value="{{paperReady}}" hint-placeholder-val="{{ true }}">
+<aside class="chat" aria-label="Chat">
+<div class="chat-h"><b style="font-size: 14px">Chat</b><span class="cap">R2C assistant</span></div>
+<div class="chat-b" id="chatb">
+<div class="msg"><div class="who">R2C</div>I’ve mapped the paper: 4 claims, 3 premises, 6 modules. The contribution is the Lq loss (Module 4). The pruning loop in Module 5 builds on its truncated form; the rest is standard CIFAR training.</div>
+<div class="msg"><div class="who">R2C</div><b>Weakest link:</b> C4 beats the open-set baseline by 0.27 points in a single run, and the open-set model isn’t described. <span class="ref">P3</span> is shown only once, but the pruning step depends on it.</div>
+<div class="msg me"><div class="who">You</div>I only need the loss for our own classifier. We have our own data, model and training loop.</div>
+<div class="prop" role="group" aria-label="Suggested scope">
+<span class="ph">Suggested scope</span>
+<div class="dv"><span class="new">Build from paper · Lq loss and truncation (Module 4)</span><span>Use yours · data, noise, model, training and evaluation</span></div>
+<span>C1 and C2 can still be checked, against your own baseline instead of the paper’s numbers. Pruning (C3) and the open-set result (C4) drop out. Settings to align drop from 9 to 2.</span>
+<sc-if value="{{propOpen}}" hint-placeholder-val="{{ true }}"><div class="pa"><button class="primary" style="min-height: 36px; font-size: 13px" onClick="{{propApply}}">Apply</button><button class="ghost" style="min-height: 36px" onClick="{{propDismiss}}">Dismiss</button></div></sc-if>
+<sc-if value="{{propApplied}}" hint-placeholder-val="{{ false }}"><div class="done">Applied · scope updated. <button class="lk" onClick="{{goMods}}">View</button> · <button class="lk" onClick="{{undoProp}}">Undo</button></div></sc-if>
+<sc-if value="{{propDismissed}}" hint-placeholder-val="{{ false }}"><div class="done" style="background: #F3F3F1">Dismissed · scope unchanged.</div></sc-if>
+</div>
+<sc-for list="{{chatView}}" as="m" hint-placeholder-count="0">
+<sc-if value="{{m.isMsg}}" hint-placeholder-val="{{ true }}"><div class="{{m.cls}}"><div class="who">{{m.who}}</div>{{m.text}}</div></sc-if>
+<sc-if value="{{m.isProp}}" hint-placeholder-val="{{ false }}"><div class="prop" role="group" aria-label="Suggested change">
+<span class="ph">Suggested change · {{m.num}} {{m.name}}</span>
+<div class="dv"><span class="old">{{m.old}}</span><span class="new">{{m.val}}</span></div>
+<span>This replaces R2C’s temporary value and is logged with “From chat” as its source.</span>
+<sc-if value="{{m.open}}" hint-placeholder-val="{{ true }}"><div class="pa"><button class="primary" style="min-height: 36px; font-size: 13px" onClick="{{m.apply}}">Apply</button><button class="ghost" style="min-height: 36px" onClick="{{m.dismiss}}">Dismiss</button></div></sc-if>
+<sc-if value="{{m.applied}}" hint-placeholder-val="{{ false }}"><div class="done">Applied · {{m.num}} now uses “{{m.val}}”.</div></sc-if>
+<sc-if value="{{m.dismissed}}" hint-placeholder-val="{{ false }}"><div class="done" style="background: #F3F3F1">Dismissed.</div></sc-if>
+</div></sc-if>
+</sc-for>
+</div>
+<div class="sugs">
+<button class="sug" onClick="{{askC4}}">Why is C4 weak?</button>
+<button class="sug" onClick="{{askP3}}">What if P3 is wrong?</button>
+<button class="sug" onClick="{{openBasket}}">Open my questions for the authors</button>
+</div>
+<div class="composer">
+<label for="chat-in" class="sr">Message R2C</label>
+<textarea id="chat-in" placeholder="Try “why is 01 high impact?” or “change 06 to summed”" value="{{chatInput}}" onInput="{{onChatInput}}" onKeyDown="{{onChatKey}}"></textarea>
+<button class="send" aria-label="Send" onClick="{{sendChat}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+</aside>
+</sc-if>
+
+</div>
+
+<sc-if value="{{detailing}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="Close" onClick="{{closeDetail}}"></button>
+<div class="modal" role="dialog" aria-modal="true" aria-label="Setting details">
+<div class="m-h">
+<div><span class="cap">{{dt.impactLabel}}</span><h3>{{dt.num}} · {{dt.name}}</h3><p>Paper: {{dt.status}} · {{dt.anchor}}</p></div>
+<button class="x-btn" aria-label="Close" onClick="{{closeDetail}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg></button>
+</div>
+<div class="m-b">
+<div class="dv-now"><span class="k">Current value</span><span><span class="{{dt.tagCls}}">{{dt.tag}}</span><b class="fv">{{dt.value}}</b></span><span class="d">{{dt.basisLine}}</span></div>
+<div class="dg">
+<div><div class="dt">Why it matters</div><div class="dd">{{dt.reason}}</div></div>
+<div><div class="dt">Where R2C’s value comes from</div><div class="dd"><span class="{{dt.basCls}}">{{dt.basis}}</span> <span class="muted">{{dt.basisNote}}</span></div></div>
+<div><div class="dt">Where in the paper</div><div class="dd">{{dt.anchor}}</div></div>
+<div><div class="dt">Where in the code</div><div class="dd code">{{dt.code}}</div></div>
+</div>
+<sc-if value="{{dt.asking}}" hint-placeholder-val="{{ false }}"><div class="q" style="margin: 0"><b>Question for the authors · {{dt.qsLabel}}</b>{{dt.qtext}}</div></sc-if>
+</div>
+<div class="m-f" style="justify-content: space-between">
+<button class="{{dt.askCls}}" aria-pressed="{{dt.askPressed}}" onClick="{{dt.toggleAsk}}">{{dt.askLabel}}</button>
+<button class="primary" onClick="{{dt.edit}}">Change value</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="Close" onClick="{{closeEdit}}"></button>
+<div class="modal" role="dialog" aria-modal="true" aria-label="Change value">
+<div class="m-h">
+<div>
+<span class="cap">Change value</span>
+<h3>{{ed.num}} · {{ed.name}}</h3>
+<p>Paper: {{ed.status}} · {{ed.anchor}}</p>
+</div>
+<button class="x-btn" aria-label="Close" onClick="{{closeEdit}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg></button>
+</div>
+<div class="m-b">
+<div role="radiogroup" aria-label="Value" style="display: grid; gap: 8px">
+<sc-for list="{{ed.opts}}" as="o" hint-placeholder-count="3">
+<button class="{{o.cls}}" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="radio"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><i></i></sc-if></span><span><span class="opt-t">{{o.title}} <span class="fv">{{o.val}}</span></span><span class="opt-d">{{o.desc}}</span></span></button>
+</sc-for>
+</div>
+<sc-if value="{{ed.isCustom}}" hint-placeholder-val="{{ false }}">
+<div class="custom">
+<label class="fld" for="ed-val">Your value<input id="ed-val" type="text" value="{{ed.custom}}" onInput="{{ed.onCustom}}" placeholder="{{ed.ph}}"></label>
+<label class="fld" for="ed-src">Source <span>Where does this value come from? Saved with the run so others can check it.</span><input id="ed-src" type="text" value="{{ed.source}}" onInput="{{ed.onSource}}" placeholder="e.g. author reply, lab convention, link to a config"></label>
+</div>
+</sc-if>
+<p class="ed-note">{{ed.note}}</p>
+<label class="cbx" for="ed-ask"><input id="ed-ask" type="checkbox" checked="{{ed.ask}}" onChange="{{ed.toggleAsk}}">Keep this in my questions for the authors</label>
+</div>
+<div class="m-f">
+<button class="ghost" onClick="{{closeEdit}}">Cancel</button>
+<button class="primary" disabled="{{ed.saveDisabled}}" onClick="{{ed.save}}">Save</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{basketOpen}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="Close" onClick="{{closeBasket}}"></button>
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="Questions for the authors">
+<div class="dr-h">
+<div>
+<span class="cap">Questions for the authors</span>
+<h2>{{askN}} questions</h2>
+<p>Edit the wording, then send. When the authors reply, paste the answer here and R2C applies it.</p>
+<div class="counts"><span class="qs draft">{{draftN}} drafted</span><span class="qs sent">{{sentN}} sent</span><span class="qs applied">{{appliedN}} applied</span></div>
+</div>
+<button class="x-btn" aria-label="Close" onClick="{{closeBasket}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg></button>
+</div>
+<div class="dr-b">
+<sc-for list="{{qItems}}" as="q" hint-placeholder-count="4">
+<div class="qi">
+<div class="qi-h"><span class="rnum">{{q.num}}</span><b>{{q.name}}</b><span class="{{q.stCls}}">{{q.stLabel}}</span></div>
+<sc-if value="{{q.isDraft}}" hint-placeholder-val="{{ true }}">
+<label class="sr" for="qt-{{q.id}}">Question about {{q.name}}</label>
+<textarea id="qt-{{q.id}}" class="qta" value="{{q.text}}" onInput="{{q.onText}}"></textarea>
+</sc-if>
+<sc-if value="{{q.notDraft}}" hint-placeholder-val="{{ false }}"><p class="qtx">{{q.text}}</p></sc-if>
+<div class="qi-a">Current value: <span class="fv">{{q.value}}</span></div>
+<sc-if value="{{q.isSent}}" hint-placeholder-val="{{ false }}">
+<div class="reply">
+<label class="fld" for="rp-{{q.id}}">The authors’ reply<textarea id="rp-{{q.id}}" class="rep" value="{{q.reply}}" onInput="{{q.onReply}}" placeholder="Paste their answer"></textarea></label>
+<label class="fld" for="cv-{{q.id}}">Confirmed value<input id="cv-{{q.id}}" type="text" value="{{q.cval}}" onInput="{{q.onCval}}"></label>
+<button class="primary" style="justify-self: start" onClick="{{q.apply}}">Apply to the run</button>
+</div>
+</sc-if>
+<sc-if value="{{q.isApplied}}" hint-placeholder-val="{{ false }}"><div class="applied"><b>Confirmed: {{q.cval}}</b> · written to config.yaml. Only the affected parts re-run.</div></sc-if>
+<sc-if value="{{q.isDraft}}" hint-placeholder-val="{{ true }}"><div class="qi-act"><button class="chip" onClick="{{q.remove}}">Don’t ask this</button></div></sc-if>
+</div>
+</sc-for>
+</div>
+<div class="dr-f">
+<sc-if value="{{sendCheck}}" hint-placeholder-val="{{ false }}"><div class="sendchk big"><span>{{sendQ}}</span><button class="primary" style="min-height: 36px; font-size: 13px" onClick="{{sendYes}}">Yes, mark {{draftN}} as sent</button><button class="ghost" style="min-height: 36px" onClick="{{sendNo}}">Not yet</button></div></sc-if>
+<span class="fnote">{{sendNote}}</span>
+<div class="dr-f-row">
+<button class="ghost" disabled="{{noDrafts}}" onClick="{{copyIssue}}">{{copyLabel}}</button>
+<a class="primary" href="{{basketMailHref}}" onClick="{{mailClick}}">Email the authors</a>
+</div>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status"><span>{{toastText}}</span><sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button class="lk" style="color: #C6FF3D" onClick="{{undoToast}}">Undo</button></sc-if><button class="lk" style="color: #BDBDBD" onClick="{{hideToast}}">Dismiss</button></div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"entry":{"editor":"enum","options":["A · PhD student","B · Industry engineer","C · Senior researcher"],"default":"A · PhD student","section":"Persona"},"$preview":{"width":1440,"height":900}}'>
+var GAPS = {
+  g1:{n:1, name:'Optimizer: Adam or SGD', status:'Contradictory', sens:'High', fill:'SGD, momentum 0.9, lr 0.01', basis:'From the paper',
+     alt:{v:'Adam, default settings', note:'§3.2 and §4.1 use Adam for the early experiments.'},
+     reason:'The two optimizers train ResNets differently; accuracy can shift by several points.', anchor:'§3.2 and §4.1 say Adam; §4.2 says SGD', code:'train/optim.py:12',
+     q:'Section 4.2 describes SGD (momentum 0.9, lr 0.01), while Sections 3.2 and 4.1 mention Adam. Which optimizer produced Tables 1 and 2?', ph:'e.g. SGD, lr 0.01'},
+  g2:{n:2, name:'Can uniform noise flip a label to itself?', status:'Partly stated', sens:'High', fill:'No: flips go to the other c − 1 classes', basis:'From the paper',
+     alt:{v:'Yes: redraw from all c classes', note:'Simpler, but the real noise rate ends up below η.'},
+     reason:'Decides the real noise rate. At high noise the difference is large.', anchor:'§4.1 defines η/(c−1); the generation text only says “uniform sampling”', code:'data/noise.py:22',
+     q:'For uniform noise, can a label be redrawn as its own class, or does it always move to one of the other c − 1 classes?', ph:'e.g. other classes only'},
+  g3:{n:3, name:'Open-set model and training', status:'Not stated', sens:'High', fill:'4-layer CNN, SGD, 100 epochs', basis:'From cited work',
+     reason:'Only the open-set result (C4) depends on it, but it can’t be compared without it.', anchor:'§4.3 says only “a shallow CNN without data augmentation”', code:'models/small_cnn.py:1',
+     q:'Which network, optimizer and learning rate did you use for the open-set experiment in Table 2?', ph:'e.g. 6-layer CNN, Adam'},
+  g4:{n:4, name:'Which epoch is reported', status:'Differs by table', sens:'High', fill:'Best validation epoch (Table 1), last epoch (Table 2)', basis:'From the paper',
+     reason:'With noisy labels, models start memorizing late in training, so the best and last epochs can differ by several points.', anchor:'Table 1 and Table 2 captions', code:'eval/report.py:15',
+     q:'Can you confirm that Table 1 reports the best-validation epoch and Table 2 the last epoch?', ph:'e.g. best validation epoch'},
+  g5:{n:5, name:'How q and k were chosen', status:'Partly stated', sens:'Medium', fill:'q = 0.7, k = 0.5', basis:'From the paper',
+     alt:{v:'q = 0.8, k = 0.5', note:'§4.1 says q = 0.8 avoids overfitting at 20% noise.'},
+     reason:'q trades noise robustness against how fast the model learns.', anchor:'§4.1 uses q = 0.8; §4.2 uses q = 0.7', code:'config.yaml:8',
+     q:'Was q = 0.7 used for every dataset and noise rate, and how was it chosen?', ph:'e.g. q = 0.7'},
+  g6:{n:6, name:'Loss summed or averaged', status:'Not stated', sens:'Medium', fill:'Averaged over the batch', basis:'AI guess',
+     reason:'Changes the effective learning rate. One unofficial implementation found averaging more stable.', anchor:'Eq. 6 and Eq. 9 are written as sums', code:'losses/lq.py:30',
+     q:'Is the loss averaged over the batch or summed?', ph:'e.g. summed'},
+  g7:{n:7, name:'Number of runs behind Table 2', status:'Not stated', sens:'Medium', fill:'5 runs, like Table 1', basis:'AI guess',
+     reason:'Decides whether to compare against one run or a mean.', anchor:'Table 2 shows no standard deviation', code:'run.sh:5',
+     q:'Are the Table 2 numbers from a single run or averaged over several?', ph:'e.g. 1 run'},
+  g8:{n:8, name:'Fashion-MNIST pruning schedule', status:'Partly stated', sens:'Low', fill:'Start at epoch 40, every 10 epochs', basis:'From the paper',
+     reason:'Small effect; the paper says it matches CIFAR-10.', anchor:'§4.2 says “identical to CIFAR-10”', code:'config/fmnist.yaml:12',
+     q:'Did Fashion-MNIST use the same pruning schedule as CIFAR-10?', ph:'e.g. start at 30'},
+  g9:{n:9, name:'Where the mean for mean subtraction comes from', status:'Not stated', sens:'Low', fill:'Training split only', basis:'Common practice',
+     reason:'Usually a negligible effect.', anchor:'§4.2 mentions per-pixel mean subtraction only', code:'data/transforms.py:9',
+     q:'Was the per-pixel mean computed on the training split only?', ph:'e.g. train + validation'},
+  g10:{n:10, name:'Which model each prune step uses', status:'Contradictory', sens:'Medium', fill:'Best-validation checkpoint', basis:'From the paper', runtime:true,
+     alt:{v:'Current model', note:'Algorithm 1 uses the parameters from the current step.'},
+     reason:'Decides which samples get set aside. Found while writing the pruning loop.', anchor:'§4.2 says best validation; Alg. 1 uses the current step', code:'train/prune.py:57',
+     q:'At each pruning step, did you use the best-validation checkpoint (as §4.2 says) or the current model (as in Algorithm 1)?', ph:'e.g. current model'}
+};
+var GAP_TOTAL = 9;
+var BASIS_NOTE = {'From the paper':'stated elsewhere in the paper', 'From cited work':'taken from a paper this one cites', 'Common practice':'common in the field; the paper doesn’t say', 'AI guess':'no direct source; R2C inferred it'};
+var BASIS_CLS = {'From the paper':'bas p', 'From cited work':'bas c', 'Common practice':'bas k', 'AI guess':'bas g'};
+var DIFFS = [
+  {id:'d1', name:'Noisy-label draws', paper:'Authors’ (not released)', yours:'Regenerated, 5 seeds', impact:'Medium', handle:'Regenerates labels with the rule in setting 02.', note:'Same noise rates, different draws. Run-to-run spread covers most of it.', needs:['m2',0]},
+  {id:'d2', name:'Framework', paper:'Not stated', yours:'PyTorch 2.3', impact:'Low', handle:'Pinned in the environment.', note:'Small differences only.'},
+  {id:'d3', name:'Hardware', paper:'Not stated', yours:'2 × A100', impact:'Low', handle:'Batch 128 fits on one GPU.', note:'No effect expected.'},
+  {id:'d4', name:'Numeric precision', paper:'Not stated', yours:'Mixed precision', impact:'Low', handle:'Mixed precision for speed.', note:'Small effect on accuracy.', canMatch:true, matchVal:'FP32'}
+];
+var SAME = [['Datasets','CIFAR-10/100, Fashion-MNIST','CIFAR-10/100, Fashion-MNIST'],['Networks','ResNet-34 / ResNet-18','ResNet-34 / ResNet-18'],['Batch size','128','128'],['Epochs','120 / 150','120 / 150'],['Augmentation','Flip, crop, mean subtraction','Flip, crop, mean subtraction'],['Validation split','10% of training data','10% of training data']];
+
+var CONTRIBS = [
+  {id:'k1', kind:'core', cells:{m4:'Lq loss, Eq. 6'}, tag:'New · Core', name:'A loss can resist label noise and still train well', text:'Cross entropy trains well but memorizes wrong labels; MAE resists noise but barely trains. The paper proposes one family of losses that trades between the two with a single parameter q, and proves how much noise it tolerates.', claims:['C1','C2'], mods:['m4'], where:'§3.1–3.2'},
+  {id:'k2', kind:'sup', cells:{m4:'truncation, Eq. 9', m5:'pruning loop, Alg. 1'}, tag:'New · Supporting', name:'Setting aside likely-wrong labels during training helps further', text:'Samples the model is confident are mislabeled stop counting toward the loss, and are re-checked every few epochs. This only works if clean and wrong labels can be told apart (P3).', claims:['C3','C4'], mods:['m4','m5'], where:'§3.3'},
+  {id:'k3', kind:'inh', tag:'Not new', name:'The test setup is standard', text:'Networks, datasets and noise simulation follow prior work; only the loss changes.', claims:[], mods:['m1','m2','m3','m5','m6'], where:'§4.1–4.2',
+   cells:{m1:'Datasets, splits, augmentation', m2:'Known noise models · own Fashion-MNIST pairs', m3:'ResNet-34 / 18, small CNN', m5:'Optimizer and LR schedule', m6:'Clean-test accuracy'}}
+];
+var STATED = { m1:5, m2:4, m3:2, m4:2, m5:7, m6:2 };
+var LEVELS = [{short:'Very unlikely', name:'Very unlikely to match'},{short:'Likely below', name:'Likely below the paper'},{short:'Uncertain', name:'Uncertain'},{short:'Likely close', name:'Likely close'},{short:'Very likely', name:'Very likely to match'}];
+var IMP_SHORT = {High:'High', Medium:'Mid', Low:'Low'};
+var OG = {core:{label:'New · Core', cls:'og core'}, 'new':{label:'New · Supporting', cls:'og new'}, mod:{label:'Modified', cls:'og mod'}, reu:{label:'Reused', cls:'og reu'}};
+// comps: [name, origin, lockedTo (index of the part it is built with), lock reason]
+// gaps: [gap id, parts it belongs to]
+var MODS = [
+  {id:'m1', n:1, name:'Data and splits', short:'data', origin:'reu', anchor:'§4.2 Setup',
+   delta:'CIFAR-10, CIFAR-100, Fashion-MNIST',
+   what:'Loads the three datasets, holds out 10% of the training data for validation, and applies standard augmentation.',
+   from:'Standard datasets and augmentation: per-pixel mean subtraction, random horizontal flips, 32×32 crops after 4-pixel padding.',
+   comps:[['Dataset loaders','reu'],['10% validation hold-out','reu'],['Augmentation and mean subtraction','reu']],
+   inp:'CIFAR-10, CIFAR-100, Fashion-MNIST', out:'Train, validation and clean test splits',
+   gaps:[['g9',[2]]], ai:'High', aiWhy:'Standard loaders and augmentation; nothing paper-specific.'},
+  {id:'m2', n:2, name:'Noisy labels', short:'noisy labels', origin:'mod', anchor:'§4.1–4.2',
+   delta:'Own Fashion-MNIST class pairs',
+   what:'Corrupts training and validation labels at rate η, uniformly or between look-alike classes. Test labels stay clean.',
+   from:'Uniform noise and the CIFAR-10 class pairs follow Patrini et al.; open-set noise follows Wang et al. The Fashion-MNIST pairs are new, chosen from a t-SNE plot.',
+   comps:[['Uniform noise','reu'],['Class-dependent pairs (CIFAR-10, CIFAR-100)','reu'],['Fashion-MNIST pairs','mod'],['Open-set noise (CIFAR-100 images in CIFAR-10)','reu']],
+   inp:'Clean labels, noise rate η', out:'Noisy labels and a flip mask',
+   gaps:[['g2',[0]]], ai:'Medium', aiWhy:'The rates are stated, but not whether uniform noise can redraw the true label (setting 02).'},
+  {id:'m3', n:3, name:'Model', short:'model', origin:'reu', anchor:'§4.2, §4.3',
+   delta:'Standard ResNets; the loss plugs in unchanged',
+   what:'The image classifiers the loss is trained on. The method doesn’t change the architecture.',
+   from:'ResNet-34 for CIFAR, ResNet-18 for Fashion-MNIST. The open-set run uses an undescribed shallow CNN.',
+   comps:[['ResNet-34 (CIFAR)','reu'],['ResNet-18 (Fashion-MNIST)','reu'],['Shallow CNN (open-set)','reu']],
+   inp:'Images', out:'Softmax over c classes',
+   gaps:[['g3',[2]]], ai:'High', aiWhy:'Standard ResNets; only the open-set CNN is undescribed (setting 03).'},
+  {id:'m4', n:4, name:'Lq loss', short:'loss', origin:'core', main:true, anchor:'§3.2–3.3, Eq. 6, Eq. 9',
+   delta:'Lq loss and its truncated form',
+   what:'Replaces cross entropy. q sets how close it behaves to MAE; truncation caps the loss for samples the model believes are mislabeled.',
+   from:'The paper’s main contribution. It reduces to cross entropy as q → 0 and to MAE at q = 1.',
+   comps:[['Lq loss (Eq. 6)','core'],['Truncation at k (Eq. 9)','core']],
+   inp:'Softmax outputs, labels, q, k', out:'Loss per batch',
+   gaps:[['g5',[0,1]],['g6',[0,1]]], ai:'High', aiWhy:'Eq. 6 is fully specified; it is a few lines of code once q and k are fixed.'},
+  {id:'m5', n:5, name:'Training and pruning', short:'training', origin:'new', anchor:'§3.3, Eq. 11–12, Alg. 1, §4.2',
+   delta:'Re-prunes likely mislabeled samples every 10 epochs',
+   what:'Trains on all data first, then drops samples whose predicted probability for their label is at or below k, retrains on the rest, and repeats.',
+   from:'Pruning is new and builds on the truncated loss. The optimizer and learning-rate schedule follow standard ResNet training.',
+   comps:[['Optimizer and LR schedule','reu'],['Warm-up on all data (40 / 80 epochs)','new'],['Prune step (Eq. 11–12)','new'],['Re-prune every 10 epochs','new',2,'Repeats the prune step, so it comes with it.']],
+   inp:'Model, noisy training set, k', out:'Trained weights and the kept-sample mask',
+   gaps:[['g1',[0]],['g8',[1,2]],['g10',[2]]], ai:'Medium', aiWhy:'Algorithm 1 mixes θ(t) and θ(t−1) in one update; R2C follows the text in §3.3.'},
+  {id:'m6', n:6, name:'Evaluation', short:'evaluation', origin:'reu', anchor:'§4.2, Tables 1–2',
+   delta:'Clean-test accuracy, 5 runs',
+   what:'Reports accuracy on the clean test set, as mean ± std over runs.',
+   from:'Standard accuracy. Table 1 reads it at the best validation epoch; Table 2 at the last epoch.',
+   comps:[['Best-validation-epoch accuracy (Table 1)','reu'],['Last-epoch accuracy (Table 2)','reu'],['Mean ± std over 5 runs','reu']],
+   inp:'Trained weights, clean test set', out:'Accuracy per dataset, noise type and rate',
+   gaps:[['g4',[0,1]],['g7',[1,2]]], ai:'High', aiWhy:'Plain accuracy; only which epoch to read is unclear (setting 04).'}
+];
+var PREMS = [
+  {id:'P1', kind:'tested', tag:'Shown in this paper', text:'MAE resists noise but barely trains on harder data: on clean CIFAR-100 it needs 2000 epochs to reach what cross entropy reaches in 7.', src:'Shown by the authors · Fig. 1a–b'},
+  {id:'P2', kind:'borrowed', tag:'Cited from prior work', text:'Bounded losses tolerate uniform label noise. The paper extends this result to Lq with new bounds.', src:'From Ghosh et al. · Eq. 7–8, no proofs in the text'},
+  {id:'P3', kind:'assumed', tag:'Shown in this paper · one example only', text:'Clean and mislabeled samples can be told apart by the model’s predicted probability for their label.', src:'Only Fig. 1c (CIFAR-10, 40% noise) · pruning depends on it'}
+];
+// needs: parts that must be built for the claim to be checkable
+var CLAIMS = [
+  {id:'C1', text:'Beats cross entropy and MAE under uniform noise', num:'87.62%', vs:'vs. 81.88% cross entropy', where:'Table 1 · CIFAR-10 · uniform, 40%', rests:['P1','P2'], sn:3, strength:'Strong',
+   needs:[['m4',0],['m4',1]], modName:'Module 4 · Lq loss', modId:'m4',
+   ev:['3 datasets × 4 noise rates','Mean ± std over 5 runs','Also on CIFAR-100: 62.64% vs. 48.20%'], cost:'~ 4 – 6 h', costNote:'est. · 3 losses × 5 runs on CIFAR-10'},
+  {id:'C2', text:'Also holds under class-dependent noise', num:'82.28%', vs:'vs. 80.11% cross entropy', where:'Table 1 · CIFAR-10 · class-dependent, 40%', rests:['P2','P3'], sn:2, strength:'Mixed',
+   needs:[['m4',0],['m4',1]], modName:'Module 4 · Lq loss', modId:'m4',
+   ev:['Same 5-run tables','Plain Lq is below cross entropy here (76.74%)','Forward correction with the true noise matrix is higher (88.12%)'], cost:'+ 3 – 4 h', costNote:'est. · class-dependent runs'},
+  {id:'C3', text:'Truncation and pruning add on top of plain Lq', num:'87.62%', vs:'vs. 87.13% plain Lq', where:'Table 1 · CIFAR-10 · uniform, 40%', rests:['P3'], sn:2, strength:'Moderate',
+   needs:[['m4',1],['m5',2]], modName:'Modules 4–5 · truncation and pruning', modId:'m5',
+   ev:['Gain is under 1 point in most settings','Larger at 80% noise: 67.92% vs. 64.07%'], cost:'+ 2 – 3 h', costNote:'est. · extra plain-Lq runs'},
+  {id:'C4', text:'Beats the open-set state of the art', num:'79.55%', vs:'vs. 79.28% Wang et al.', where:'Table 2 · CIFAR-10 with CIFAR-100 images, 40%', rests:['P3'], sn:1, strength:'Thin',
+   needs:[['m2',3],['m3',2],['m4',1]], modName:'Modules 2–4 · open-set setup', modId:'m3',
+   ev:['0.27-point margin, one run, no std','Baseline numbers copied from Wang et al.','Model and training not described'], cost:'+ 1 – 2 h', costNote:'est. · small CNN, 100 epochs'}
+];
+
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function merge(a, k, v){ var o = {}; for (var x in a) o[x] = a[x]; o[k] = v; return o; }
+function modById(id){ return MODS.filter(function(m){ return m.id === id; })[0]; }
+function allParts(v){ var o = {}; MODS.forEach(function(m){ o[m.id] = m.comps.map(function(){ return v; }); }); return o; }
+var ALL_BUILD = allParts(true);
+var ONLY_LOSS = (function(){ var o = allParts(false); o.m4 = [true, true]; return o; })();
+var ALL_NEW = (function(){ var o = allParts(false); o.m4 = [true, true]; o.m5 = [false, true, true, true]; return o; })();
+function sameParts(a, b){ return MODS.every(function(m){ return a[m.id].every(function(v, i){ return v === b[m.id][i]; }); }); }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view:null, sub:null, selClaim:null, selMod:'m4', parts:ALL_BUILD, inc:{C1:true, C2:true, C3:true, C4:true},
+      confirmed:false, toast:null, prop:'open', propUndo:null, chatLog:[], chatInput:'', openProj:{},
+      loaded:'none', dec:{}, ask:{}, qtext:{}, qstat:{}, reply:{}, cval:{}, edit:null, detail:null, basket:false, log:[], seq:0, diffDec:{}, sameOpen:false, generating:false, found:false, sendCheck:null, copied:false };
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var persona = String(this.props.entry ?? 'A · PhD student');
+    var view = s.view || (persona.charAt(0) === 'B' ? 'scope' : 'map');
+    var navKey = view + '|' + s.loaded;
+    if (this._navKey !== undefined && this._navKey !== navKey) {
+      var toTop = function(){
+        try {
+          var els = document.querySelectorAll('.scroll, .center, .panes, .app');
+          for (var i = 0; i < els.length; i++) els[i].scrollTop = 0;
+          var se = document.scrollingElement || document.documentElement;
+          if (se) se.scrollTop = 0;
+          if (document.body) document.body.scrollTop = 0;
+          if (window.scrollTo) window.scrollTo(0, 0);
+        } catch (e) {}
+      };
+      setTimeout(toTop, 0);
+      setTimeout(toTop, 40);
+    }
+    this._navKey = navKey;
+    var sub = view === 'scope' ? 'modules' : 'claims';
+
+    function stateOf(id){ var a = s.parts[id]; var k = a.filter(Boolean).length; return k === a.length ? 'on' : (k === 0 ? 'off' : 'mixed'); }
+    function built(id){ return stateOf(id) !== 'off'; }
+    var allBuild = MODS.every(function(m){ return stateOf(m.id) === 'on'; });
+    var buildN = MODS.filter(function(m){ return built(m.id); }).length;
+    var preset = sameParts(s.parts, ONLY_LOSS) ? 'loss' : (sameParts(s.parts, ALL_NEW) ? 'new' : (allBuild ? 'all' : 'custom'));
+    function gapIn(m, g){ if (GAPS[g[0]].runtime && !s.found) return false; return g[1].some(function(i){ return s.parts[m.id][i]; }); }
+    function missing(c, parts){ return c.needs.filter(function(nd){ return !parts[nd[0]][nd[1]]; }); }
+
+    function showToast(text, undo){
+      var k = Date.now();
+      self.setState({ toast: { k: k, text: text, undo: undo || null, entry: null } });
+      setTimeout(function(){ if (self.state.toast && self.state.toast.k === k) self.setState({ toast: null }); }, 6000);
+    }
+    function snap(){ return { parts: s.parts, inc: s.inc, confirmed: s.confirmed }; }
+    function change(upd, msg){
+      var prev = snap();
+      upd.confirmed = false; upd.generating = false;
+      self.setState(upd);
+      if (msg) showToast(msg, prev);
+    }
+    function toggleModule(m){
+      var on = stateOf(m.id) !== 'on';
+      change({ parts: merge(s.parts, m.id, m.comps.map(function(){ return on; })) },
+        on ? m.name + ': all parts will be built from the paper.' : m.name + ': left to you. R2C leaves an interface stub.');
+    }
+    function togglePart(m, i){
+      var arr = s.parts[m.id].slice();
+      var v = !arr[i];
+      arr[i] = v;
+      m.comps.forEach(function(c, j){ if (c[2] === i) arr[j] = v; });
+      change({ parts: merge(s.parts, m.id, arr) }, m.comps[i][0] + (v ? ': built from the paper.' : ': left to you as a stub.'));
+    }
+    function box(st){ return 'ckb' + (st === 'on' ? ' on' : (st === 'mixed' ? ' mixed' : '')); }
+    function aria(st){ return st === 'on' ? 'true' : (st === 'mixed' ? 'mixed' : 'false'); }
+
+    // Claims: read-only, derived from the modules
+    var claims = CLAIMS.map(function(c){
+      var miss = missing(c, s.parts);
+      var ok = miss.length === 0;
+      var lit = s.selClaim === c.id;
+      var missMods = [];
+      miss.forEach(function(nd){ if (missMods.indexOf(nd[0]) < 0) missMods.push(nd[0]); });
+      var needMods = [];
+      c.needs.forEach(function(nd){ if (needMods.indexOf(nd[0]) < 0) needMods.push(nd[0]); });
+      var compare = allBuild ? 'the paper’s ' + c.num : (c.id === 'C3' ? 'your pipeline, plain Lq vs. truncated' : 'your own baseline');
+      var missTxt = missMods.map(function(id){ return 'M' + modById(id).n; }).join(', ');
+      return {
+        id: c.id, text: c.text, num: c.num, vs: c.vs, where: c.where, on: ok,
+        pressed: lit ? 'true' : 'false',
+        cls: 'clr' + (lit ? ' sel' : ''),
+        restChips: c.rests.map(function(id){ return { id: id, cls: 'rchip' + (id === 'P3' ? ' risk' : '') }; }),
+        needChips: needMods.map(function(id){ var m = modById(id); return { label: 'M' + m.n + ' · ' + m.name, cls: 'mchip' + (missMods.indexOf(id) >= 0 ? ' miss' : '') }; }),
+        stCls: 'cst ' + (ok ? 'yes' : 'no'), stIcon: ok ? '✓' : '–',
+        stText: ok ? 'In scope' : 'Out of scope · needs ' + missTxt,
+        shortSt: ok ? 'In scope' : 'Out of scope · needs ' + missTxt,
+        m1: 'f', m2: c.sn >= 2 ? 'f' : '', m3: c.sn >= 3 ? 'f' : '', strength: c.strength,
+        ev: c.ev.map(function(t){ return { t: t }; }),
+        compare: compare, cost: c.cost, costNote: c.costNote,
+        pick: function(){ self.setState({ selClaim: lit ? null : c.id }); }
+      };
+    });
+    var onClaims = claims.filter(function(c){ return c.on; });
+    var claimOnN = onClaims.length;
+    var selC = CLAIMS.filter(function(c){ return c.id === s.selClaim; })[0];
+    var claimStrip = claims.map(function(c){ return { id: c.id, text: c.text, stCls: c.stCls, stIcon: c.stIcon, stText: c.shortSt, cls: 'cs' + (c.on ? '' : ' no') }; });
+
+    var prems = PREMS.map(function(p){
+      var users = CLAIMS.filter(function(c){ return c.rests.indexOf(p.id) >= 0; }).map(function(c){ return c.id; }).join(' · ');
+      var cls = 'pm';
+      if (selC) cls += selC.rests.indexOf(p.id) >= 0 ? ' lit' : ' dim';
+      return { id: p.id, text: p.text, src: p.src, tag: p.tag, tagCls: 'ptag ' + p.kind, usedBy: users, cls: cls };
+    });
+
+    // Contributions x modules grid
+    var selK = CONTRIBS.filter(function(k){ return k.id === s.selContrib; })[0];
+    function colLit(id){
+      if (selK) return selK.mods.indexOf(id) >= 0;
+      if (selC) return selC.needs.some(function(nd){ return nd[0] === id; });
+      return true;
+    }
+    var ktext = CONTRIBS.filter(function(k){ return k.kind !== 'inh'; }).map(function(k){
+      return { name: k.name, text: k.text, tag: k.tag, tagCls: k.kind === 'core' ? 'og core' : 'og new', where: k.where,
+        backed: 'Backed by ' + k.claims.join(' · '), mods: k.mods.map(function(id){ return 'M' + modById(id).n; }).join(' and ') };
+    });
+    var bars = CONTRIBS.filter(function(k){ return k.kind !== 'inh'; }).map(function(k){
+      var on = s.selContrib === k.id;
+      var idx = k.mods.map(function(id){ return MODS.indexOf(modById(id)); });
+      var a = Math.min.apply(null, idx) + 1, b = Math.max.apply(null, idx) + 2;
+      var dim = selK && !on ? ' dim' : '';
+      return { name: k.name, text: k.text, tag: k.tag, tagCls: k.kind === 'core' ? 'og core' : 'og new', where: k.where,
+        backed: 'Backed by ' + k.claims.join(' · '), on: on, pressed: on ? 'true' : 'false',
+        mods: k.mods.map(function(id){ return 'M' + modById(id).n; }).join(' and '),
+        labSpan: a > 1 ? '1 / ' + a : '1 / -1', barSpan: a + ' / ' + b,
+        labCls: 'gx-lab' + dim, cls: 'gx-bar ' + k.kind + (on ? ' on' : '') + dim,
+        parts: k.mods.map(function(id){ return { t: 'M' + modById(id).n + ' · ' + k.cells[id] }; }),
+        more: on ? 'Hide the idea ↑' : 'The idea ↓',
+        pick: function(){ self.setState({ selContrib: on ? null : k.id }); } };
+    });
+    var newStrip = MODS.map(function(m){
+      return { label: 'M' + m.n, name: m.name, ogCls: OG[m.origin].cls, ogLabel: OG[m.origin].label,
+        cls: 'gx-mod ' + m.origin + (colLit(m.id) ? '' : ' dim'), go: function(){ self.setState({ view: 'scope', selMod: m.id }); } };
+    });
+    var contribs = [];
+    var wnCols = MODS.map(function(){ return 'minmax(0,1fr)'; }).join(' ');
+
+    // Modules
+    var mods = MODS.map(function(m, i){
+      var st = stateOf(m.id);
+      var k = s.parts[m.id].filter(Boolean).length;
+      var inG = m.gaps.filter(function(g){ return gapIn(m, g); });
+      var hi = inG.filter(function(g){ return GAPS[g[0]].sens === 'High'; }).length;
+      return {
+        label: 'Module ' + m.n, name: m.name, ogCls: OG[m.origin].cls, ogLabel: OG[m.origin].label,
+        aria: aria(st), boxCls: box(st), isOn: st === 'on', isMixed: st === 'mixed',
+        ckLabel: st === 'on' ? 'Build from paper' : (st === 'mixed' ? 'Partial · ' + k + ' of ' + m.comps.length + ' parts' : 'Yours · stub only'),
+        toggle: function(){ toggleModule(m); },
+        gapText: st === 'off' ? 'Gaps left to you' : (inG.length ? inG.length + (inG.length === 1 ? ' gap to align' : ' gaps to align') : 'No gaps'),
+        forText: (function(){ var ids = CLAIMS.filter(function(c){ return c.needs.some(function(nd){ return nd[0] === m.id; }); }).map(function(c){ return c.id; }); return ids.length ? 'Needed for ' + ids.join(' · ') : 'Needed to compare with the paper’s numbers'; })(),
+        goLabel: s.selMod === m.id ? 'Showing details ↓' : 'View details →',
+        cls: 'mt' + (s.selMod === m.id ? ' cur' : '') + (st === 'off' ? ' mine' : ''),
+        pressed: s.selMod === m.id ? 'true' : 'false',
+        pick: function(){ self.setState({ selMod: m.id }); },
+        arrow: i < MODS.length - 1
+      };
+    });
+    var sm = modById(s.selMod);
+    var smSt = stateOf(sm.id);
+    var smK = s.parts[sm.id].filter(Boolean).length;
+    var smGapIn = sm.gaps.filter(function(g){ return gapIn(sm, g); }).length;
+    var smClaims = CLAIMS.filter(function(c){ return c.needs.some(function(nd){ return nd[0] === sm.id; }); });
+    var partsShown = s.partsOpen !== false || smSt === 'mixed';
+    var md = {
+      label: 'Module ' + sm.n, name: sm.name, anchor: sm.anchor, what: sm.what, from: sm.from,
+      ogCls: OG[sm.origin].cls, ogLabel: OG[sm.origin].label,
+      ai: sm.ai, aiCls: 'aic ' + sm.ai, aiWhy: sm.aiWhy, inp: sm.inp, out: sm.out,
+      aria: aria(smSt), boxCls: box(smSt), isOn: smSt === 'on', isMixed: smSt === 'mixed',
+      toggle: function(){ toggleModule(sm); },
+      partsText: smK + ' of ' + sm.comps.length + ' parts from the paper',
+      partsShort: smK + ' of ' + sm.comps.length + ' parts',
+      partsOpen: partsShown, partsOpenAria: partsShown ? 'true' : 'false',
+      chevCls: 'pchev' + (partsShown ? ' open' : ''),
+      togglePartsOpen: function(){ self.setState({ partsOpen: !partsShown }); },
+      parts: sm.comps.map(function(c, i){
+        var on = !!s.parts[sm.id][i];
+        var locked = c[2] !== undefined;
+        var pg = sm.gaps.filter(function(g){ return g[1].indexOf(i) >= 0; });
+        var note = locked ? c[3] : '';
+        return { name: c[0], ogCls: OG[c[1]].cls, ogLabel: OG[c[1]].label, on: on, aria: on ? 'true' : 'false',
+          boxCls: 'ckb' + (on ? ' on' : ''), locked: locked, note: note, cls: 'pt' + (on ? '' : ' off'),
+          toggle: function(){ if (!locked) togglePart(sm, i); } };
+      }),
+      showNote: smSt !== 'on',
+      note: smSt === 'off'
+        ? 'R2C writes an interface stub with the inputs and outputs below and leaves the body to you. Claims switch to comparing against your own baseline.'
+        : 'R2C builds the ticked parts and leaves interface stubs for the others, so they plug into your code.',
+      gapN: sm.gaps.length, gapIn: smGapIn,
+      gaps: sm.gaps.map(function(g){ var x = GAPS[g[0]]; var inS = gapIn(sm, g);
+        return { num: pad(x.n), name: x.name, cls: 'gr' + (inS ? '' : ' out'), impCls: 'imp ' + (inS ? x.sens : 'Same'), imp: inS ? IMP_SHORT[x.sens] : 'Out' }; }),
+      gapNote: smSt === 'off' ? 'Left out of alignment: your own code decides these.' : 'In-scope gaps are aligned before code generation starts.',
+      claimChips: smClaims.map(function(c){ return { id: c.id }; }),
+      claimNote: smClaims.length ? 'These claims can’t be checked unless the parts they need here are built from the paper.' : 'No claim needs this module directly; with your own version, results are compared against your baseline.'
+    };
+
+    // ---------- Alignment (shared by Code generation and Alignment log) ----------
+    var inGaps = [];
+    MODS.forEach(function(m){ m.gaps.forEach(function(g){ if (gapIn(m, g)) inGaps.push({ id: g[0], mod: m.name }); }); });
+    inGaps.sort(function(a, b){ return GAPS[a.id].n - GAPS[b.id].n; });
+    function modOf(id){ var x = inGaps.filter(function(g){ return g.id === id; })[0]; return x ? x.mod : ''; }
+    var alignN = inGaps.filter(function(g){ return !GAPS[g.id].runtime; }).length;
+    var alignHigh = inGaps.filter(function(g){ return GAPS[g.id].sens === 'High'; }).length;
+    function G(id){ var g = GAPS[id]; g.id = id; return g; }
+    function isHigh(g){ return g.sens === 'High'; }
+    function asking(g){ return s.ask[g.id] !== undefined ? s.ask[g.id] : isHigh(g); }
+    function qst(g){ return s.qstat[g.id] || 'draft'; }
+    function qtext(g){ return s.qtext[g.id] !== undefined ? s.qtext[g.id] : g.q; }
+    function cur(g){
+      var d = s.dec[g.id];
+      if (qst(g) === 'applied') return { value: s.cval[g.id] || g.fill, tag:'Confirmed', tagCls:'vt conf', basis:'Author reply', basCls:'bas a' };
+      if (d && d.kind === 'alt') return { value: g.alt.v, tag:'Your choice', tagCls:'vt you', basis:'Alternative reading', basCls:'bas k' };
+      if (d && d.kind === 'custom') return { value: d.value, tag:'Your value', tagCls:'vt you', basis: d.source ? 'Source: ' + d.source : 'No source given', basCls:'bas k' };
+      if (d && d.kind === 'accept') return { value: g.fill, tag:'Accepted', tagCls:'vt acc', basis: g.basis, basCls: BASIS_CLS[g.basis] };
+      return { value: g.fill, tag: isHigh(g) ? 'Temporary' : 'R2C value', tagCls:'vt tmp', basis: g.basis, basCls: BASIS_CLS[g.basis] };
+    }
+    function byNum(n){ var r = null; inGaps.forEach(function(x){ if (GAPS[x.id].n === Number(n)) r = G(x.id); }); return r; }
+    function snapIds(ids){ var o = {}; ids.forEach(function(id){ o[id] = { dec: s.dec[id], qstat: s.qstat[id], cval: s.cval[id] }; }); return o; }
+    function entry(ids, label, before, after, src, phase){ return { k: (s.seq || 0) + 1, type:'set', ids: ids, prev: snapIds(ids), label: label, before: before, after: after, src: src || '', phase: phase || (s.generating ? 'While coding' : 'Pre-run') }; }
+    function commit(upd, e){
+      upd.log = (s.log || []).concat([e]); upd.seq = e.k;
+      var k = Date.now();
+      upd.toast = { k: k, text: e.label + (e.after ? ' → ' + e.after : ''), entry: e };
+      self.setState(upd);
+      setTimeout(function(){ if (self.state.toast && self.state.toast.k === k) self.setState({ toast: null }); }, 7000);
+    }
+    function revert(e){
+      var st = self.state, dec = st.dec, qs = st.qstat, cv = st.cval;
+      e.ids.forEach(function(id){ var pv = e.prev[id]; dec = merge(dec, id, pv.dec); qs = merge(qs, id, pv.qstat); cv = merge(cv, id, pv.cval); });
+      self.setState({ dec: dec, qstat: qs, cval: cv, toast: null, log: (st.log || []).filter(function(x){ return x.k !== e.k; }),
+        chatLog: st.chatLog.concat([{ cls:'msg', who:'R2C', text:'Reverted: ' + e.label + '.' }]) });
+    }
+    function openDetail(g){ self.setState({ detail: g.id, edit: null, basket: false }); }
+    function openEdit(g){
+      var d = s.dec[g.id];
+      self.setState({ basket: false, detail: null, edit: { id: g.id, choice: d && d.kind === 'alt' ? 'alt' : (d && d.kind === 'custom' ? 'custom' : 'r2c'),
+        custom: d && d.kind === 'custom' ? d.value : '', source: d && d.kind === 'custom' ? d.source : '', ask: asking(g) } });
+    }
+    function toggleAsk(g){ return function(){ self.setState({ ask: merge(s.ask, g.id, !asking(g)) }); }; }
+    function qsMeta(g){ var st = qst(g); return { cls: 'qs ' + st, label: st === 'draft' ? 'Drafted' : (st === 'sent' ? 'Sent · awaiting reply' : 'Answered · applied') }; }
+    function row(id){
+      var g = G(id), c = cur(g), a = asking(g), m = qsMeta(g), d = s.dec[g.id], acc = !!(d && d.kind === 'accept');
+      return {
+        id: g.id, num: pad(g.n), name: g.name, status: g.status, sens: g.sens, mod: modOf(g.id), phase: g.runtime ? 'While coding' : 'Pre-run',
+        basisRaw: g.basis, basisNote: BASIS_NOTE[g.basis] || '', reason: g.reason, anchor: g.anchor, code: g.code, qtext: qtext(g),
+        value: c.value, tag: c.tag, tagCls: c.tagCls, basis: c.basis, basCls: c.basCls,
+        rowCls: 'row', statusCls: g.status === 'Contradictory' ? 'status warn' : 'status',
+        edit: function(){ openEdit(g); }, open: function(){ openDetail(g); },
+        asking: a, askPressed: a ? 'true' : 'false', askCls: 'chip ask' + (a ? ' on' : ''), askLabel: a ? 'Asking the authors' : 'Ask the authors',
+        toggleAsk: toggleAsk(g), qsCls: m.cls, qsLabel: m.label,
+        accCls: 'chip' + (acc ? ' on' : ''), accPressed: acc ? 'true' : 'false', accLabel: acc ? 'Accepted' : 'Accept',
+        accept: function(){ var e = entry([g.id], (acc ? 'Un-accepted ' : 'Accepted ') + pad(g.n) + ' · ' + g.name, c.value, acc ? 'not reviewed' : 'accepted'); commit({ dec: merge(s.dec, g.id, acc ? null : { kind:'accept' }) }, e); },
+        aria: 'Details for ' + g.name + ', currently ' + c.value
+      };
+    }
+    var hiIds = inGaps.filter(function(x){ return isHigh(GAPS[x.id]); }).map(function(x){ return x.id; });
+    var loIds = inGaps.filter(function(x){ return !isHigh(GAPS[x.id]); }).map(function(x){ return x.id; });
+    var hiRows = hiIds.map(row), loRows = loIds.map(row);
+    var hiCard = hiRows;
+    var lowN = loIds.filter(function(id){ return !GAPS[id].runtime; }).length;
+    var statedN = 0; MODS.forEach(function(m){ if (built(m.id)) statedN += STATED[m.id]; });
+    var confirmedHigh = hiIds.filter(function(id){ return qst(G(id)) === 'applied'; }).length;
+    var pendingHigh = hiIds.length - confirmedHigh;
+    var lvl = Math.min(5, (pendingHigh >= 3 ? 3 : (pendingHigh >= 1 ? 4 : 5)));
+    var levels = LEVELS.map(function(l, i){ return { short: l.short, cls: (i + 1) === lvl ? 'cur' : '' }; });
+
+    // Setup differences
+    var diffAll = DIFFS.filter(function(d){ return !d.needs || s.parts[d.needs[0]][d.needs[1]]; }).map(function(d){
+      var matched = !!d.canMatch && s.diffDec[d.id] === 'match';
+      var chips = d.canMatch ? [
+        { label: matched ? 'Matching paper' : 'Match paper (' + d.matchVal + ')', cls: 'chip' + (matched ? ' on' : ''), pressed: matched ? 'true' : 'false', pick: function(){ self.setState({ diffDec: merge(s.diffDec, d.id, 'match') }); } },
+        { label: matched ? 'Keep mine' : 'Keeping mine', cls: 'chip' + (!matched ? ' on' : ''), pressed: !matched ? 'true' : 'false', pick: function(){ self.setState({ diffDec: merge(s.diffDec, d.id, null) }); } }
+      ] : [];
+      return { name: d.name, paper: d.paper, yours: matched ? d.matchVal + ' (matched)' : d.yours, impact: matched ? 'Same' : d.impact,
+        impLabel: matched ? 'Matched' : IMP_SHORT[d.impact], impShort: IMP_SHORT[d.impact], rowCls: matched ? 'same' : '',
+        handle: matched ? 'Matches the paper.' : d.handle, note: matched ? '' : d.note, canMatch: !!d.canMatch, chips: chips, matched: matched };
+    });
+    var diffOpen = diffAll.filter(function(d){ return !d.matched; });
+    var sameRows = SAME.map(function(x){ return { name:x[0], paper:x[1], yours:x[2], impact:'Same', impLabel:'Same', rowCls:'same', handle:'Same as the paper.', note:'', canMatch:false, chips:[] }; });
+    var setupRows = diffOpen.concat(diffAll.filter(function(d){ return d.matched; })).concat(s.sameOpen ? sameRows : []);
+    var diffCount = diffOpen.length, sameCount = SAME.length + diffAll.length - diffOpen.length, setupTotal = diffAll.length + SAME.length;
+
+    var whyRows = [];
+    if (pendingHigh) whyRows.push({ src:'Sec. 1', text: pendingHigh + ' high-impact settings not confirmed by the authors', impCls:'imp High', imp:'High' });
+    if (confirmedHigh) whyRows.push({ src:'Sec. 1', text: confirmedHigh + ' high-impact settings confirmed by the authors', impCls:'imp Same', imp:'Done' });
+    diffOpen.filter(function(d){ return d.impact !== 'Low'; }).forEach(function(d){ whyRows.push({ src:'Sec. 2', text: d.name + ': ' + d.paper + ' → ' + d.yours, impCls:'imp ' + d.impact, imp: d.impShort }); });
+    whyRows.push({ src:'Sec. 3', text:'The paper reports ± 0.26 over 5 runs; your runs will vary by a similar amount', impCls:'imp Info', imp:'Info' });
+
+    // Editor
+    var ed = null;
+    if (s.edit) {
+      var eg = G(s.edit.id), E = s.edit;
+      var opts = [{ id:'r2c', title:'R2C’s value:', val: eg.fill, desc: eg.basis + ' · ' + (BASIS_NOTE[eg.basis] || '') }];
+      if (eg.alt) opts.push({ id:'alt', title:'Alternative reading:', val: eg.alt.v, desc: eg.alt.note });
+      opts.push({ id:'custom', title:'Your own value', val:'', desc:'Enter a value and where it comes from.' });
+      var note = E.choice === 'r2c' ? (isHigh(eg) ? 'Stays a temporary value until the authors confirm it.' : 'R2C’s value is used as is.')
+        : (E.choice === 'alt' ? 'The paper supports both readings. Your choice is used until the authors confirm.' : 'Your value is written to the run config with its source.');
+      ed = {
+        num: pad(eg.n), name: eg.name, status: eg.status, anchor: eg.anchor, ph: eg.ph,
+        opts: opts.map(function(o){ var on = E.choice === o.id; return { title:o.title, val:o.val, desc:o.desc, on:on, checked: on ? 'true' : 'false', cls:'opt' + (on ? ' on' : ''), pick: function(){ self.setState({ edit: merge(E, 'choice', o.id) }); } }; }),
+        isCustom: E.choice === 'custom', custom: E.custom, source: E.source, note: note, ask: !!E.ask,
+        onCustom: function(e){ self.setState({ edit: merge(self.state.edit, 'custom', e.target.value) }); },
+        onSource: function(e){ self.setState({ edit: merge(self.state.edit, 'source', e.target.value) }); },
+        toggleAsk: function(){ self.setState({ edit: merge(self.state.edit, 'ask', !self.state.edit.ask) }); },
+        saveDisabled: E.choice === 'custom' && !String(E.custom || '').trim(),
+        save: function(){
+          var dv = E.choice === 'r2c' ? null : (E.choice === 'alt' ? { kind:'alt' } : { kind:'custom', value: String(E.custom).trim(), source: String(E.source || '').trim() });
+          var nv = E.choice === 'r2c' ? eg.fill : (E.choice === 'alt' ? eg.alt.v : String(E.custom).trim());
+          var e = entry([eg.id], 'Changed ' + pad(eg.n) + ' · ' + eg.name, cur(eg).value, nv, E.choice === 'custom' ? (E.source || 'no source given') : (E.choice === 'alt' ? 'alternative reading' : 'R2C’s value'), eg.runtime ? 'While coding' : null);
+          commit({ dec: merge(s.dec, eg.id, dv), ask: merge(s.ask, eg.id, !!E.ask), edit: null }, e);
+        }
+      };
+    }
+
+    // Questions for the authors
+    var asked = inGaps.map(function(x){ return G(x.id); }).filter(asking);
+    var drafts = asked.filter(function(g){ return qst(g) === 'draft'; });
+    var draftN = drafts.length, sentN = asked.filter(function(g){ return qst(g) === 'sent'; }).length, appliedN = asked.filter(function(g){ return qst(g) === 'applied'; }).length;
+    var qItems = asked.map(function(g){
+      var st = qst(g), m = qsMeta(g);
+      return { id: g.id, num: pad(g.n), name: g.name, text: qtext(g), value: cur(g).value, stCls: m.cls, stLabel: m.label,
+        isDraft: st === 'draft', notDraft: st !== 'draft', isSent: st === 'sent', isApplied: st === 'applied',
+        reply: s.reply[g.id] || '', cval: s.cval[g.id] !== undefined ? s.cval[g.id] : cur(g).value,
+        onText: function(e){ self.setState({ qtext: merge(self.state.qtext, g.id, e.target.value) }); },
+        onReply: function(e){ self.setState({ reply: merge(self.state.reply, g.id, e.target.value) }); },
+        onCval: function(e){ self.setState({ cval: merge(self.state.cval, g.id, e.target.value) }); },
+        remove: function(){ self.setState({ ask: merge(s.ask, g.id, false) }); },
+        apply: function(){
+          var v = s.cval[g.id] !== undefined ? s.cval[g.id] : cur(g).value;
+          commit({ qstat: merge(s.qstat, g.id, 'applied'), cval: merge(s.cval, g.id, v) }, entry([g.id], 'Applied the authors’ answer for ' + pad(g.n) + ' · ' + g.name, cur(g).value, v, 'author reply', 'Author reply'));
+        } };
+    });
+    var draftLines = drafts.map(function(g, i){ return (i + 1) + '. ' + qtext(g) + '\n   Our current assumption: ' + cur(g).value; }).join('\n\n');
+    var issueText = '### Questions about reproducing Tables 1 and 2\n\nHi! We’re reproducing your results and couldn’t find a few settings in the paper. Could you help confirm:\n\n' + draftLines + '\n\nThanks!';
+    var mailBody = 'Dear authors,\n\nI am reproducing the results of your paper and could not find the following settings. I would be grateful if you could confirm them:\n\n' + draftLines + '\n\nThank you for your time!\n\n[your name]';
+    var basketMailHref = 'mailto:?subject=' + encodeURIComponent('Questions about reproducing your results') + '&body=' + encodeURIComponent(mailBody);
+    var markSent = function(){ var qs = s.qstat; drafts.forEach(function(g){ qs = merge(qs, g.id, 'sent'); }); self.setState({ qstat: qs }); };
+    var lowUndecided = loIds.filter(function(id){ return !s.dec[id]; }).length;
+    var acceptLowAction = function(){
+      var d = s.dec, ids = [];
+      loIds.forEach(function(id){ if (!s.dec[id]) { d = merge(d, id, { kind:'accept' }); ids.push(id); } });
+      if (ids.length) commit({ dec: d }, entry(ids, 'Accepted ' + ids.length + ' lower-impact values', 'not reviewed', 'accepted', 'bulk'));
+    };
+
+    // Detail
+    var dt = null;
+    if (s.detail) { dt = row(s.detail); dt.impactLabel = GAPS[s.detail].sens + ' impact'; dt.basisLine = dt.basisRaw + (dt.basisNote ? ' · ' + dt.basisNote : ''); }
+
+    // Generate modules (after confirm)
+    var genSteps = MODS.filter(function(m){ return built(m.id); }).map(function(m, i){
+      var names = m.comps.filter(function(c, j){ return s.parts[m.id][j]; }).map(function(c){ return c[0]; }).join(', ');
+      var state = i === 0 ? 'Unit tests passed' : (i === 1 ? 'Writing code' : 'Queued');
+      return { n: i + 1, title: 'M' + m.n + ' · ' + m.name, parts: names, state: state, stCls: 'sst ' + (i === 0 ? 'q' : (i === 1 ? 'run' : 'q')), cls: 'step' + (i === 1 ? ' active' : '') };
+    });
+    var ngShow = !!s.found && s.parts.m5[2];
+    var ng = ngShow ? row('g10') : {};
+    if (ngShow) ng.mod = 'M5 · Training and pruning';
+
+    // History (newest first)
+    var histRows = (s.log || []).slice().reverse().map(function(e){
+      return { phase: e.phase, label: e.label, detail: e.type === 'set' ? (e.before + ' → ' + e.after + (e.src ? ' · ' + e.src : '')) : (e.detail || ''),
+        canRevert: e.type === 'set', revert: function(){ revert(e); } };
+    }).concat([{ phase:'Paper map', label:'R2C parsed the paper', detail:'6 modules, 4 claims, ' + GAP_TOTAL + ' settings the paper doesn’t pin down.', canRevert:false, revert: function(){} }]);
+
+    // Scope summary
+    var scClaims = claimOnN ? onClaims.map(function(c){ return c.id; }).join(' · ') : 'None · code only';
+    var byState = { on: [], mixed: [], off: [] };
+    MODS.forEach(function(m){ byState[stateOf(m.id)].push(m.short); });
+    var scMods = allBuild ? 'All 6 from paper' : [byState.on.length ? byState.on.length + ' full' : '', byState.mixed.length ? byState.mixed.length + ' partial' : '', byState.off.length ? byState.off.length + ' yours' : ''].filter(Boolean).join(' · ');
+    var scModsLong = allBuild ? 'All 6 · ' + byState.on.join(', ') : [byState.on.length ? 'Full: ' + byState.on.join(', ') : '', byState.mixed.length ? 'Partial: ' + byState.mixed.join(', ') : '', byState.off.length ? 'Yours: ' + byState.off.join(', ') : ''].filter(Boolean).join(' · ');
+    var COST = { C1:[4,6], C2:[3,4], C3:[2,3], C4:[1,2] };
+    var lo = 0, hi = 0;
+    onClaims.forEach(function(c){ lo += COST[c.id][0]; hi += COST[c.id][1]; });
+    var scCompute = claimOnN ? '~ ' + lo + ' – ' + hi + ' h' : 'Code only';
+
+    // Sidebar
+    var revSeen = !!s.reviewed || s.confirmed;
+    function step(label, st, hot, on, go, kind){ return { label: label, st: st, stCls: 'st' + (hot ? ' hot' : ''), cls: 'item ' + kind + (on ? ' on' : ''), go: go }; }
+    var p1Items = [
+      step('1 · Review the paper', revSeen ? 'Done' : 'Not started', false, view === 'map', function(){ self.setState({ view: 'map', reviewed: true }); }, 'stp'),
+      step('2 · Set the scope', s.confirmed ? 'Done' : 'Not started', false, view === 'scope', function(){ self.setState({ view: 'scope', reviewed: true }); }, 'stp'),
+      step('3 · Generate the code', s.generating ? 'In progress' : 'Not started', false, false, function(){ self.setState({ view: 'stream' }); }, 'stp'),
+      step('Pre-run alignment', s.generating ? 'Done' : (s.confirmed && pendingHigh ? pendingHigh + ' to review' : 'Not started'), false, view === 'stream' && !s.generating, function(){ self.setState({ view: 'stream' }); }, 'sub'),
+      step('Generate modules', s.generating ? 'In progress' : 'Not started', false, view === 'stream' && s.generating, function(){ self.setState({ view: 'stream' }); }, 'sub'),
+      step('Integrate and test', 'Not started', false, false, function(){ self.setState({ view: 'stream' }); }, 'sub'),
+      step('4 · Validate the claims', 'Not started', false, false, function(){}, 'stp'),
+      step('Alignment log', inGaps.length + ' settings', false, view === 'log', function(){ self.setState({ view: 'log' }); }, 'rec')
+    ];
+    var generic = function(a, b, c, d){ return [
+      step('1 · Review the paper', 'Done', false, false, function(){}, 'stp'),
+      step('2 · Set the scope', 'Done', false, false, function(){}, 'stp'),
+      step('3 · Generate the code', a, false, false, function(){}, 'stp'),
+      step('4 · Validate the claims', b, false, false, function(){}, 'stp'),
+      step('Alignment log', c, d, false, function(){}, 'rec')
+    ]; };
+    var UPLOADED = (s.uploads || []).map(function(u){
+      var ready = u.state === 'ready';
+      return { id: u.id, title: u.title, status: ready ? 'Ready · review the paper' : 'Parsing the paper…', stCls: ready ? 'ps hot' : 'ps run',
+        items: [
+          step('1 · Review the paper', ready ? 'Ready' : 'Parsing…', false, false, function(){}, 'stp'),
+          step('2 · Set the scope', 'Not started', false, false, function(){}, 'stp'),
+          step('3 · Generate the code', 'Not started', false, false, function(){}, 'stp'),
+          step('4 · Validate the claims', 'Not started', false, false, function(){}, 'stp'),
+          step('Alignment log', 'Empty', false, false, function(){}, 'rec')
+        ] };
+    });
+    var PAPERS = UPLOADED.concat(s.loaded === 'none' ? [] : [
+      { id:'p1', title:'Generalized Cross Entropy Loss for Training Deep Neural Networks with Noisy Labels', status: s.loaded === 'parsing' ? 'Parsing the paper…' : (s.generating ? 'Generating the code' : (s.confirmed ? 'Pre-run alignment' : (revSeen ? 'Set the scope' : 'Review the paper'))), stCls: s.generating ? 'ps run' : 'ps hot', current:true, items:p1Items },
+    ]).concat([
+      { id:'p2', title:'Co-teaching: Robust Training of Deep Neural Networks with Extremely Noisy Labels', status:'Running · 42%', stCls:'ps run', items:generic('Running · 42%','Not started','6 settings',false) },
+      { id:'p3', title:'Symmetric Cross Entropy for Robust Learning with Noisy Labels', status:'Done · 2 of 3 claims verified', stCls:'ps', items:generic('Done','2 of 3 verified','8 settings',false) },
+      { id:'p4', title:'Making Deep Neural Networks Robust to Label Noise: a Loss Correction Approach', status:'Authors replied · apply answers', stCls:'ps hot', items:generic('Done','Waiting on re-run','2 replies to apply',true) }
+    ]);
+    var papers = PAPERS.map(function(pp){
+      var open = !!s.openProj[pp.id];
+      return { title: pp.title, status: pp.status, stCls: pp.stCls + ' ind', items: pp.items, open: open, expanded: open ? 'true' : 'false',
+        chevCls: 'pchev sm' + (open ? ' open' : ''), cls: 'pp' + (pp.current ? ' cur' : ''),
+        toggle: function(){ self.setState({ openProj: merge(s.openProj, pp.id, !open) }); } };
+    });
+
+    // Chat
+    function scrollChat(){ setTimeout(function(){ try { var el = document.getElementById('chatb'); if (el) el.scrollTop = el.scrollHeight; } catch (e) {} }, 60); }
+    function say(q, a){ self.setState({ chatInput: '', chatLog: s.chatLog.concat([{ cls:'msg me', who:'You', text:q }, { cls:'msg', who:'R2C', text:a }]) }); scrollChat(); }
+    function reply(tx){
+      var low = tx.toLowerCase();
+      var ch = tx.match(/(?:change|set|use|make|switch)\b[^0-9]*?\b0?([1-9]|10)\b.*?\b(?:to|=|as|into)\s+(.+)$/i);
+      if (ch) { var gc = byNum(ch[1]); if (gc) { var val = ch[2].trim().replace(/[.?!]+$/, ''); return [{ cls:'msg', who:'R2C', text:'Here’s the change for ' + pad(gc.n) + '. Apply it if it looks right.' }, { kind:'prop', id: gc.id, val: val, old: cur(gc).value, state:'open' }]; } }
+      var nm = low.match(/\b0?([1-9]|10)\b/); var gw = nm ? byNum(nm[1]) : null;
+      if (gw && /(why|what|explain|how|impact|matter)/.test(low)) return [{ cls:'msg', who:'R2C', text: pad(gw.n) + ' · ' + gw.name + ' (' + gw.sens.toLowerCase() + ' impact). ' + gw.reason + ' For now I’m using “' + cur(gw).value + '” (' + cur(gw).basis.toLowerCase() + '). In the paper: ' + gw.anchor + '.' }];
+      if (/(question|author|email|ask)/.test(low)) return [{ cls:'msg', who:'R2C', text:'You have ' + asked.length + ' questions for the authors (' + draftN + ' drafted, ' + sentN + ' sent). Open “Questions for authors” at the top to edit and send them.' }];
+      if (/(scope|module|only|build)/.test(low)) return [{ cls:'msg', who:'R2C', text:'Tick modules in “Modules & scope”. The claims and the settings to align update as you go.' }];
+      return [{ cls:'msg', who:'R2C', text:'I can explain a setting (try “why is 01 high impact?”) or change one (“change 06 to summed”).' }];
+    }
+    var sendChat = function(){
+      var tx = String(self.state.chatInput || '').trim();
+      if (!tx) return;
+      self.setState({ chatInput: '', chatLog: self.state.chatLog.concat([{ cls:'msg me', who:'You', text: tx }]).concat(reply(tx)) });
+      scrollChat();
+    };
+    var chatView = s.chatLog.map(function(m, i){
+      if (m.kind !== 'prop') return { isMsg: true, isProp: false, cls: m.cls, who: m.who, text: m.text };
+      var gp = G(m.id);
+      var setEntry = function(stv){ var cl = self.state.chatLog.slice(); cl[i] = merge(cl[i], 'state', stv); return cl; };
+      return { isMsg: false, isProp: true, num: pad(gp.n), name: gp.name, old: m.old, val: m.val,
+        open: m.state === 'open', applied: m.state === 'applied', dismissed: m.state === 'dismissed',
+        apply: function(){ commit({ chatLog: setEntry('applied'), dec: merge(s.dec, gp.id, { kind:'custom', value: m.val, source: 'From chat' }) }, entry([gp.id], 'Changed ' + pad(gp.n) + ' · ' + gp.name, cur(gp).value, m.val, 'from chat')); },
+        dismiss: function(){ self.setState({ chatLog: setEntry('dismissed') }); } };
+    });
+
+    function scopeConfirmUpd(){
+      var k = (s.seq || 0) + 1;
+      return { confirmed: true, seq: k, log: (s.log || []).concat([{ k: k, type:'event', phase:'Paper map', label:'Scope confirmed', detail: scModsLong + ' · claims in scope ' + scClaims + ' · ' + alignN + ' settings enter alignment, ' + (GAP_TOTAL - alignN) + ' are left to your code' }]) };
+    }
+    var toast = s.toast;
+    return {
+      noop: function(){},
+      papers: papers,
+      tabStreamCls: 'tab' + (view === 'stream' ? ' on' : ''), tabStreamSel: view === 'stream' ? 'true' : 'false',
+      tabMapCls: 'tab' + (view === 'map' ? ' on' : ''), tabMapSel: view === 'map' ? 'true' : 'false',
+      tabScopeCls: 'tab' + (view === 'scope' ? ' on' : ''), tabScopeSel: view === 'scope' ? 'true' : 'false',
+      showPend: s.confirmed && !s.generating && pendingHigh > 0,
+      isScope: view === 'scope', isMapOrScope: view === 'map' || view === 'scope',
+      pageTitle: view === 'scope' ? 'Set the scope' : 'Review the paper', pageCap: view === 'scope' ? 'Step 2 of 4 · choose what to build' : 'Step 1 of 4 · understand it first',
+      tabLogCls: 'tab' + (view === 'log' ? ' on' : ''), tabLogSel: view === 'log' ? 'true' : 'false',
+      mapNeeds: !s.confirmed, confirmed: s.confirmed, notConfirmed: !s.confirmed,
+      goStream: function(){ self.setState({ view: 'stream' }); },
+      goMap: function(){ self.setState({ view: 'map', reviewed: true }); },
+      goLog: function(){ self.setState({ view: 'log' }); },
+      goClaims: function(){ self.setState({ view: 'map', reviewed: true }); },
+      goMods: function(){ self.setState({ view: 'scope', reviewed: true }); },
+      isMap: view === 'map', isStream: view === 'stream', isLog: view === 'log',
+      isClaims: sub === 'claims', isMods: sub === 'modules',
+      share: function(){ showToast('Link to this map copied. Viewers see the same scope.'); },
+      claims: claims, prems: prems, claimOnN: claimOnN, claimStrip: claimStrip, newStrip: newStrip, wnCols: wnCols, contribs: contribs, bars: bars, ktext: ktext,
+      mods: mods, md: md, buildN: buildN,
+      onlyLoss: function(){ change({ parts: ONLY_LOSS, selMod: 'm4' }, 'Scope set to the core method: the Lq loss.'); },
+      allNew: function(){ change({ parts: ALL_NEW, selMod: 'm5' }, 'Scope set to all new parts: the Lq loss and the pruning loop.'); },
+      buildAll: function(){ change({ parts: ALL_BUILD }, 'Every part of all 6 modules will be built from the paper.'); },
+      lossCls: preset === 'loss' ? 'chip on' : 'chip', lossOn: preset === 'loss' ? 'true' : 'false',
+      newCls: preset === 'new' ? 'chip on' : 'chip', newOn: preset === 'new' ? 'true' : 'false',
+      buildAllCls: preset === 'all' ? 'chip on' : 'chip', buildAllOn: preset === 'all' ? 'true' : 'false',
+      customScope: preset === 'custom',
+      scClaims: scClaims, scMods: scMods, scModsLong: scModsLong,
+      scAlign: alignN + ' settings · ' + alignHigh + ' high',
+      scCmp: claimOnN ? (allBuild ? 'The paper’s numbers' : 'Your baseline') : '—',
+      scCompute: scCompute,
+      confirmDisabled: buildN === 0,
+      confirmLabel: s.confirmed ? 'Go to Generate the code →' : 'Confirm scope →',
+      confirm: function(){
+        if (self.state.confirmed) { self.setState({ view: 'stream' }); return; }
+        self.setState(scopeConfirmUpd());
+        showToast('Scope confirmed. Pre-run alignment now covers ' + alignN + ' settings.');
+      },
+      mapBadgeCls: s.confirmed ? 'badge done' : 'badge', mapBadgeText: s.confirmed ? 'Confirmed' : 'Set scope',
+      propOpen: s.prop === 'open', propApplied: s.prop === 'applied', propDismissed: s.prop === 'dismissed',
+      propApply: function(){
+        self.setState({ prop: 'applied', propUndo: snap(), parts: ONLY_LOSS, confirmed: false, view: 'scope', selMod: 'm4' });
+      },
+      propDismiss: function(){ self.setState({ prop: 'dismissed' }); },
+      undoProp: function(){ var u = self.state.propUndo; if (u) self.setState({ parts: u.parts, inc: u.inc, confirmed: u.confirmed, prop: 'open', propUndo: null }); },
+      askC4: function(){ say('Why is C4 weak?', 'Table 2 reports one run with no standard deviation, and the margin over Wang et al. is 0.27 points. The cross-entropy, Forward and Wang et al. numbers are copied from that paper, and the open-set model is only called “a shallow CNN”, so R2C has to fill it in (setting 03).'); },
+      askP3: function(){ say('What if P3 is wrong?', 'Pruning drops samples whose predicted probability for their label is at or below k = 0.5. If clean and mislabeled samples overlap more than in Fig. 1c, pruning throws away clean data too, and C3 could flip. Checking C3 also tests this premise.'); },
+      chatInput: s.chatInput,
+      onChatInput: function(e){ self.setState({ chatInput: e.target.value }); },
+      onChatKey: function(e){ if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } },
+      sendChat: sendChat,
+      toastOn: !!toast, toastText: toast ? toast.text : '', toastUndo: !!(toast && (toast.undo || toast.entry)),
+      undoToast: function(){ var t = self.state.toast; if (!t) return; if (t.entry) { revert(t.entry); return; } var u = t.undo; if (u) self.setState({ parts: u.parts, inc: u.inc, confirmed: u.confirmed, toast: null }); },
+      askN: asked.length, draftN: draftN, sentN: sentN, appliedN: appliedN,
+      basketMeta: sentN + appliedN > 0 ? (sentN + ' sent · ' + appliedN + ' applied') : (draftN + ' drafted'),
+      alignN: alignN, alignHigh: alignHigh, pendingHigh: pendingHigh, noHigh: hiIds.length === 0, allSettings: statedN + alignN, statedN: statedN, lowN: lowN, alignDrop: GAP_TOTAL - alignN,
+      hiCard: hiCard, hiRows: hiRows, loRows: loRows, levels: levels, whyRows: whyRows, confName: LEVELS[lvl - 1].name, nowPos: ((lvl - 1) * 20 + 10) + '%', showBand: allBuild, noBand: !allBuild,
+      diffOpen: diffOpen, setupRows: setupRows, diffCount: diffCount, sameCount: sameCount, setupTotal: setupTotal,
+      sameOpenAttr: s.sameOpen ? 'true' : 'false', sameLabel: s.sameOpen ? 'Show differences only' : ('See all ' + setupTotal + ' setup items (' + SAME.length + ' identical)'),
+      toggleSame: function(){ self.setState({ sameOpen: !s.sameOpen }); },
+      alBadgeCls: s.confirmed ? 'badge' : 'pend', alBadge: s.confirmed ? (pendingHigh ? 'Needs your review' : 'Ready') : 'Provisional',
+      footWarn: pendingHigh ? pendingHigh + ' high-impact settings on temporary values' : 'Ready to run',
+      startLabel: s.confirmed ? 'Confirm and generate modules →' : 'Confirm scope and alignment →',
+      startGen: function(){
+        var upd = s.confirmed ? { log: s.log, seq: s.seq } : scopeConfirmUpd();
+        var k = (upd.seq || 0) + 1;
+        upd.log = upd.log.concat([{ k: k, type:'event', phase:'Pre-run', label:'Pre-run alignment confirmed', detail: pendingHigh + ' high-impact settings on temporary values · ' + asked.length + ' questions for the authors' }]);
+        upd.seq = k; upd.generating = true; upd.found = false; upd.view = 'stream';
+        upd.chatLog = s.chatLog.concat([{ cls:'msg', who:'R2C', text:'Alignment confirmed. I’m writing the modules one by one, each with its own unit tests. If I find a setting the paper doesn’t pin down, it shows up here and in the Alignment log.' }]);
+        self.setState(upd);
+        if (s.parts.m5[2]) setTimeout(function(){
+          var st = self.state; var kk = (st.seq || 0) + 1;
+          self.setState({ found: true, seq: kk, log: st.log.concat([{ k: kk, type:'event', phase:'While coding', label:'New gap found · 10 Which model each prune step uses', detail:'§4.2 and Algorithm 1 disagree. R2C uses the best-validation checkpoint for now.' }]),
+            chatLog: st.chatLog.concat([{ cls:'msg', who:'R2C', text:'While writing the pruning loop I found a setting the paper states two ways (10 · Which model each prune step uses). I’m using the best-validation checkpoint for now. It’s in the Code generation card and the Alignment log.' }]) });
+        }, 1600);
+      },
+      confirmDisabled: buildN === 0,
+      notGenerating: !s.generating, generating: !!s.generating,
+      reopen: function(){ self.setState({ generating: false }); },
+      genSteps: genSteps, newGapShow: ngShow, ng: ng,
+      goLogAll: function(){ self.setState({ view: 'log' }); },
+      goLogHigh: function(){ self.setState({ view: 'log' }); setTimeout(function(){ try { var el = document.getElementById('lvl-high'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch (e) {} }, 120); },
+      goLogLow: function(){ self.setState({ view: 'log' }); setTimeout(function(){ try { var el = document.getElementById('lvl-low'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch (e) {} }, 120); },
+      goLogDiff: function(){ self.setState({ view: 'log' }); setTimeout(function(){ try { var el = document.getElementById('part2'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch (e) {} }, 120); },
+      acceptAllLabel: lowUndecided > 0 ? ('Accept all ' + lowUndecided) : 'All reviewed', acceptLowFn: acceptLowAction,
+      histN: histRows.length, histRows: histRows,
+      detailing: !!dt, dt: dt || {}, closeDetail: function(){ self.setState({ detail: null }); },
+      editing: !!ed, ed: ed || { opts: [] }, closeEdit: function(){ self.setState({ edit: null }); },
+      basketOpen: !!s.basket, openBasket: function(){ self.setState({ basket: true, edit: null, detail: null, copied: false }); }, closeBasket: function(){ self.setState({ basket: false }); },
+      mailClick: function(){ self.setState({ sendCheck: 'mail' }); },
+      sendCheck: !!s.sendCheck && draftN > 0, sendQ: s.sendCheck === 'issue' ? 'Did you post the issue on GitHub?' : 'Did the email go out?',
+      sendYes: function(){ markSent(); self.setState({ sendCheck: null }); }, sendNo: function(){ self.setState({ sendCheck: null }); },
+      qItems: qItems, basketMailHref: basketMailHref, noDrafts: draftN === 0,
+      sendNote: draftN > 0 ? ('Opens an email with the ' + draftN + ' drafted questions. Add the authors’ address from the paper’s first page.') : 'All questions have been sent.',
+      copyLabel: s.copied ? 'Copied' : 'Copy as GitHub issue',
+      copyIssue: function(){ try { navigator.clipboard.writeText(issueText); } catch (e) {} self.setState({ copied: true, sendCheck: 'issue' }); },
+      chatView: chatView,
+      propOpen2: false,
+      hideToast: function(){ self.setState({ toast: null }); },
+      paperReady: s.loaded === 'ready', notReady: s.loaded !== 'ready', noPaper: s.loaded === 'none', parsing: s.loaded === 'parsing',
+      onUpload: function(e){
+        var f = e && e.target && e.target.files && e.target.files[0];
+        if (!f) return;
+        if (self.state.loaded === 'none') {
+          try { e.target.value = ''; } catch (err) {}
+          self.setState({ loaded: 'parsing', openProj: merge(self.state.openProj || {}, 'p1', true) });
+          setTimeout(function(){ self.setState({ loaded: 'ready', view: null }); }, 2500);
+          return;
+        }
+        var id = 'u' + Date.now();
+        var title = String(f.name || 'Untitled paper').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ');
+        var op = merge(self.state.openProj || {}, id, true);
+        self.setState({ uploads: [{ id: id, title: title, state: 'parsing' }].concat(self.state.uploads || []), openProj: op });
+        try { e.target.value = ''; } catch (err) {}
+        showToast('Uploaded “' + title + '”. Parsing the paper…');
+        setTimeout(function(){
+          self.setState({ uploads: (self.state.uploads || []).map(function(u){ return u.id === id ? merge(u, 'state', 'ready') : u; }) });
+          showToast('“' + title + '” is ready to review.');
+        }, 2500);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

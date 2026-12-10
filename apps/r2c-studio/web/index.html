@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R2C Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <button class="icon-btn side-toggle" data-action="toggleSide" title="Show or hide conversations (⌘B)"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/></svg></button>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">R2C</span>
+        <span class="brand-sub">Studio</span>
+      </div>
+      <div class="crumbs">
+        <button class="crumb" id="workspaceBtn" data-action="projects" title="Projects"></button>
+        <span class="crumb-sep">/</span>
+        <button class="crumb" id="paperBtn" data-menu="paperMenu"></button>
+      </div>
+      <div class="topbar-right">
+        <button class="model-pill" id="modelBtn" data-menu="modelMenu"></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme"></button>
+      </div>
+    </header>
+
+    <nav class="rail" id="rail" aria-label="Views"></nav>
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="center" id="center"></main>
+    <main class="compare-page" id="comparePage"></main>
+    <div class="resizer" id="resizer" title="Drag to resize"></div>
+    <section class="runpane" id="runpane" aria-label="Run"></section>
+    <main class="settings-page" id="settingsPage"></main>
+    <main class="projects-page" id="projectsPage"></main>
+  </div>
+
+  <input type="file" id="fileInput" accept=".pdf,.md" multiple hidden>
+  <div id="menus"></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="app.js"></script>
+  <script src="projects.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

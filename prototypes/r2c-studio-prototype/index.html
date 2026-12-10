@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R2C Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="collab.css?v=3">
+  <link rel="stylesheet" href="branch.css?v=1">
+  <link rel="stylesheet" href="continue.css?v=1">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">R2C</span>
+        <span class="brand-sub">Studio</span>
+      </div>
+      <div class="crumbs">
+        <button class="crumb" id="workspaceBtn" data-menu="workspaceMenu"></button>
+        <span class="crumb-sep">/</span>
+        <button class="crumb" id="paperBtn" data-menu="paperMenu"></button>
+      </div>
+      <div class="topbar-right">
+        <button class="model-pill" id="modelBtn" data-menu="modelMenu"></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme"></button>
+        <button class="avatar-btn top" id="profileBtn" data-menu="profileMenu" aria-label="Profile and projects"></button>
+      </div>
+    </header>
+
+    <nav class="rail" id="rail" aria-label="Views"></nav>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="center" id="center"></main>
+
+    <div class="resizer" id="resizer" title="Drag to resize"></div>
+
+    <section class="runpane" id="runpane" aria-label="Run"></section>
+
+    <main class="settings-page" id="settingsPage"></main>
+
+    <main class="collab-page" id="collabPage"></main>
+  </div>
+
+  <div class="proto"><button data-menu="protoMenu">Prototype: scenario</button></div>
+
+  <div id="menus"></div>
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=8"></script>
+  <script src="collab.js?v=4"></script>
+  <script src="branch.js?v=2"></script>
+  <script src="continue.js?v=1"></script>
+  <script src="admin.js?v=2"></script>
+</body>
+</html>

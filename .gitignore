@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+.studio/
+.pm/
+r2c_runs/
+~$*

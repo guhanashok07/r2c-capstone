@@ -19,6 +19,7 @@ All code, prototypes and design files live in one repository, r2c-capstone. The 
 - Overall Approach
 - User Research
 - System Architecture
+- User Journey
 - Pre-alignment (three sections)
 - Collaboration
 - R2C Studio and the Chat Assistant
@@ -237,6 +238,81 @@ The engine's strength is structural. The process is enforced by code rather than
 ## Files the surfaces rely on
 
 Each run writes structured files that any surface can read. The most important are details/final_manifest.json (label, disclosures, stage summary), .pipeline/claims_ledger.json (claims and their status), .pipeline/probe_report.json (check results), .pipeline/progress.json (live stage state) and the .halt file, which gives the exact reason a run stopped. A future team should agree with Honda on which of these fields stay stable.
+
+
+# User Journey
+
+
+### Document Metadata & Version Control
+
+
+| Property | Value |
+|---|---|
+| Author | Manman Lu |
+| First Edit | Nov 21, 2026 |
+| Latest Edit | Nov 21, 2026 |
+| Status |  |
+
+
+### Summary
+
+This section follows one researcher through R2C Studio from sign-in to sharing results. It joins the three feature tracks into one product flow: the project workspace and chat (collaboration), pre-run alignment before code is written, and the output dashboard with connectors (outputs beyond code).
+
+*[Diagram: see the Word version]*
+
+The board's legend marks each box as existing and unchanged, existing and updated, a new screen or step, a new dashboard tab, a media connector or a platform connector. The full board is in Figma: figma.com/board/5YOfCHG7loOu4flKeb6KMW.
+
+
+## 1. Entry and projects
+
+The researcher signs in and lands on Projects home. From there they open My Projects or Shared with Me, or create a new project and invite collaborators. Every path leads to the project's papers.
+
+
+## 2. Project knowledge base
+
+The first view of a project is its papers. The researcher can upload papers, stored in the cloud or locally, and then chooses what to do: Run R2C or Ask AI. Ask AI opens a private, general chat. Run R2C lets them select one or many papers, watch the run in progress, and then open the run output. From the output they can open the Output Dashboard, run the generated code in a notebook, or ask the AI clarifying questions about the result.
+
+
+## 3. Understand the paper and align before code generation
+
+Before code is written, the flow has two stages.
+
+- Understand the target paper. Optionally, upload several papers and compare approaches to decide which one best fits the goal. Then choose the target paper and review its summary: the claim, the key contributions and the new modules.
+- Align scope and settings. Set the scope of code generation by module and sub-module. Review the settings, especially the missing and high-impact ones, and change to an alternative value where needed. Confirm all settings, then start code generation. The result flows into the same run output as above.
+
+## 4. AI chat on the output
+
+The researcher first decides who can see a chat. A chat in the shared workspace is the main conversation, tied to a goal. Every message carries the sender's name and time as an audit trail, and the conversation can branch into numbered branches and sub-branches (for example 1.1 to 1.5). A private chat is visible only to its owner. The chat side panel shows the main conversation, papers and outputs with links into the dashboard tabs, a comparison of two branches, the research history (papers used and the audit trail) and the activity feed, including what connectors sent or synced.
+
+
+## 5. Output dashboard
+
+The R2C Run page shows a status banner (running, stopped or done), stat tiles for stages, elapsed time, dispatches and issues, and a stage table. While a run is going, the tiles and table update live and tabs fill in stage by stage. If the run stopped, the page offers the report summary and a Resume or Re-run. When the run is done or partly done, seven tabs open:
+
+
+| Tab | What it shows | What the user can do |
+|---|---|---|
+| Code | The generated package with a git connection, and how each stage built it | Browse files, run in a notebook, push to or open in a repository |
+| Dataset | The schema and a public or synthetic sample the code runs on | Preview rows, swap the sample, download or publish |
+| Experiment | A rerun of the paper's experiment compared with the paper's reported numbers | Change parameters, re-run, compare runs side by side |
+| Decision | The evidence weighed into a recommended next step: adopt, extend or drop | Accept, or challenge it, which opens a chat branch |
+| Teaching module | A short interactive lesson and quiz | Change inputs, take the quiz, try a harder version |
+| Knowledge graph | A clickable graph of related work around the paper's method | Open a node, add a related paper to the project |
+| Evidence card | How strong each claim is: strong, partial, weak or missing | Open a claim to see its source passage and supporting output |
+
+Every tab carries a note on assumptions and missing details, an Ask AI button that attaches the tab's context, and a way to send the tab's content through a connector. Tabs on the idea board but not in the prototype yet are Simulation, Research Assistant, Research Gap Map, Product, and Patent or Invention.
+
+
+## 6. Connectors
+
+Connectors take output out of R2C. Media connectors are one-way exports from output to content: slides and docs (Google Slides, Docs, Notion), video and audio explainers (YouTube, Loom, podcasts), and visuals and posts (Figma, Canva, LinkedIn, X). Platform connectors are two-way links that keep syncing: code and compute (GitHub, Colab, Jupyter), data and ML (Hugging Face, Kaggle, Weights and Biases), CAD and simulation (Tinkercad, AutoCAD), and learning and research (Coursera and other learning platforms, Zotero).
+
+If the account is not connected yet, the user authorizes it (OAuth) and an admin policy check runs. The user then picks the tab output and its format, previews it, and sends it (media) or syncs it (platform). A confirmation links to the result, and the action is logged in the chat's activity and research history. Platform connectors show whether the sync is up to date or stale.
+
+
+## Navigation and account
+
+The left rail gives access to papers, projects, sessions (conversations), run history (all runs) and research tools (plugins). The avatar menu holds My projects, My profile, Settings (including connected accounts) and, for admins only, the usage dashboard with connector permissions.
 
 
 # Pre-alignment System Architecture: MCP plugin Allows Seamless Integration
@@ -806,7 +882,7 @@ Where every deliverable lives.
 | R2C engine | Honda 99P Labs | github.com/honda-research-institute/research2code |
 | Design system | Guhan, Manman | docs/design-system |
 | Final presentation, Dec 4 | Manman | docs/presentations |
-| End-to-end user flow in Figma | Archana | Link to be added by Archana |
+| End-to-end user flow (FigJam) | Archana, Guhan | figma.com/board/5YOfCHG7loOu4flKeb6KMW (also docs/user-journey) |
 
 
 # Team & Contribution

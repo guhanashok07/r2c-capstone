@@ -21,6 +21,7 @@ Start with the final report: [`docs/final-report/R2C Final Documentation.docx`](
 | [`apps/deploy`](apps/deploy) | Fly.io deploy scripts for hosted R2C Studio | Guhan | A Fly.io account |
 | [`docs/final-report`](docs/final-report) | Final documentation | Team | |
 | [`docs/presentations`](docs/presentations) | Final presentation (Dec 4) and Honda's open-source announcement | Manman | |
+| [`docs/user-journey`](docs/user-journey) | Product user flow from sign-in to connectors (FigJam export) | Guhan, Archana | |
 | [`docs/design-system`](docs/design-system) | Design system v0.2 and the pre-alignment design spec | Guhan, Manman | |
 | [`engine/security-sandbox`](engine/security-sandbox) | OS sandbox for LLM-written code: full patch against Honda's engine plus every changed file | Boyu | An R2C engine checkout |
 | [`engine`](engine) | Where to get the R2C engine, and which version to use | | |

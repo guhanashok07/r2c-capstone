@@ -8,16 +8,28 @@ This document is the final record of the Research to Code (R2C) capstone. It exp
 
 ## How to use this document
 
-Read the Executive Summary first. The sections after it follow the order of the work: approach and research, then the system, then each feature track, then the Experiments Log and Learnings Field Guide, and finally the handover.
+Read the Executive Summary first. It is written so that someone who missed the final presentation can understand what we did, what we found and what we recommend. The sections after it give the problem, our approach and research, the options we weighed, the system and each feature track, then our recommendations, key learnings, experiments log and retrospective.
 
-All code, prototypes and design files live in one repository, r2c-capstone. The section Artifacts and Links lists where each piece is and how to run it.
+All code, prototypes and design files live in one repository, r2c-capstone (github.com/guhanashok07/r2c-capstone). The section Artifacts and Links lists where each piece is and how to run it.
 
+
+## Key terms
+
+- R2C engine. Honda 99P Labs' open-source pipeline that turns a research paper into an importable Python package and a trust report.
+- Code agent. An AI coding assistant a developer already uses, such as Claude Code, GitHub Copilot or Cursor.
+- MCP (Model Context Protocol). An open standard that lets a code agent call outside tools. An MCP plugin runs inside the user's code agent.
+- Pre-run alignment. Our flow for confirming what to build and which settings to use before any code is generated.
+- Setting. A value the code needs, such as a learning rate, batch size or preprocessing step. Papers often leave some out.
+- Trust label. R2C's rating of how far a result can be trusted, such as verified or draft, always shown with what it does not cover.
+- Wizard of Oz prototype. A prototype that looks and behaves like the product but scripts parts that are not built yet.
 
 ## Contents
 
 - Executive Summary
+- Problem Context and Problem Statement
 - Overall Approach
 - User Research
+- Solution Options
 - System Architecture
 - User Journey
 - Pre-alignment (three sections)
@@ -26,9 +38,10 @@ All code, prototypes and design files live in one repository, r2c-capstone. The 
 - Outputs Beyond Code
 - Security: OS Sandbox for LLM-Written Code
 - Design System
+- Recommendations for Next Steps and Handover
+- Key Learnings (Learnings Field Guide)
 - Experiments Log
-- Learnings Field Guide
-- Future Scope and Handover
+- Retrospective
 - Artifacts and Links
 - Team & Contribution
 - Appendix: Team Checklist
@@ -41,10 +54,10 @@ All code, prototypes and design files live in one repository, r2c-capstone. The 
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Archana Vijayan Kamath (written up by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -67,10 +80,68 @@ The R2C engine already produces code and an honest trust report. However, it ran
 - Outputs beyond code (Nags). Three prototypes that turn a paper into a simulation, a research-gap analysis, or a hands-on lesson, plus extra output tabs for the R2C viewer.
 - Security sandbox (Boyu). Every step that runs LLM-written code now runs inside an OS-level sandbox with no network, no access to keys and no access to the home directory.
 
+## What this gives Honda
+
+- Evidence on who needs R2C and why: six user interviews, an expert interview, social listening, a benchmark of existing tools and three concept tests, all pointing to one need: confirm the paper's settings before generating code.
+- A tested design for that need (pre-run alignment), with a plan to build it as a plugin that runs inside the code agent users already have, so users pay nothing extra for models.
+- Working software Honda can run today: R2C Studio, which runs the real engine without a terminal, and a sandbox that makes it safe to run LLM-written code on a researcher's computer.
+- Three directions for getting research used beyond code (simulation, research gaps, hands-on learning), each with a working prototype.
+- One repository with every prototype, the app, the design system and this report, so a new team can start without the original team.
+
+## What we did not get to
+
+We did not measure results. The evaluation plan in this document is written but has not been run, so our evidence is qualitative. The MCP plugin is designed but not built, and the outputs beyond code run on demo data.
+
+
 ## What we recommend next
 
-Build pre-run alignment as an MCP plugin, run the evaluation plan in this document on five papers and three to five users, and contribute the sandbox back to Honda's main repository. The Future Scope and Handover section lists the full order of work.
+Build pre-run alignment as an MCP plugin, run the evaluation plan in this document on five papers and three to five users, and contribute the sandbox back to Honda's main repository. The Recommendations for Next Steps and Handover section lists the full order of work.
 
+
+# Problem Context and Problem Statement
+
+
+### Document Metadata & Version Control
+
+
+| Property | Value |
+|---|---|
+| Author | Guhan Ashok Ganesh |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
+
+
+### Summary
+
+Many research papers cannot be turned into working code without guesswork, because they leave out settings that decide the result. Honda's R2C engine already turns papers into code with an honest trust report, but it was hard to use and did not help users settle those missing settings. Our problem was to make R2C useful to the people who rebuild methods from papers.
+
+
+## Context
+
+Researchers and engineers often need to rebuild a method from a paper before they can compare against it, extend it or decide whether to adopt it. Most papers do not come with usable code. One study found that only about 19.5% of papers at top machine learning conferences in 2024 released official code (Paper2Code, arXiv 2504.17192). AI agents can help, but they are not yet reliable on their own: in the PaperBench benchmark, the best agent reproduced about 21% of the graded parts of 20 papers, while machine learning PhDs reached about 41% in 48 hours (arXiv 2504.01848).
+
+Honda Research Institute's 99P Labs built R2C to close this gap and open-sourced it in September 2026. R2C runs a fixed 13-stage pipeline that turns a paper into an explained, importable Python package, checks it against tests written in advance, and labels how far the result can be trusted. Its strength is that the process is enforced by code, so the model does not grade its own work.
+
+When our project began, R2C was used through a terminal, an agent window, a read-only progress page and a folder of markdown files. Honda brought our team in to solve this interface problem. After the midterm, Honda widened the brief: help bridge research to product, not only research to code.
+
+
+## What we found was really wrong
+
+- Setup and failures were opaque. Every problem we hit when we set R2C up ourselves came from state the user could not see, such as which settings were loaded, whether a run had started, and why it stopped.
+- The real obstacle sits before the code. Users told us that getting code is rarely the hard part. The hard part is the settings a paper leaves out. When those are guessed, the code may run but the results do not match, and users cannot tell why.
+- Users work in their own tools and on their own data. Product teams care about results in their own environment, and researchers did not want another standalone app.
+
+## Problem statement
+
+Researchers and applied ML teams who rebuild methods from papers cannot reach a result they trust, because papers leave out settings that decide the result, and current tools, including R2C as it stood, either guess those settings silently or make them hard to see and resolve. How might R2C help these users confirm what to build and which settings to use before code is generated, inside the tools they already use, and carry that record forward into product work?
+
+
+## Scope and success criteria
+
+- In scope: the user experience around Honda's engine, new features that help users understand and use papers, and the security of running generated code. Honda's pipeline itself was treated as fixed.
+- Out of scope: improving the engine's code quality or speed, which a separate unit of the team owned.
+- Success means users can see and settle every unclear setting before code is generated, can run R2C without a terminal, and can hand the result to a team or product without losing the record of decisions. The evaluation plan turns this into measurable targets.
 
 # Overall Approach
 
@@ -80,10 +151,10 @@ Build pre-run alignment as an MCP plugin, run the evaluation plan in this docume
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
+| Author | Manman Lu (written up by Guhan Ashok Ganesh) |
 | First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -123,10 +194,10 @@ After the midterm, Honda asked us to help bridge research to product, not only r
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
+| Author | Manman Lu (written up by Guhan Ashok Ganesh) |
 | First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -190,6 +261,54 @@ All three users said that aligning before generation fits how they already work.
 - Start from basic defaults. Too many choices up front is tiring. Missing settings should start from standard values, which also makes it easier to trace a problem to its cause.
 - Work in any code agent. A separate app is not ideal. Users want this inside the agent they already use. This led to the MCP plugin design.
 
+# Solution Options
+
+
+### Document Metadata & Version Control
+
+
+| Property | Value |
+|---|---|
+| Author | Guhan Ashok Ganesh |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
+
+
+### Summary
+
+We weighed several ways to deliver R2C to users. We built a standalone web app first because it let us test the experience quickly, and users then told us they would rather use R2C inside the code agent they already have. That is why we recommend an MCP plugin for pre-run alignment, with the web app as the home for team and hosted use.
+
+
+## How to deliver R2C to users
+
+
+| Option | What it means | Strengths | Weaknesses | What we decided |
+|---|---|---|---|---|
+| 1. Improve the existing terminal workflow | Better setup steps, clearer errors and documentation around today's commands | Cheapest. No new software to maintain | Leaves the hidden state in place and keeps R2C expert-only | Not pursued on its own. Its fixes, such as naming the exact cause of a stopped run, went into R2C Studio |
+| 2. Standalone web app (R2C Studio) | One app to pick papers, run R2C, read results and chat, with no terminal | Full control of the experience. Room for collaboration, history and a hosted version | Another app to adopt. Needs its own model key. Concept-test users said a separate app is not ideal | Built as a prototype and a working app. Recommended as the home for team and hosted use |
+| 3. Plugin inside the user's code agent (MCP) | R2C's pre-run alignment opens inside Claude Code, Copilot or Cursor, and the agent's own model does the work | No new app. No extra model cost. The code and the decision record stay in the user's own project, which eases the move to production | Depends on each agent's plugin support. Less control over the screen | Recommended for pre-run alignment. Designed in detail, not built |
+| 4. Hosted platform for teams | Sign-in through the organization, shared projects, roles and an activity log | Supports team review and an audit trail | Needs someone to run it and secure it | Built as an optional mode of R2C Studio. Recommended after the plugin |
+
+
+## How to generate code from a paper
+
+
+| Option | Strengths | Weaknesses | What we decided |
+|---|---|---|---|
+| Generate in one go | Fast. Matches how many researchers use code agents today | When results do not match, users cannot tell which setting caused it, and the code is often abandoned | Not recommended as the default |
+| Align first, then build module by module | Matches what the successful users in our research did. Every unclear setting is settled and recorded before code is written | More steps before the first line of code | Chosen. This is pre-run alignment, with default values so users are not overwhelmed |
+
+
+## How to offer outputs beyond code
+
+
+| Option | Strengths | Weaknesses | What we decided |
+|---|---|---|---|
+| Separate tools for simulation, research gaps and learning | Each can be built and tested on its own | Users have to leave R2C and start again for each one | Built this way as prototypes, to test each idea quickly |
+| Tabs in one output dashboard | One place for everything about a paper, sharing the same run data and chat | Harder to build, and needs the engine's output to stay stable | Recommended. The User Journey shows these as dashboard tabs |
+
+
 # System Architecture
 
 
@@ -198,10 +317,10 @@ All three users said that aligning before generation fits how they already work.
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Nags Hanumanthappa (written up by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -248,10 +367,10 @@ Each run writes structured files that any surface can read. The most important a
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Guhan Ashok Ganesh and Archana Vijayan Kamath |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -326,7 +445,7 @@ The left rail gives access to papers, projects, sessions (conversations), run hi
 | Author | Manman Lu |
 | First Edit | Nov 21, 2026 |
 | Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Status | In Review |
 
 
 ### Summary
@@ -367,7 +486,7 @@ The user decides at three points: scope, Pre-alignment, and new gaps found while
 | Author | Manman Lu |
 | First Edit | Nov 21, 2026 |
 | Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Status | In Review |
 
 
 ### Summary
@@ -459,10 +578,10 @@ Three links tie the lanes together.
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Manman Lu (written up by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -511,10 +630,10 @@ A setting counts as aligned if it matches the true value, or if R2C flagged it a
 
 | Property | Value |
 |---|---|
-| Author | Archana Vijayan Kamath |
+| Author | Archana Vijayan Kamath (written up by Guhan Ashok Ganesh) |
 | First Edit | Nov 23, 2026 |
-| Latest Edit | Dec 1, 2026 |
-| Status |  |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -560,10 +679,10 @@ The hosted mode of the R2C Studio app already implements the server side of seve
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Guhan Ashok Ganesh |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -611,10 +730,10 @@ The prototype is complete and public on GitHub Pages. The app works locally agai
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Nags Hanumanthappa (written up by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -666,10 +785,10 @@ We mapped 21 ways to move a research idea into a product people use, in five gro
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Boyu Liu (written up by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -710,10 +829,10 @@ github.com/Ender-600/research2code, main branch (scripts/exec_sandbox.py and the
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Guhan Ashok Ganesh |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -741,7 +860,7 @@ docs/design-system in the repository holds the visual reference (HTML and PDF), 
 Still open: the product name (R2C Studio or Paper2Code), a logo, and moving the new values into the Studio code.
 
 
-# Experiments Log
+# Recommendations for Next Steps and Handover
 
 
 ### Document Metadata & Version Control
@@ -749,73 +868,10 @@ Still open: the product name (R2C Studio or Paper2Code), a logo, and moving the 
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
-
-
-### Summary
-
-A short record of what we tried and how it went, including what did not work. Each entry gives the date, what we tried and how, the result, and what we did next.
-
-- Sep 16, 2026. Expert interview on who does the work. Spoke with a CMU Robotics Institute professor for 15 minutes. Result: graduate students do most paper-to-code work, and code availability depends a lot on the field. Next: focus recruiting on graduate researchers in Computer Science, then Computational Biology.
-- Sep 2026. Social listening on reproduction pain. Read public discussions by ML researchers and research engineers. Result: five findings, led by "missing settings, not code, are the main problem". Next: test this in interviews.
-- Sep 25, 2026. Hypothesis review with Honda. Checked four hypotheses against interviews, social listening and a benchmark of existing tools. Result: need and applicability held. The claim that R2C produces better code than alternatives did not hold on code quality alone. Next: position R2C on its process and trust report, not code quality.
-- Sep to Oct 2026. Six user interviews on how people reproduce papers. Result: the people who succeed align on settings before generating code. Next: design pre-run alignment.
-- Oct 6, 2026. First-hand setup of the R2C engine, as a usability test of one. Result: nine points of friction before a run started, all caused by hidden state. The free-tier model quota ran out at Stage 1, and the report blamed the server. Next: build an app that hides the engine and explains failures.
-- Oct 6, 2026. Studio prototype v0 review. Built a clickable prototype on data from a real run. Result: it looked AI-generated, which we traced to the cream background and the Inter font. Next: neutral palette, Geist font, plum accent.
-- Oct 6, 2026. Studio chat on free-tier models. Result: one answer took 22 seconds of silence, and pipeline and chat shared one daily quota. The chat also named the wrong file for data loading. Next: model fallback with a 12-second first-response limit (answers now start in about 2 seconds), a separate chat key, and a code map for grounding.
-- Oct 9, 2026. Sponsor demo with a Wizard of Oz run on top of the real app. Result: the demo worked end to end. Having separate Chat and Work modes in the composer confused people. Next: removed Work mode and replaced it with one Run R2C button.
-- Oct 23, 2026. Outputs beyond code. Built simulation, research gap and learn-by-doing prototypes on demo packs. Result: early layouts distorted and had to be fixed, then each was redesigned as a workbench. Next: present to Honda.
-- Oct 30, 2026. Collaborative workspace. Added shared projects, roles, branching, continue-from-previous-research and an admin dashboard to the Studio prototype. Result: the flows work in the browser, but nothing is saved or enforced. Next: server-side roles.
-- Oct to Nov 2026. Concept tests of pre-run alignment with three users. Result: all three confirmed the core flow. They asked for comparison across papers, default-first settings and working inside their own code agent. Next: Compare approaches and the MCP plugin design.
-- Nov 2, 2026. Hosted R2C Studio. Added a server with sign-in, projects, roles, an activity log and Fly.io deploy scripts. Result: works and passes tests locally. Not yet used by real users. Next: connect it to the collaborative prototype's features.
-- Nov 5, 2026. Design system v0.2. Filled Manman's specification to bring pre-run alignment in line with Studio. Result: one set of values for all tracks. Next: move the values into code.
-- Nov 7 to 10, 2026. Security sandbox. First ran the whole pipeline in a container, then moved to a per-step OS sandbox for each step that runs generated code. Result: merged in Boyu's fork with tests. Next: offer it to Honda's main repository.
-- Nov 20, 2026. Post-midterm review with Honda. Result: pre-run alignment matched how researchers work. Honda asked us to bridge research to product and to focus on documentation. Next: one plan per feature track for the final presentation.
-- Dec 4, 2026. Final presentation and the Compare approaches mockup. Result: presented three demos and an evaluation plan. Next: hand over the documentation and the repository.
-
-# Learnings Field Guide
-
-
-### Document Metadata & Version Control
-
-
-| Property | Value |
-|---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
-
-
-### Summary
-
-What we now know that we did not know at the start, written for the next team that builds paper-to-code tools.
-
-- Sep 25, 2026. Missing settings are the problem, not code. Researchers can usually get code. What they cannot get are the hyperparameters, preprocessing and evaluation details the paper leaves out, and those decide whether the result matches. A paper-to-code tool should spend its effort finding and confirming those settings.
-- Oct 6, 2026. Hidden state is the biggest usability problem in agent tools. Every setup failure we hit came from state the user could not see: which settings were loaded, which server was running, whether a run existed, why it stopped. Show that state before the user needs to ask.
-- Oct 6, 2026. Read the exact cause, not the summary. The engine's plain-language report blamed the server for what was really a quota error, while the .halt file had the exact cause. When explaining failures to users, read the machine record and translate it.
-- Oct 9, 2026. Build the experience on real output and script the rest. A Wizard of Oz prototype on a real run's files let us test the experience long before live runs were reliable. Never show a finished result the engine did not produce, or the demo stops being evidence.
-- Oct 6, 2026. Free-tier models are not a base for a demo or a product. Quotas run out partway through runs, and pipeline and chat compete for the same quota. Plan for fallback models and separate keys from day one.
-- Nov 2026. Align before you generate. The users who succeed confirm scope and settings first, then build one module at a time. Tools should make that path the easy one.
-- Nov 2026. Go to where users already work. Users did not want another app. A plugin inside their code agent also removes the need for a separate API key.
-- Nov 10, 2026. Treat generated code as untrusted. Run each step in its own sandbox with no network and no access to keys, and fail closed: if the sandbox cannot start, do not run the step.
-- Oct 23, 2026. Say what the paper supports and what you assumed. Simulations, gap analyses and lessons are all more useful when they label which parts come from the paper and which were filled in.
-
-# Future Scope and Handover
-
-
-### Document Metadata & Version Control
-
-
-| Property | Value |
-|---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Nags Hanumanthappa (written up by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -851,6 +907,112 @@ This section is for whoever picks R2C up next. It lists what to do first, what i
 - Every prototype runs on a laptop with Python 3 and a browser. None needs a paid key. The Studio app needs a model key to run the real pipeline.
 - For questions about a feature track, contact its owner in the Team & Contribution section.
 
+# Key Learnings (Learnings Field Guide)
+
+
+### Document Metadata & Version Control
+
+
+| Property | Value |
+|---|---|
+| Author | Team (compiled by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
+
+
+### Summary
+
+What we now know that we did not know at the start, written for the next team that builds paper-to-code tools.
+
+- Sep 25, 2026. Missing settings are the problem, not code. Researchers can usually get code. What they cannot get are the hyperparameters, preprocessing and evaluation details the paper leaves out, and those decide whether the result matches. A paper-to-code tool should spend its effort finding and confirming those settings.
+- Oct 6, 2026. Hidden state is the biggest usability problem in agent tools. Every setup failure we hit came from state the user could not see: which settings were loaded, which server was running, whether a run existed, why it stopped. Show that state before the user needs to ask.
+- Oct 6, 2026. Read the exact cause, not the summary. The engine's plain-language report blamed the server for what was really a quota error, while the .halt file had the exact cause. When explaining failures to users, read the machine record and translate it.
+- Oct 9, 2026. Build the experience on real output and script the rest. A Wizard of Oz prototype on a real run's files let us test the experience long before live runs were reliable. Never show a finished result the engine did not produce, or the demo stops being evidence.
+- Oct 6, 2026. Free-tier models are not a base for a demo or a product. Quotas run out partway through runs, and pipeline and chat compete for the same quota. Plan for fallback models and separate keys from day one.
+- Nov 2026. Align before you generate. The users who succeed confirm scope and settings first, then build one module at a time. Tools should make that path the easy one.
+- Nov 2026. Go to where users already work. Users did not want another app. A plugin inside their code agent also removes the need for a separate API key.
+- Nov 10, 2026. Treat generated code as untrusted. Run each step in its own sandbox with no network and no access to keys, and fail closed: if the sandbox cannot start, do not run the step.
+- Oct 23, 2026. Say what the paper supports and what you assumed. Simulations, gap analyses and lessons are all more useful when they label which parts come from the paper and which were filled in.
+
+# Experiments Log
+
+
+### Document Metadata & Version Control
+
+
+| Property | Value |
+|---|---|
+| Author | Team (compiled by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
+
+
+### Summary
+
+A short record of what we tried and how it went, including what did not work. Each entry gives the date, what we tried and how, the result, and what we did next.
+
+- Sep 16, 2026. Expert interview on who does the work. Spoke with a CMU Robotics Institute professor for 15 minutes. Result: graduate students do most paper-to-code work, and code availability depends a lot on the field. Next: focus recruiting on graduate researchers in Computer Science, then Computational Biology.
+- Sep 2026. Social listening on reproduction pain. Read public discussions by ML researchers and research engineers. Result: five findings, led by "missing settings, not code, are the main problem". Next: test this in interviews.
+- Sep 25, 2026. Hypothesis review with Honda. Checked four hypotheses against interviews, social listening and a benchmark of existing tools. Result: need and applicability held. The claim that R2C produces better code than alternatives did not hold on code quality alone. Next: position R2C on its process and trust report, not code quality.
+- Sep to Oct 2026. Six user interviews on how people reproduce papers. Result: the people who succeed align on settings before generating code. Next: design pre-run alignment.
+- Oct 6, 2026. First-hand setup of the R2C engine, as a usability test of one. Result: nine points of friction before a run started, all caused by hidden state. The free-tier model quota ran out at Stage 1, and the report blamed the server. Next: build an app that hides the engine and explains failures.
+- Oct 6, 2026. Studio prototype v0 review. Built a clickable prototype on data from a real run. Result: it looked AI-generated, which we traced to the cream background and the Inter font. Next: neutral palette, Geist font, plum accent.
+- Oct 6, 2026. Studio chat on free-tier models. Result: one answer took 22 seconds of silence, and pipeline and chat shared one daily quota. The chat also named the wrong file for data loading. Next: model fallback with a 12-second first-response limit (answers now start in about 2 seconds), a separate chat key, and a code map for grounding.
+- Oct 9, 2026. Sponsor demo with a Wizard of Oz run on top of the real app. Result: the demo worked end to end. Having separate Chat and Work modes in the composer confused people. Next: removed Work mode and replaced it with one Run R2C button.
+- Oct 23, 2026. Outputs beyond code. Built simulation, research gap and learn-by-doing prototypes on demo packs. Result: early layouts distorted and had to be fixed, then each was redesigned as a workbench. Next: present to Honda.
+- Oct 30, 2026. Collaborative workspace. Added shared projects, roles, branching, continue-from-previous-research and an admin dashboard to the Studio prototype. Result: the flows work in the browser, but nothing is saved or enforced. Next: server-side roles.
+- Oct to Nov 2026. Concept tests of pre-run alignment with three users. Result: all three confirmed the core flow. They asked for comparison across papers, default-first settings and working inside their own code agent. Next: Compare approaches and the MCP plugin design.
+- Nov 2, 2026. Hosted R2C Studio. Added a server with sign-in, projects, roles, an activity log and Fly.io deploy scripts. Result: works and passes tests locally. Not yet used by real users. Next: connect it to the collaborative prototype's features.
+- Nov 5, 2026. Design system v0.2. Filled Manman's specification to bring pre-run alignment in line with Studio. Result: one set of values for all tracks. Next: move the values into code.
+- Nov 7 to 10, 2026. Security sandbox. First ran the whole pipeline in a container, then moved to a per-step OS sandbox for each step that runs generated code. Result: merged in Boyu's fork with tests. Next: offer it to Honda's main repository.
+- Nov 20, 2026. Post-midterm review with Honda. Result: pre-run alignment matched how researchers work. Honda asked us to bridge research to product and to focus on documentation. Next: one plan per feature track for the final presentation.
+- Dec 4, 2026. Final presentation and the Compare approaches mockup. Result: presented three demos and an evaluation plan. Next: hand over the documentation and the repository.
+
+# Retrospective
+
+
+### Document Metadata & Version Control
+
+
+| Property | Value |
+|---|---|
+| Author | Team (compiled by Guhan Ashok Ganesh) |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
+
+
+### Summary
+
+Looking back on the semester as a team: what worked, what did not, and what we would do differently on a project like this.
+
+
+## What went well
+
+- Starting from real users and real data. Interviews, social listening and a first-hand setup of R2C showed us early that the problem was missing settings and hidden state, not code quality. That kept the work focused.
+- Prototyping on real run output. Building Wizard of Oz prototypes on the files of a real R2C run let us test the experience with users and with Honda long before live runs were reliable.
+- Honest demos. We never showed a finished result the engine had not produced, which kept the demos credible with Honda.
+- Parallel tracks after the midterm. Each person owning one track gave Honda several concrete directions to choose from, each with a working prototype.
+- Treating safety as part of the product. The sandbox closed real risks in running LLM-written code, and it fails closed rather than quietly running unprotected.
+
+## What did not go well
+
+- Live runs were unreliable. Free-tier model quotas often ran out partway through a run, so we relied on saved runs for most demos.
+- We did not measure outcomes. The evaluation plan was written late and not run, so our claims rest on six interviews and three concept tests rather than measured results.
+- The tracks drifted apart. Work lived in separate repositories with different visual styles and was only brought together at the end, through design system v0.2 and the shared handover repository.
+- Wide scope. Five tracks gave breadth but limited depth. The MCP plugin, our main recommendation, is designed but not built.
+- The research-to-product direction arrived late. Honda's wider brief came after the midterm, when there was little time left to test with product teams.
+
+## What we would do differently
+
+- Agree on one shared repository, one design system and one shared definition of done in the first week.
+- Set up paid model keys and a stable test environment early, so live runs do not depend on free quotas.
+- Run a small, measurable evaluation before the midterm, and repeat it at the end.
+- Choose a primary user segment earlier: academic researchers, applied ML teams or product teams.
+- Bring Honda's product perspective in from the start, alongside the research perspective.
+
 # Artifacts and Links
 
 
@@ -859,10 +1021,10 @@ This section is for whoever picks R2C up next. It lists what to do first, what i
 
 | Property | Value |
 |---|---|
-| Author | Manman Lu |
-| First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Author | Guhan Ashok Ganesh |
+| First Edit | Dec 10, 2026 |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -895,8 +1057,8 @@ Where every deliverable lives.
 |---|---|
 | Author | Manman Lu |
 | First Edit | Nov 21, 2026 |
-| Latest Edit | Nov 21, 2026 |
-| Status |  |
+| Latest Edit | Dec 11, 2026 |
+| Status | In Review |
 
 
 ### Summary
@@ -912,7 +1074,7 @@ This document presents the final capstone project deliverable for the R2C projec
 | Manman Lu First Contact | 2026’ MSPM, Tepper, CMU | manmanl@andrew.cmu.edu | Team Orchestration User Research Pre-alignment Design and execution Also: Final presentation |
 | Archana Vijayan Kamath | 2026’ MSPM, Tepper, CMU | archanak@andrew.cmu.edu | Collaborative Space Design Also: Collaborative workspace prototype, executive summary |
 | Guhan Ashok Ganesh | 2026’ MSPM, Tepper, CMU |  | Design System, Documentation Also: R2C Studio prototype and app (chat assistant, hosted mode), code repository |
-| Nags Hanumanthappa | 2026’ MSPM, Tepper, CMU |  | Beyond code design and execution, Blog Also: Outputs beyond code prototypes (simulation, research gap, learn by doing), system architecture, future scope |
+| Nags Hanumanthappa | 2026’ MSPM, Tepper, CMU | nhanuman@andrew.cmu.edu | Beyond code design and execution, Blog Also: Outputs beyond code prototypes (simulation, research gap, learn by doing), system architecture, future scope |
 | Boyu Liu |  |  | Security improvement Collaborative Space Execution |
 
 

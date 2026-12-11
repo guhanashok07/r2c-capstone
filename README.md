@@ -2,7 +2,7 @@
 
 All the code, prototypes, design files and documentation from the Research to Code (R2C) capstone, a CMU MSPM project with Honda Research Institute (99P Labs), Fall 2026.
 
-R2C turns a research paper into working code. Honda's 99P Labs built and open-sourced the R2C engine. Our team designed and built the parts people use around it. This repository brings every team member's work into one place so a future team can pick it up.
+R2C turns a research paper into working code. HRI's 99P Labs built and open-sourced the R2C engine. Our team designed and built the parts people use around it. This repository brings every team member's work into one place so a future team can pick it up.
 
 Start with the final report: [`docs/final-report/R2C Final Report.pdf`](docs/final-report/R2C%20Final%20Report.pdf). Its HTML source is in `docs/final-report/source`. The earlier Word version (`R2C Final Documentation.docx`, also as Markdown) is in the same folder. The team's Dec 1 working draft is kept unchanged next to it, and its checklist is also an appendix of the final report.
 
@@ -32,10 +32,10 @@ Each prototype is also live on its owner's GitHub Pages, so you can try it witho
 | [`apps/r2c-studio`](apps/r2c-studio) | R2C Studio app: runs the real pipeline, chat assistant, optional hosted mode with sign-in | Guhan | An R2C engine checkout and a model key |
 | [`apps/deploy`](apps/deploy) | Fly.io deploy scripts for hosted R2C Studio | Guhan | A Fly.io account |
 | [`docs/final-report`](docs/final-report) | Final documentation | Team | |
-| [`docs/presentations`](docs/presentations) | Final presentation (Dec 4) and Honda's open-source announcement | Manman | |
+| [`docs/presentations`](docs/presentations) | Final presentation (Dec 4) and HRI's open-source announcement | Manman | |
 | [`docs/user-journey`](docs/user-journey) | Product user flow from sign-in to connectors (FigJam export) | Guhan, Archana | |
 | [`docs/design-system`](docs/design-system) | Design system v0.2 and the pre-alignment design spec | Guhan, Manman | |
-| [`engine/security-sandbox`](engine/security-sandbox) | OS sandbox for LLM-written code: full patch against Honda's engine plus every changed file | Boyu | An R2C engine checkout |
+| [`engine/security-sandbox`](engine/security-sandbox) | OS sandbox for LLM-written code: full patch against HRI's engine plus every changed file | Boyu | An R2C engine checkout |
 | [`engine`](engine) | Where to get the R2C engine, and which version to use | | |
 
 ## Run the prototypes
@@ -92,7 +92,7 @@ It opens http://127.0.0.1:5180. Add `?demo` to the address for the scripted demo
 | R2C Studio app | Works locally against the real engine, with tests. Hosted mode built and tested locally, not used by real users |
 | Pre-run alignment | Prototypes and full design. The MCP plugin version is designed but not built |
 | Outputs beyond code | Prototypes on demo data. Not connected to the R2C agents |
-| Security sandbox | Merged in Boyu's fork of the engine and included here as a patch. Not yet offered to Honda's repository |
+| Security sandbox | Merged in Boyu's fork of the engine and included here as a patch. Not yet offered to HRI's repository |
 | Evaluation plan | Written, not run |
 
 The recommended order of next work is in the final report, section **Future Scope and Handover**.
@@ -112,7 +112,7 @@ This repository is a snapshot made on Dec 10, 2026. The original repositories ke
 
 ## Team
 
-Manman Lu, Archana Vijayan Kamath, Guhan Ashok Ganesh, Nags Hanumanthappa and Boyu Liu. Contacts and roles are in the final report, section **Team & Contribution**. Honda counterpart: Ryan Lingo.
+Manman Lu, Archana Vijayan Kamath, Guhan Ashok Ganesh, Nags Hanumanthappa and Boyu Liu. Contacts and roles are in the final report, section **Team & Contribution**. HRI counterpart: Ryan Lingo.
 
 ## Rules for working here
 

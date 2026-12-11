@@ -21,7 +21,7 @@
   </div>
   <div class="kicker">Final report · December 2026</div>
   <h1>Research to Code<br>(R2C)</h1>
-  <div class="sub">What we learned about the people who turn research papers into code, what we designed and built for them, and what we recommend Honda do next.</div>
+  <div class="sub">What we learned about the people who turn research papers into code, what we designed and built for them, and what we recommend HRI do next.</div>
   <div class="meta">
     <div><b>Prepared for</b>Honda Research Institute, 99P Labs</div>
     <div><b>Prepared by</b>CMU MSPM capstone team, Fall 2026</div>
@@ -39,7 +39,7 @@
     </div>
   </div>
   <div class="toc">
-    <a href="#c1"><span class="n">01</span><span>Executive summary<small>Recommendations, findings and decisions for Honda</small></span><span class="pg" data-pg="c1">3</span></a>
+    <a href="#c1"><span class="n">01</span><span>Executive summary<small>Recommendations, findings and decisions for HRI</small></span><span class="pg" data-pg="c1">3</span></a>
     <a href="#c2"><span class="n">02</span><span>Problem context and statement<small>What was really wrong, and the problem we set out to solve</small></span><span class="pg" data-pg="c2">5</span></a>
     <a href="#c3"><span class="n">03</span><span>Our approach<small>Five steps from research to system design</small></span><span class="pg" data-pg="c3">7</span></a>
     <a href="#c4"><span class="n">04</span><span>User research<small>Interviews, social listening and concept tests</small></span><span class="pg" data-pg="c4">10</span></a>
@@ -76,8 +76,8 @@
   <div class="row">
     <div class="rail"><span class="label">In one line</span>Users who get trustworthy code from a paper settle the paper's missing settings first. R2C should help them do that inside the tools they already use.</div>
     <div>
-      <p class="lede">99P Labs open-sourced R2C in September 2026. Our team was asked to make it usable by researchers and, after the midterm, to help bridge research to product. We found that writing code is not the hard part. The hard part is the settings a paper leaves out, which decide whether the code reproduces the paper's results.</p>
-      <p>Over the semester we interviewed seven researchers and engineers, reviewed 205 public discussions about reproducing papers, tested our core concept with three users, and built five working prototypes. All code, prototypes and documents are in one repository that Honda can pick up without us.</p>
+      <p class="lede">99P Labs at Honda Research Institute (HRI) open-sourced R2C in September 2026. Our team was asked to make it usable by researchers and, after the midterm, to help bridge research to product. We found that writing code is not the hard part. The hard part is the settings a paper leaves out, which decide whether the code reproduces the paper's results.</p>
+      <p>Over the semester we interviewed seven researchers and engineers, reviewed 205 public discussions about reproducing papers, tested our core concept with three users, and built five working prototypes. All code, prototypes and documents are in one repository that HRI can pick up without us.</p>
     </div>
   </div>
   <div class="kpis">
@@ -87,10 +87,10 @@
     <div><b>1</b><span>handover repository with every prototype, app and document</span></div>
   </div>
 
-  <h3>What we recommend Honda do</h3>
+  <h3>What we recommend HRI do</h3>
   <div class="rec"><div class="n">1</div><div><h5>Build pre-run alignment as an MCP plugin</h5><p>The user confirms scope and every unclear setting before code is written, inside Claude Code, GitHub Copilot or Cursor. The agent's own model does the work, so R2C needs no API key of its own. We estimate about $0.60 to $1 of model cost per paper. The design is complete and ready to build (Chapter 8).</p></div></div>
   <div class="rec"><div class="n">2</div><div><h5>Give teams a shared workspace around each paper</h5><p>Researchers and engineers working on the same paper need to see each other's settings, decisions and evidence. We recommend keeping this shared context as plain files in a .r2c folder in the team's GitHub repository, so anyone who forks a reproduction gets its history too. Projects, roles and sign-in already work on the Studio server, which can become the base for the workspace (Chapter 9).</p></div></div>
-  <div class="rec"><div class="n">3</div><div><h5>Add outputs beyond code on one output screen</h5><p>Code is not the only thing people need from a paper. One output screen, with a button for each output such as experiment, decision, evidence card, simulation and research gap, would serve researchers, product teams and new team members. On Honda's SDx platform, ten outputs would need four new agents and two new skills, running as a Stage 5 with the same driver and checks as stages 1 to 4 (Chapter 10).</p></div></div>
+  <div class="rec"><div class="n">3</div><div><h5>Add outputs beyond code on one output screen</h5><p>Code is not the only thing people need from a paper. One output screen, with a button for each output such as experiment, decision, evidence card, simulation and research gap, would serve researchers, product teams and new team members. On HRI's SDx platform, ten outputs would need four new agents and two new skills, running as a Stage 5 with the same driver and checks as stages 1 to 4 (Chapter 10).</p></div></div>
   <div class="rec"><div class="n">4</div><div><h5>Measure and harden before scaling</h5><p>Run the evaluation plan on 5 papers with 3 to 5 users, so the gains we saw in interviews and concept tests can be put in numbers (Chapter 8). Merge the security sandbox, which is tested and sits 8 commits ahead of R2C's main branch with no conflicts, so LLM-written code cannot reach the user's API key, private files or network (Chapter 11).</p></div></div>
 
   <h3>What we learned</h3>
@@ -103,7 +103,7 @@
 
   <h3>What we built and where it stands</h3>
   <table>
-    <thead><tr><th style="width:1.35in">Piece</th><th>Status</th><th style="width:1.9in">What Honda can do with it</th></tr></thead>
+    <thead><tr><th style="width:1.35in">Piece</th><th>Status</th><th style="width:1.9in">What HRI can do with it</th></tr></thead>
     <tbody>
       <tr><td>Pre-run alignment</td><td>Two clickable prototypes and a complete plugin and agent design. <span class="chip c-ochre">Designed</span></td><td>Build the MCP plugin from the design</td></tr>
       <tr><td>R2C Studio</td><td>Prototype live on GitHub Pages. A working local app runs the real pipeline, with a read-only chat assistant and an optional hosted mode with sign-in. <span class="chip c-moss">Working</span></td><td>Use it today, or as the home for team and hosted use</td></tr>
@@ -127,23 +127,23 @@
     <div>
       <p class="lede">Researchers and engineers often need to rebuild a method from a paper before they can compare against it, extend it or decide whether to adopt it. Many papers do not come with usable code, and AI agents cannot yet do this reliably on their own.</p>
       <p>In the PaperBench benchmark, the best agent tested achieved an average replication score of 21.0% across 20 papers, and models did not outperform a baseline of top ML PhDs [1]. 99P Labs open-sourced R2C in September 2026 to close this gap [2]. This chapter covers the problem as users experienced it.</p>
-      <p>When our project began, R2C was used through a terminal, the opencode window, a read-only progress page and a folder of markdown files. Honda brought our team in to solve this interface problem. After the midterm, Honda widened the brief: help bridge research to product, not only research to code.</p>
+      <p>When our project began, R2C was used through a terminal, the opencode window, a read-only progress page and a folder of markdown files. HRI brought our team in to solve this interface problem. After the midterm, HRI widened the brief: help bridge research to product, not only research to code.</p>
     </div>
   </div>
-  <h3>How Honda set the brief</h3>
-  <p>At the kickoff on September 8, 2026, Ryan Lingo explained that R2C is an applied AI research project within the Software-Defined Intelligence team at 99P Labs. The team was not asked to train models. The task was to design and evaluate how people use an AI workflow that already existed. The original concept was built for Honda researchers who had more papers to read than time to rebuild them, and it explored whether a pipeline could take a paper, turn it into code and check whether the result was good. Ryan described it as an MVP and asked us to think beyond the current implementation.</p>
+  <h3>How HRI set the brief</h3>
+  <p>At the kickoff on September 8, 2026, Ryan Lingo explained that R2C is an applied AI research project within the Software-Defined Intelligence team at 99P Labs. The team was not asked to train models. The task was to design and evaluate how people use an AI workflow that already existed. The original concept was built for HRI researchers who had more papers to read than time to rebuild them, and it explored whether a pipeline could take a paper, turn it into code and check whether the result was good. Ryan described it as an MVP and asked us to think beyond the current implementation.</p>
   <table class="compact">
-    <thead><tr><th style="width:1.6in">Part of the brief</th><th>What Honda asked for</th></tr></thead>
+    <thead><tr><th style="width:1.6in">Part of the brief</th><th>What HRI asked for</th></tr></thead>
     <tbody>
       <tr><td>Problem framing</td><td>Wireframes and click-through flows for submitting a paper, watching a run and reading a delivery; a usable evaluation plan; and recommendations on which decisions should stay with the researcher</td></tr>
       <tr><td>Three layers of scope</td><td>Improve the current paper-to-code workflow; consider a more general transformation from an input to a useful output; and explore, as a lower priority, what the product could become in the future</td></tr>
       <tr><td>Possible success criteria</td><td>Technical usefulness, user usefulness, ease of use, trust, control and reuse, speed of testing, and quality of outputs. Because R2C is not a commercial product, revenue measures do not apply</td></tr>
-      <tr><td>Constraints</td><td>No strong constraints on ideas, except that we should not recommend that Honda simply buy a third-party product. Ryan suggested narrowing to one kind of user</td></tr>
+      <tr><td>Constraints</td><td>No strong constraints on ideas, except that we should not recommend that HRI simply buy a third-party product. Ryan suggested narrowing to one kind of user</td></tr>
       <tr><td>Prior user input</td><td>Informal internal feedback from a small number of users, probably fewer than ten</td></tr>
       <tr><td>Deliverables</td><td>A prototype in any form, source code in a repository, a weekly experiment log, a learnings field guide, a blog post, a final report and a final presentation</td></tr>
     </tbody>
   </table>
-  <p>Weekly meetings with Honda ran on Fridays from September 11 to December 11. Manman Lu was the CMU contact and Ryan Lingo the Honda contact. How the brief changed over the semester is recorded in Chapter 13.</p>
+  <p>Weekly meetings with HRI ran on Fridays from September 11 to December 11. Manman Lu was the CMU contact and Ryan Lingo the HRI contact. How the brief changed over the semester is recorded in Chapter 13.</p>
   <h3>What we found was really wrong</h3>
   <div class="grid3">
     <div class="card"><span class="k">01 · Setup</span><h5>Setup and failures were opaque</h5><p>Every problem we hit when we set R2C up ourselves came from state the user could not see, such as which settings were loaded, whether a run had started, and why it stopped.</p></div>
@@ -153,7 +153,7 @@
   <div class="callout"><span class="k">Problem statement</span>Researchers and applied ML teams who rebuild methods from papers cannot reach a result they trust, because papers leave out settings that decide the result, and current tools either guess those settings silently or make them hard to see and resolve. How might R2C help these users confirm what to build and which settings to use before code is generated, inside the tools they already use, and carry that record forward into product work?</div>
   <h3>Scope and success criteria</h3>
   <ul>
-    <li><b>In scope:</b> the user experience around Honda's engine, new features that help users understand and use papers, and the security of running generated code. We treated Honda's pipeline as fixed.</li>
+    <li><b>In scope:</b> the user experience around HRI's engine, new features that help users understand and use papers, and the security of running generated code. We treated HRI's pipeline as fixed.</li>
     <li><b>Out of scope:</b> improving the engine's code quality or speed.</li>
     <li><b>Success</b> means users can see and settle every unclear setting before code is generated, can run R2C without a terminal, and can hand the result to a team or product without losing the record of decisions. The evaluation plan in Chapter 8 turns this into measurable targets.</li>
   </ul>
@@ -290,7 +290,7 @@
     <div class="card"><span class="k">Paper to learn</span><h5>The research explorer</h5><p>Graduate students and postdocs implement, while professors review. Wants to understand and reproduce a paper's technique to learn from it or extend it, and needs an implementation they can understand and change. Treats AI as a learning partner, and needs confidence at the level of the method or experiment, including whether the paper's claim was actually reproduced.</p></div>
   </div>
   <p>At the end of the first sprint, on September 28, we stated our working hypothesis with 60% confidence: paper-to-code work has real user needs that current tools do not fully meet, especially in the paper-to-product workflow, and R2C's emerging value lies in easier verification, more control and validation suited to the user's goal.</p>
-  <h3>Hypotheses reviewed with Honda (Sep 25, 2026)</h3>
+  <h3>Hypotheses reviewed with HRI (Sep 25, 2026)</h3>
   <table>
     <thead><tr><th style="width:1.9in">Hypothesis</th><th style="width:0.9in">Result</th><th>Evidence</th></tr></thead>
     <tbody>
@@ -420,7 +420,7 @@
     <li><b>The outputs beyond code</b> read a finished run's files, or a demo pack, and present them as a simulation, a gap analysis or a lesson. They do not change the engine's delivery.</li>
   </ul>
   <h3>Files the surfaces rely on</h3>
-  <p>Each run writes structured files that any surface can read. The most important are listed below. A future team should agree with Honda on which of these fields stay stable.</p>
+  <p>Each run writes structured files that any surface can read. The most important are listed below. A future team should agree with HRI on which of these fields stay stable.</p>
   <table class="compact">
     <tbody>
       <tr><td class="mono" style="width:2.4in">details/final_manifest.json</td><td>Trust label, disclosures and stage summary</td></tr>
@@ -522,7 +522,7 @@
 <table><thead><tr><th>Finding</th><th>Persona</th><th>What it meant for the design</th></tr></thead><tbody><tr><td>No one-line verdict before the run; the verdict sat behind scope confirmation</td><td>C, A</td><td>C could not decide whether the paper was worth the team's time</td></tr><tr><td>The source of each value R2C filled in was not shown</td><td>A, C</td><td>Users could not tell a value from the paper from an AI guess</td></tr><tr><td>The setting check appeared only after users confirmed the scope</td><td>A</td><td>A builds the whole paper anyway, so the extra step delayed the answer A needed most</td></tr><tr><td>No way to send questions to the authors from the setting check</td><td>A</td><td>Author replies strongly predict success: 22 of 26 reproductions succeeded when authors replied, 1 of 24 when they didn't</td></tr><tr><td>Too many settings shown at equal weight</td><td>A, C</td><td>Users wanted to know which settings actually move the numbers</td></tr></tbody></table>
 <p>What worked and was kept: the "what's new" strip, module ticks with stubs for unbuilt parts, premise tags, per-claim evidence strength, and the alignment log.</p>
 <p><b>Round 2: testing with 3 users.</b> Users said that before generating code, they sometimes want to compare the methods and results of several papers on the same problem, then pick the one or two worth building. They need this only some of the time, not for every paper. When they do use it, it should lead straight into generation without starting over.</p>
-<p>Across the 3 user sessions and the midterm review with Honda on November 9, we also heard the following.</p>
+<p>Across the 3 user sessions and the midterm review with HRI on November 9, we also heard the following.</p>
   <table>
     <thead><tr><th>Feedback</th><th>What we did</th></tr></thead>
     <tbody>
@@ -739,7 +739,7 @@
 <h3>Where simulation and learning by doing could go next</h3>
 <table class="compact"><thead><tr><th style="width:1.2in">Output</th><th style="width:1.9in">Who it helps most</th><th>What we would add next</th></tr></thead><tbody>
 <tr><td>Research to Simulation</td><td>Product engineers deciding whether a method fits, and researchers outside computer science. Suits papers whose results change with settings, such as path planning</td><td>Lead with charts and keep the code one click away; run on the team's own map or data; use settings confirmed in pre-run alignment; compare the same scene across several papers; export the scene to Simulink; a dynamic interface; and a high-fidelity simulation</td></tr>
-<tr><td>Research to Learn by Doing</td><td>Students and new team members, for example new engineers joining a project at Honda. Suits papers whose method breaks into clear steps, such as an image classifier</td><td>Users explain a result in their own words; feedback checks the answer against the paper; courses and videos matched to the step; team progress from the collaborative workspace</td></tr>
+<tr><td>Research to Learn by Doing</td><td>Students and new team members, for example new engineers joining a project at HRI. Suits papers whose method breaks into clear steps, such as an image classifier</td><td>Users explain a result in their own words; feedback checks the answer against the paper; courses and videos matched to the step; team progress from the collaborative workspace</td></tr>
 </tbody></table>
 <p>Research gap analysis comes before both, because it looks across papers to show what has not been tried yet. This is our recommendation for the handover; we have not built or tested it. The current prototypes are live at nagh2312.github.io/research-to-simulation and nagh2312.github.io/research-to-learn-by-doing, and the research gap prototype is live at nagh2312.github.io/research-to-research-gap, with code at github.com/nagh2312/research-to-research-gap.</p>
 <figure class="plain" style="width:55%"><img src="img/d-sim-learn-matrix.jpg" alt="Which output fits which need"><figcaption><b>Figure 10.7</b>Which output fits which need. Simulation suits deciding whether a method fits when results change with settings; learning by doing suits understanding a method that comes in steps. From the final presentation (Guhan Ashok Ganesh).</figcaption></figure>
@@ -749,21 +749,21 @@
 </div>
 <figure class="plain" style="width:75%"><img src="img/d-learn-next.jpg" alt="What learning by doing could look like next: the user explains a result in their own words, feedback checks the answer against the paper, courses and videos are matched to the step, and team progress comes from the collaborative workspace"><figcaption><b>Figure 10.10</b>What learning by doing could look like next: the user explains a result in their own words, feedback checks the answer against the paper, courses and videos are matched to the step, and team progress comes from the collaborative workspace. Concept, not built. Figures 10.8 to 10.10 are from the final presentation (Guhan Ashok Ganesh).</figcaption></figure>
 
-<h3>How the outputs would fit Honda's platform <span class="chip c-slate">Proposed, not built</span></h3>
-<p>Nags mapped where the output screen would sit in Honda's software-defined (SDx) development platform, based on Honda's SDx development flow and the R2C V2 pipeline. Figure 10.11 shows the flow end to end, in three parts.</p>
+<h3>How the outputs would fit HRI's platform <span class="chip c-slate">Proposed, not built</span></h3>
+<p>Nags mapped where the output screen would sit in HRI's software-defined (SDx) development platform, based on HRI's SDx development flow and the R2C V2 pipeline. Figure 10.11 shows the flow end to end, in three parts.</p>
 <ul>
-<li><b>The existing SDx platform (Honda).</b> A project manager works in a web interface and chats with an orchestrator agent, which reads intent, plans and delegates. An engineer can call R2C directly with /r2c in the opencode terminal. The orchestrator delegates to sub-agents (researcher, coder, designer, vision, and FTA and ASPICE reporting), one of which is the R2C agent. Platform document agents write papers and specifications into Knowledge Layer V2, a vector and graph store. Platform automation agents handle code updates, the code graph, and FTA and ASPICE reports.</li>
-<li><b>The R2C agent (Honda's V2 pipeline, plus a proposed Stage 5).</b> A deterministic Python driver runs four stages: S1 Understand (parse, decompose, extract method), S2 Build code (scaffold, architecture, implement, finalize), S3 Tutorial and test (parameters, notebook, test run, final audit) and S4 Deliver into the .r2c folder. Every agent step passes three checks (the file exists, its structure is right, and a reviewer approves), and writing outside its scope halts the run. The proposed S5, Outputs beyond code, uses the same driver and gates, with four new agents: evidence, simulation, tutor, and gap and market.</li>
+<li><b>The existing SDx platform (HRI).</b> A project manager works in a web interface and chats with an orchestrator agent, which reads intent, plans and delegates. An engineer can call R2C directly with /r2c in the opencode terminal. The orchestrator delegates to sub-agents (researcher, coder, designer, vision, and FTA and ASPICE reporting), one of which is the R2C agent. Platform document agents write papers and specifications into Knowledge Layer V2, a vector and graph store. Platform automation agents handle code updates, the code graph, and FTA and ASPICE reports.</li>
+<li><b>The R2C agent (HRI's V2 pipeline, plus a proposed Stage 5).</b> A deterministic Python driver runs four stages: S1 Understand (parse, decompose, extract method), S2 Build code (scaffold, architecture, implement, finalize), S3 Tutorial and test (parameters, notebook, test run, final audit) and S4 Deliver into the .r2c folder. Every agent step passes three checks (the file exists, its structure is right, and a reviewer approves), and writing outside its scope halts the run. The proposed S5, Outputs beyond code, uses the same driver and gates, with four new agents: evidence, simulation, tutor, and gap and market.</li>
 <li><b>The output screen (proposed, read-only).</b> Each button reads one source file, and switching buttons never reruns agents.</li>
 </ul>
 <p>Models run on 99P's own infrastructure with no external AI: a reasoning model to interpret, plan and review, and a code model to write the package and notebook, so review is separate from generation.</p>
-<p>Figure 10.12 shows the same design as a layered reference architecture: experience, interfaces and protocols, orchestration, agents, knowledge and data, and compute and models, with quality gates, governance, human in the loop, observability, security and compliance across all layers. It separates what Honda's SDx platform and R2C V2 already have from our pre-run alignment plugin and the proposed outputs beyond code. A request flows in eight steps: (1) the engineer runs /r2c on a paper; (2) the user aligns scope and settings in the plugin; (3) the orchestrator delegates to the R2C agent; (4) the driver runs S1 to S4, checking every step; (5) the driver dispatches Stage 5; (6) all stages write to the .r2c project store and the knowledge layer; (7) the output screen reads results through a read-only API; and (8) code updates go through CI/CD to update the code graph. Generated code runs in a sandboxed Python runtime (Chapter 11).</p>
-<div class="wide"><figure class="plain"><img src="img/d-sdx-flow.jpg" alt="Where the output screen sits in Honda's SDx flow, end to end"><figcaption><b>Figure 10.11</b>Where the output screen sits in Honda's SDx flow, end to end. Black robots are Honda agents; plum marks what we propose. From the final presentation (Nags Hanumanthappa).</figcaption></figure>
+<p>Figure 10.12 shows the same design as a layered reference architecture: experience, interfaces and protocols, orchestration, agents, knowledge and data, and compute and models, with quality gates, governance, human in the loop, observability, security and compliance across all layers. It separates what HRI's SDx platform and R2C V2 already have from our pre-run alignment plugin and the proposed outputs beyond code. A request flows in eight steps: (1) the engineer runs /r2c on a paper; (2) the user aligns scope and settings in the plugin; (3) the orchestrator delegates to the R2C agent; (4) the driver runs S1 to S4, checking every step; (5) the driver dispatches Stage 5; (6) all stages write to the .r2c project store and the knowledge layer; (7) the output screen reads results through a read-only API; and (8) code updates go through CI/CD to update the code graph. Generated code runs in a sandboxed Python runtime (Chapter 11).</p>
+<div class="wide"><figure class="plain"><img src="img/d-sdx-flow.jpg" alt="Where the output screen sits in HRI's SDx flow, end to end"><figcaption><b>Figure 10.11</b>Where the output screen sits in HRI's SDx flow, end to end. Black robots are HRI agents; plum marks what we propose. From the final presentation (Nags Hanumanthappa).</figcaption></figure>
 </div>
-<div class="wide"><figure class="plain"><img src="img/d-sdx-reference.jpg" alt="Reference architecture: R2C and the output screen on Honda's SDx platform"><figcaption><b>Figure 10.12</b>Reference architecture: R2C and the output screen on Honda's SDx platform. Gray: Honda SDx, exists. Red: Honda R2C V2, exists. Orange: our R2C plugin. Plum: proposed outputs beyond code. Dashed: roadmap or vision. From the final presentation (Nags Hanumanthappa).</figcaption></figure>
+<div class="wide"><figure class="plain"><img src="img/d-sdx-reference.jpg" alt="Reference architecture: R2C and the output screen on HRI's SDx platform"><figcaption><b>Figure 10.12</b>Reference architecture: R2C and the output screen on HRI's SDx platform. Gray: HRI SDx, exists. Red: HRI R2C V2, exists. Orange: our R2C plugin. Plum: proposed outputs beyond code. Dashed: roadmap or vision. From the final presentation (Nags Hanumanthappa).</figcaption></figure>
 </div>
 <p>Figure 10.13 lists each output button and the agent behind it. Three outputs reuse what exists (code, knowledge graph, and learn by doing, which combines the tutor and simulation agents), two add a new skill to an existing agent (dataset sourcing for the researcher agent, and a multi-run benchmark for the coder agent), and the other five are served by four new agents.</p>
-<figure class="plain" style="width:84%"><img src="img/d-output-agents.jpg" alt="Backend: each output button, the agent behind it, what it is built from, and its status"><figcaption><b>Figure 10.13</b>Backend: each output button, the agent behind it, what it is built from, and its status. Black robot: Honda agent today. Plum robot: new agent we recommend. Not built or tested. From the final presentation (Nags Hanumanthappa).</figcaption></figure>
+<figure class="plain" style="width:84%"><img src="img/d-output-agents.jpg" alt="Backend: each output button, the agent behind it, what it is built from, and its status"><figcaption><b>Figure 10.13</b>Backend: each output button, the agent behind it, what it is built from, and its status. Black robot: HRI agent today. Plum robot: new agent we recommend. Not built or tested. From the final presentation (Nags Hanumanthappa).</figcaption></figure>
 <figure class="plain" style="width:80%"><img src="img/d-stage5.jpg" alt="A Stage 5 branch off R2C, wired into SDx agents"><figcaption><b>Figure 10.14</b>A Stage 5 branch off R2C, wired into SDx agents. Stage 5 follows the same rules as stages 1 to 4: the driver dispatches, each agent owns its files, three checks run, decisions are logged to assumptions.md, and results go to the knowledge layer. Our recommendation; not built or tested. From the final presentation (Nags Hanumanthappa).</figcaption></figure>
 <p>Ten outputs would need only four new agents (evidence, tutor, simulation, and gap and market) plus two new skills for existing agents.</p>
 <h3>Limits</h3>
@@ -790,7 +790,7 @@
 <section id="c11" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11" class="on">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">11</div><div><div class="eyebrow">Engine</div><h2>Security, performance and quality</h2></div></div>
   <div class="row">
-    <div class="rail"><span class="label">Summary</span>R2C runs code an LLM wrote, on the user's own computer. The fork now runs every step of generated code inside an OS-level sandbox.<span class="stat">8</span>commits ahead of Honda's main branch, 0 behind, tested</div>
+    <div class="rail"><span class="label">Summary</span>R2C runs code an LLM wrote, on the user's own computer. The fork now runs every step of generated code inside an OS-level sandbox.<span class="stat">8</span>commits ahead of HRI's main branch, 0 behind, tested</div>
     <div><p class="lede">Before this work, generated code could read the user's API key and private files, reach the internet, and change earlier results. If the sandbox cannot start, the step fails. It never runs unsandboxed.</p></div>
   </div>
   <table>
@@ -816,7 +816,7 @@
 <li><b>Dependencies and parameters.</b> A later audit of four deliveries found no known vulnerabilities in the delivered dependencies, but the installed engine runtime had advisories in 7 packages, and requirements were not pinned. Five scoring constants in one delivery were missing from its parameter records, and another had two incorrect source labels.</li>
 <li><b>One measured speed-up.</b> In one delivered solver, replacing Python loops with vectorized updates made the default case about 265 times faster with identical outputs in all tested cases. This was a local benchmark and has not been applied to the delivered code.</li>
 </ul>
-<div class="callout"><span class="k">Where it is</span>github.com/Ender-600/research2code, main branch (scripts/exec_sandbox.py and the sandbox folder). A patch and the changed files are also in the handover repository under engine/security-sandbox. It has not yet been offered to Honda's main repository.</div>
+<div class="callout"><span class="k">Where it is</span>github.com/Ender-600/research2code, main branch (scripts/exec_sandbox.py and the sandbox folder). A patch and the changed files are also in the handover repository under engine/security-sandbox. It has not yet been offered to HRI's main repository.</div>
 </section>
 
 <!-- 12 DESIGN + JOURNEY -->
@@ -867,20 +867,20 @@
 
 <!-- 13 PROCESS LOG -->
 <section id="c13" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13" class="on">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
-  <div class="chap-head"><div class="num">13</div><div><div class="eyebrow">For Honda's internal reference</div><h2>Process narrative and experiments log</h2></div></div>
+  <div class="chap-head"><div class="num">13</div><div><div class="eyebrow">For HRI's internal reference</div><h2>Process narrative and experiments log</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">Format</span>Each entry gives the date, what we tried and how, the result, including failures, and what we did next.</div>
-    <div><p class="lede">This chapter records how the project actually unfolded, including what did not work. Ryan asked us to document the full process so that Honda can reference it internally.</p></div>
+    <div><p class="lede">This chapter records how the project actually unfolded, including what did not work. Ryan asked us to document the full process so that HRI can reference it internally.</p></div>
   </div>
   <div class="month">September 2026 · Understand the problem</div>
   <div class="tl">
     <div class="e"><span class="d">Aug 31 to Sep 4</span> · <b>Team setup.</b> <span class="r">Wrote and signed a team charter covering goals, meeting and communication norms, decision-making and review. One rule shaped the work: AI may speed up routine tasks, but whoever uses an AI-generated idea takes full ownership of it, and deliverables should carry the team's own thinking.</span></div>
-    <div class="e"><span class="d">Sep 8</span> · <b>Kickoff with Honda.</b> <span class="r">Ryan Lingo explained the project and the three layers of scope, listed the deliverables and asked us to narrow to one kind of user (Chapter 2). The prototype was still in an internal repository, so Honda shared a slide deck on the system. In a separate conversation, Ryan encouraged us to look beyond code as the only output and to work in a divergent, then convergent way. Next: review the prototype with Luka.</span></div>
+    <div class="e"><span class="d">Sep 8</span> · <b>Kickoff with HRI.</b> <span class="r">Ryan Lingo explained the project and the three layers of scope, listed the deliverables and asked us to narrow to one kind of user (Chapter 2). The prototype was still in an internal repository, so HRI shared a slide deck on the system. In a separate conversation, Ryan encouraged us to look beyond code as the only output and to work in a divergent, then convergent way. Next: review the prototype with Luka.</span></div>
     <div class="e"><span class="d">Sep 11</span> · <b>Prototype demo and first sprint plan.</b> <span class="r">Luka Brkljacic demonstrated R2C. We proposed to assess market potential, gather user feedback and benchmark R2C, to decide whether to refine it or explore other uses. For the first sprint, to September 24, Archana led user research, Guhan market research, and Nags competitor analysis and benchmarking, with Manman coordinating.</span></div>
     <div class="e"><span class="d">Sep 16</span> · <b>Expert interview on who does the work.</b> <span class="r">15 minutes with a CMU Robotics professor. Result: graduate students do most paper-to-code work, and code availability depends on the field. Next: recruit graduate researchers, starting with Computer Science, then Computational Biology.</span></div>
     <div class="e"><span class="d">Sep 17 to 24</span> · <b>Round 1 interviews.</b> <span class="r">Recruited CS researchers with 2+ years' experience who had implemented someone else's paper in the past year. Result: one-click full-paper generation does not work; users scope, decompose and audit. Next: test this against public evidence.</span></div>
     <div class="e"><span class="d">September</span> · <b>Social listening and benchmark analysis.</b> <span class="r">Coded public discussions by user type, pain point and desired output. Result: five findings, led by "missing settings, not code, are the main problem". Existing tools did not show a clear code-quality gap against R2C.</span></div>
-    <div class="e"><span class="d">Sep 25</span> · <b>Hypothesis review with Honda.</b> <span class="r">Need and applicability held; the claim that R2C produces better code did not hold on code quality alone. Next: position R2C on its process and trust report.</span></div>
+    <div class="e"><span class="d">Sep 25</span> · <b>Hypothesis review with HRI.</b> <span class="r">Need and applicability held; the claim that R2C produces better code did not hold on code quality alone. Next: position R2C on its process and trust report.</span></div>
     <div class="e"><span class="d">Sep 28</span> · <b>End of the first sprint.</b> <span class="r">Presented two task modes, paper to product and paper to learn, and a comparison of published results from other tools (Chapter 4). Result: R2C was not clearly ahead at general reproduction or learning, where OpenResearch and others are strong, but paper to product looked open. Hypothesis held at 60% confidence. Next: test value propositions with users and prototype the interface.</span></div>
   </div>
   <div class="month">October 2026 · Make it usable, prototype the directions</div>
@@ -891,7 +891,7 @@
     <div class="e"><span class="d">Oct 6</span> · <b>Chat on free-tier models.</b> <span class="r">Result: one answer took 22 seconds of silence, pipeline and chat shared one daily quota, and the chat named the wrong file for data loading. Next: model fallback with a 12-second first-response limit, a separate chat key, and a map of code files for grounding. Answers now start in about 2 seconds.</span></div>
     <div class="e"><span class="d">Oct 9</span> · <b>Sponsor demo with a Wizard of Oz run on the real app.</b> <span class="r">Result: worked end to end, but separate Chat and Work modes confused people. Next: one Run R2C button.</span></div>
     <div class="e"><span class="d">Oct 9</span> · <b>Change of direction.</b> <span class="r">Ryan asked us to strengthen R2C's core: its user experience and the forms its output takes. We paused the research-to-production work. We also proposed four future ideas for the workspace (researcher profiles, continuing from previous research, branching conversations and an admin dashboard) and narrowed thirteen output ideas to six. The October 16 meeting was skipped for fall break.</span></div>
-    <div class="e"><span class="d">Oct 23</span> · <b>Feature review with Honda.</b> <span class="r">Agreed to move from the terminal to an interface that shows the whole workflow. Presented paper understanding and pre-run alignment, profiles and branching, and the first engine performance and quality review (Chapter 11). Raised a possible pivot: the same alignment could explain why any code's results differ from a paper, turning R2C from a generator into an evaluator.</span></div>
+    <div class="e"><span class="d">Oct 23</span> · <b>Feature review with HRI.</b> <span class="r">Agreed to move from the terminal to an interface that shows the whole workflow. Presented paper understanding and pre-run alignment, profiles and branching, and the first engine performance and quality review (Chapter 11). Raised a possible pivot: the same alignment could explain why any code's results differ from a paper, turning R2C from a generator into an evaluator.</span></div>
     <div class="e"><span class="d">Oct 23</span> · <b>Outputs beyond code.</b> <span class="r">Built simulation, research gap and learn-by-doing prototypes on demo packs. Result: early layouts distorted and had to be fixed, then each was redesigned as a workbench.</span></div>
     <div class="e"><span class="d">Oct 30</span> · <b>Progress review.</b> <span class="r">Agreed to base the November 9 presentation on pre-run alignment, the collaborative workspace and outputs beyond code. Presented the agent structure with three user checkpoints, the new package layout with a decision trail, design system v0.1 and a dependency and performance audit.</span></div>
     <div class="e"><span class="d">Oct 30</span> · <b>Collaborative workspace.</b> <span class="r">Added shared projects, roles, branching, continue-from-previous-research and an admin dashboard to the Studio prototype. Result: flows work in the browser, but nothing is saved or enforced. Next: server-side roles.</span></div>
@@ -903,12 +903,12 @@
 <div class="e"><span class="d">Week 1</span> · <b>Competitor scan.</b> <span class="r">A professor we interviewed and one of their students pointed us to OpenResearch as a tool with the same purpose. We built a year-by-year list of direct competitors and general coding agents. Next: compare them on the same paper.</span></div>
 <div class="e"><span class="d">Week 2</span> · <b>Efficiency review.</b> <span class="r">Reviewed four published studies instead of company marketing claims. Result: agents are much faster, but humans still produce more accurate replications, and one field study found developers slower with AI tools. The efficiency hypothesis is true on time and contested on effort and quality (Chapter 4).</span></div>
 <div class="e"><span class="d">Week 3</span> · <b>Benchmark on one paper.</b> <span class="r">Ran or reviewed R2C, PaperCoder, AutoReproduce, OpenResearch and Claude Code on the same paper and scored them on intake, module grain, per-module evidence, paper against inferred values, result match, human stops, standing instructions and output shape. Result: R2C stands out on process and honest labels, not on matching reported numbers.</span></div>
-<div class="e"><span class="d">Week 3</span> · <b>Engine enhancement proposal.</b> <span class="r">Proposed seven engine directions for Honda: a persistent knowledge graph across papers, dynamic multi-agent planning, tool-using agents, experiment-driven verification, adversarial verification, a self-improving knowledge loop and stronger researcher-in-the-loop control.</span></div>
+<div class="e"><span class="d">Week 3</span> · <b>Engine enhancement proposal.</b> <span class="r">Proposed seven engine directions for HRI: a persistent knowledge graph across papers, dynamic multi-agent planning, tool-using agents, experiment-driven verification, adversarial verification, a self-improving knowledge loop and stronger researcher-in-the-loop control.</span></div>
 <div class="e"><span class="d">Week 4</span> · <b>Output brainstorm and quality checklist.</b> <span class="r">Listed thirteen possible outputs. Wrote a performance, quality and security checklist for the engine: stage timings, self-debugging loops, file ownership between agents, clean halts on incomplete papers, static security scans, adversarial PDFs, and checks that every inferred setting is flagged. The security part became the sandbox (Chapter 11). Free model quotas limited how many runs we could make.</span></div>
 <div class="e"><span class="d">Week 5</span> · <b>Output priorities.</b> <span class="r">Ranked the outputs from the four interviews: experiment, decision, teaching module, knowledge graph and evidence card. Noted that four interviews are strong hints rather than proof, and that interviewees disagreed on working in small steps or in one long instruction.</span></div>
 <div class="e"><span class="d">Week 6</span> · <b>Three new tools.</b> <span class="r">Designed research to simulation, research to research gap, and research to learning by doing, each with a workflow, an example and a rule to label assumptions. These became the prototypes in Chapter 10.</span></div>
 </div>
-<div class="month">November 2026 · Harden, review with Honda, converge</div>
+<div class="month">November 2026 · Harden, review with HRI, converge</div>
   <div class="tl">
     <div class="e"><span class="d">Nov 2</span> · <b>Hosted R2C Studio.</b> <span class="r">Server with sign-in, projects, roles, an activity log and Fly.io deploy scripts. Result: works and passes tests locally; not yet used by real users.</span></div>
     <div class="e"><span class="d">Nov 5</span> · <b>Design system v0.2.</b> <span class="r">Filled the pre-alignment specification so all tracks share one set of values.</span></div>
@@ -948,9 +948,9 @@
   <p>At the final presentation, each of us shared one personal learning.</p>
   <div class="grid2">
     <div class="card"><span class="k">Archana Vijayan Kamath</span><h5>Personal experience can uncover product opportunities, but user research gives them direction.</h5><p>Each of us brought different experiences to R2C, which let us explore opportunities none of us would have found alone. As we developed ideas separately, it became hard to keep a shared understanding and build on each other's work. That made me curious about how research teams collaborate, and user research turned that curiosity into the collaborative workspace. I learned to look at everyday problems with curiosity instead of working around them, and that a small pain point, understood in a wider context, can shape a capability that helps many users.</p></div>
-    <div class="card"><span class="k">Guhan Ashok Ganesh</span><h5>An idea that looks narrow at the start can grow much bigger once people start building it.</h5><p>The brief was open, and we brought two kinds of ideas: grounded ones that improved what existed, and ones that went past what was asked. We showed most of them as working prototypes instead of describing them. Honda came with a strong backend, and over time the project grew from research to code into outputs, products and collaboration. I learned that laying out the full set of options makes it easier for every stakeholder to choose, that showing something working lands better than explaining it, that a strong backend still needs a clear interface before people can use it, and that some of these ideas, especially collaboration, could work in other AI products.</p></div>
+    <div class="card"><span class="k">Guhan Ashok Ganesh</span><h5>An idea that looks narrow at the start can grow much bigger once people start building it.</h5><p>The brief was open, and we brought two kinds of ideas: grounded ones that improved what existed, and ones that went past what was asked. We showed most of them as working prototypes instead of describing them. HRI came with a strong backend, and over time the project grew from research to code into outputs, products and collaboration. I learned that laying out the full set of options makes it easier for every stakeholder to choose, that showing something working lands better than explaining it, that a strong backend still needs a clear interface before people can use it, and that some of these ideas, especially collaboration, could work in other AI products.</p></div>
     <div class="card"><span class="k">Manman Lu</span><h5>Give the team room to think differently, and use structure to connect ideas and build alignment.</h5><p>I first approached conversations with Ryan and the team through product strategy, expecting us to agree on a direction before exploring solutions. Instead, discussions came from many different angles. They did not follow the sequence I was used to, but I could see the value in what people were saying. I learned to give people space to explore in their own way, to use structure to help teammates put their ideas into words and connect different views, and to build alignment without expecting everyone to follow the same thinking process.</p></div>
-    <div class="card"><span class="k">Nags Hanumanthappa</span><h5>If people do not use it, it is a showpiece. Value comes from adoption and user preference, not from agents alone.</h5><p>Early on, I focused on understanding Honda's architecture and how outputs beyond code could help its stakeholders. The platform already had agents, a strict driver and quality gates. Discussions with Ryan and Luka made their vision clear, and the task shifted from adding new AI to fitting it into what exists. I learned that agents can debate in the Waigaya style, but they need one shared, labelled record to agree on; that speed comes from reuse, since ten outputs needed only four new agents, in line with Honda's "triple half" goal; and that experts should stay in the loop, because the best agent output is an argument people can check.</p></div>
+    <div class="card"><span class="k">Nags Hanumanthappa</span><h5>If people do not use it, it is a showpiece. Value comes from adoption and user preference, not from agents alone.</h5><p>Early on, I focused on understanding HRI's architecture and how outputs beyond code could help its stakeholders. The platform already had agents, a strict driver and quality gates. Discussions with Ryan and Luka made their vision clear, and the task shifted from adding new AI to fitting it into what exists. I learned that agents can debate in the Waigaya style, but they need one shared, labelled record to agree on; that speed comes from reuse, since ten outputs needed only four new agents, in line with HRI's "triple half" goal; and that experts should stay in the loop, because the best agent output is an argument people can check.</p></div>
   </div>
 </section>
 
@@ -966,14 +966,14 @@
       <tr><td>3</td><td>Merge the security sandbox</td><td>Every R2C user runs LLM-written code on their own computer</td><td>Chapter 11; engine/security-sandbox</td></tr>
       <tr><td>4</td><td>Add Compare approaches and default-first settings to the product</td><td>Both came out of concept testing</td><td>prototypes/pre-alignment</td></tr>
       <tr><td>5</td><td>Move collaborative features onto the hosted Studio server</td><td>The server already enforces roles; branching and analytics are browser-only</td><td>apps/r2c-studio</td></tr>
-      <tr><td>6</td><td>Visualize results and a citation graph</td><td>Asked for by researchers outside computer science and by Honda</td><td>prototypes/beyond-code</td></tr>
+      <tr><td>6</td><td>Visualize results and a citation graph</td><td>Asked for by researchers outside computer science and by HRI</td><td>prototypes/beyond-code</td></tr>
       <tr><td>7</td><td>Live connectors for simulation and learning tools</td><td>Listed in each prototype; none are wired yet</td><td>prototypes/beyond-code</td></tr>
     </tbody>
   </table>
   <h3>How to pick this up</h3>
   <ul>
     <li>Start with the main repository, <a href="https://github.com/guhanashok07/r2c-capstone">github.com/guhanashok07/r2c-capstone</a>, and its README, which explains every folder and how to run each piece.</li>
-    <li>The engine itself is not copied into the repository. Use Honda's repository, or the sandbox fork (Chapter 11).</li>
+    <li>The engine itself is not copied into the repository. Use HRI's repository, or the sandbox fork (Chapter 11).</li>
     <li>Every prototype runs on a laptop with Python 3 and a browser, and none needs a paid key. The Studio app needs a model key to run the real pipeline.</li>
     <li>For questions about a track, contact its owner (Chapter 17).</li>
   </ul>
@@ -989,9 +989,9 @@
       <h4 style="margin-top:0">What went well</h4>
       <ul>
         <li><b>Starting from real users and real data.</b> Interviews, social listening and a first-hand setup of R2C showed early that the problem was missing settings and hidden state, not code quality.</li>
-        <li><b>Prototyping on real run output.</b> We could test the experience with users and with Honda long before live runs were reliable.</li>
+        <li><b>Prototyping on real run output.</b> We could test the experience with users and with HRI long before live runs were reliable.</li>
         <li><b>Honest demos.</b> We never showed a result the engine had not produced.</li>
-        <li><b>Parallel tracks after the midterm.</b> Honda got several concrete directions, each with a working prototype.</li>
+        <li><b>Parallel tracks after the midterm.</b> HRI got several concrete directions, each with a working prototype.</li>
         <li><b>Safety as part of the product.</b> The sandbox closed real risks and fails closed.</li>
       </ul>
     </div>
@@ -1002,7 +1002,7 @@
         <li><b>We did not measure outcomes.</b> The evaluation plan was written late and not run, so our claims rest on interviews and concept tests.</li>
         <li><b>The tracks drifted apart.</b> Work lived in separate repositories with different styles until the end.</li>
         <li><b>Wide scope.</b> Five tracks gave breadth but limited depth. Our main recommendation is designed, not built.</li>
-        <li><b>Research to product came back late.</b> We explored it in early October and paused it at Honda's request. It returned after the midterm, leaving little time to test with product teams.</li>
+        <li><b>Research to product came back late.</b> We explored it in early October and paused it at HRI's request. It returned after the midterm, leaving little time to test with product teams.</li>
       </ul>
     </div>
   </div>
@@ -1011,7 +1011,7 @@
     <tr><td>Week 1</td><td>Agree on one shared repository, one design system and one definition of done.</td></tr>
     <tr><td>First weeks</td><td>Set up paid model keys and a stable test environment, so live runs do not depend on free quotas.</td></tr>
     <tr><td>Early</td><td>Choose a primary user segment: academic researchers, applied ML teams or product teams.</td></tr>
-    <tr><td>From the start</td><td>Bring Honda's product perspective in alongside the research perspective.</td></tr>
+    <tr><td>From the start</td><td>Bring HRI's product perspective in alongside the research perspective.</td></tr>
     <tr><td>Before the midterm</td><td>Run a small measurable evaluation, and repeat it at the end.</td></tr>
   </tbody></table>
 </section>
@@ -1019,7 +1019,7 @@
 <!-- 17 TEAM -->
 <section id="c17" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17" class="on">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">17</div><div><div class="eyebrow">Contacts for follow-up</div><h2>Team and acknowledgements</h2></div></div>
-  <p class="lede">The product team are students in the Master of Science in Product Management (MSPM), class of 2026, Tepper School of Business, Carnegie Mellon University. They worked with two engineering students from CMU's Information Networking Institute. Ryan asked that Honda be able to reach us after the project, and we are happy to answer questions.</p>
+  <p class="lede">The product team are students in the Master of Science in Product Management (MSPM), class of 2026, Tepper School of Business, Carnegie Mellon University. They worked with two engineering students from CMU's Information Networking Institute.</p>
   <div class="team">
     <div class="p"><h5>Manman Lu</h5><div class="role">First contact · Pre-run alignment</div><div class="mail">manmanl@andrew.cmu.edu</div>
       <ul><li>Team orchestration</li><li>User research</li><li>Pre-alignment design and execution, agent and system design, evaluation plan</li><li>Final presentation</li></ul></div>
@@ -1031,12 +1031,12 @@
       <ul><li>Beyond-code design and execution</li><li>Simulation, research gap and learn-by-doing prototypes, output tabs</li><li>Research-to-product map, blog</li></ul></div>
     <div class="p"><h5>Boyu Liu · Yanze Lu</h5><div class="role">Engineering partners · Information Networking Institute, CMU</div>
       <ul><li>Performance, security and quality review of the R2C engine</li><li>OS-level sandbox for LLM-written code (Chapter 11)</li><li>Engineering support for the collaborative workspace</li></ul></div>
-    <div class="p"><h5>Stakeholders</h5><div class="role">Honda and CMU</div>
-      <ul><li>Honda counterpart: Ryan Lingo, Honda Research Institute, 99P Labs</li><li>CMU advisor: Professor David Lamont</li><li>CMU administration: Brad Eiben, Jordan Tuttle</li></ul></div>
+    <div class="p"><h5>Stakeholders</h5><div class="role">HRI and CMU</div>
+      <ul><li>HRI counterpart: Ryan Lingo, Honda Research Institute, 99P Labs</li><li>CMU advisor: Professor David Lamont</li><li>CMU administration: Brad Eiben, Jordan Tuttle</li></ul></div>
   </div>
   <h3>Acknowledgements</h3>
 <div class="ackgrid"><div><h4>Honda Research Institute, 99P Labs</h4>
-<p>We thank Ryan Lingo for guiding us throughout the semester, and Luka Brkljacic and Rajeev Chhajer for their time in our reviews. We thank the 99P Labs team who visited CMU on November 9 for their feedback, which shaped the second half of the project, and the 99P Labs engineers who built and open-sourced R2C.</p></div><div><h4>Carnegie Mellon University</h4>
+<p>We thank Rajeev Chhajer and Luka Brkljacic for their time in our reviews, and Ryan Lingo for guiding us throughout the semester. We thank the 99P Labs team who visited CMU on November 9 for their feedback, which shaped the second half of the project, and the 99P Labs engineers who built and open-sourced R2C.</p></div><div><h4>Carnegie Mellon University</h4>
 <p>We thank Professor David Lamont for advising the team, and Brad Eiben and Jordan Tuttle for their support of the capstone program.</p></div><div><h4>Research participants</h4>
 <p>We thank the professors, researchers, engineers and students who gave us their time in interviews and concept tests. They are not named here to protect their privacy.</p></div></div>
 </section>
@@ -1075,8 +1075,8 @@
 <tr><td>Team documentation (working draft of this report)</td><td class="url"><a href="https://docs.google.com/document/d/1wS5yomZzCOdhWU0e_qYYW4OSiY7wG6Difib87HdGauE">docs.google.com/document/d/1wS5yomZzCOdhWU0e_qYYW4OSiY7wG6Difib87HdGauE</a></td></tr>
 <tr><td>R2C User Interview (plan, notes, transcripts)</td><td class="url"><a href="https://docs.google.com/document/d/1Jom6yAl4wDO3V0J7XpFms9jLRylpd7gI0V0U7USu_uM">docs.google.com/document/d/1Jom6yAl4wDO3V0J7XpFms9jLRylpd7gI0V0U7USu_uM</a></td></tr>
 <tr><td>Research plan and experiment log</td><td class="url"><a href="https://docs.google.com/document/d/1QBOme-WGwxFXDa_XasdK8sQX7lsVBtRUREOYnRv8wz0">docs.google.com/document/d/1QBOme-WGwxFXDa_XasdK8sQX7lsVBtRUREOYnRv8wz0</a></td></tr>
-<tr><td>Honda x CMU meeting notes</td><td class="url"><a href="https://docs.google.com/document/d/1uSXbCVG4-sxol-vOUCKGmw4FVIBqxRnGl3qJrZiNK_o">docs.google.com/document/d/1uSXbCVG4-sxol-vOUCKGmw4FVIBqxRnGl3qJrZiNK_o</a></td></tr>
-<tr><td>Honda campus visit notes, Nov 9, 2026</td><td class="url"><a href="https://docs.google.com/document/d/17E55hhDTl5uU1PSsXDrapTSc5m8226a5q4yGQv9R8Vo">docs.google.com/document/d/17E55hhDTl5uU1PSsXDrapTSc5m8226a5q4yGQv9R8Vo</a></td></tr>
+<tr><td>HRI x CMU meeting notes</td><td class="url"><a href="https://docs.google.com/document/d/1uSXbCVG4-sxol-vOUCKGmw4FVIBqxRnGl3qJrZiNK_o">docs.google.com/document/d/1uSXbCVG4-sxol-vOUCKGmw4FVIBqxRnGl3qJrZiNK_o</a></td></tr>
+<tr><td>HRI campus visit notes, Nov 9, 2026</td><td class="url"><a href="https://docs.google.com/document/d/17E55hhDTl5uU1PSsXDrapTSc5m8226a5q4yGQv9R8Vo">docs.google.com/document/d/17E55hhDTl5uU1PSsXDrapTSc5m8226a5q4yGQv9R8Vo</a></td></tr>
 <tr><td>R2C Studio product user flow (FigJam)</td><td class="url"><a href="https://www.figma.com/board/5YOfCHG7loOu4flKeb6KMW">figma.com/board/5YOfCHG7loOu4flKeb6KMW</a></td></tr>
 <tr><td>Team Drive folders</td><td class="url"><a href="https://drive.google.com/drive/folders/1ps3BK_OIsjYdAVUS09vHqKay4O7inAey">drive.google.com/drive/folders/1ps3BK_OIsjYdAVUS09vHqKay4O7inAey</a><br><a href="https://drive.google.com/drive/folders/1zls4mhUGetsdHAHjRsmYWJajGAWaJXBF">drive.google.com/drive/folders/1zls4mhUGetsdHAHjRsmYWJajGAWaJXBF</a></td></tr>
 </tbody></table>

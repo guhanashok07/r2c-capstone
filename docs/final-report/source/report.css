@@ -38,7 +38,7 @@ a{ color:inherit; text-decoration:none; }
 .cover .meta b{ display:block; color:var(--ink); font-weight:600; font-size:8pt; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3pt; font-family:"Geist Mono",monospace; }
 
 /* chapter openers */
-.chapter{ break-before:auto; margin-top:24pt; }
+.chapter{ break-before:page; margin-top:0; }
 #c1, #c17, #c18{ break-before:page; margin-top:0; }
 .chapnav{ break-after:avoid; }
 .chap-head{ break-inside:avoid; break-after:avoid; }
@@ -174,3 +174,6 @@ h3, h4{ break-after:avoid; }
 .wide{ page:wide; }
 .wide figure{ margin:0; }
 .wide figure img{ max-height:6.9in; width:auto; max-width:100%; display:block; margin:0 auto; }
+.card.mainrepo{ border:0; border-left:3pt solid var(--accent); background:var(--accent-soft, #f6ebf3); }
+.card.mainrepo p b a{ color:var(--accent); font-size:9.6pt; }
+tr.mainrow td{ background:#f6ebf3; }

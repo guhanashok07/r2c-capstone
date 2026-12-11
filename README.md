@@ -8,23 +8,23 @@ Start with the final report: [`docs/final-report/R2C Final Report.pdf`](docs/fin
 
 ## Live site
 
-Everything that runs in a browser is hosted together at **[guhanashok07.github.io/r2c-capstone](https://guhanashok07.github.io/r2c-capstone/)**, with the final report.
+Everything that runs in a browser is hosted together at **[r2c-capstone.vercel.app](https://r2c-capstone.vercel.app/)**, with the final report.
 
 | Piece | Link | Owner |
 |---|---|---|
-| Final report (online and PDF) | [https://guhanashok07.github.io/r2c-capstone/report/](https://guhanashok07.github.io/r2c-capstone/report/) | Team |
-| R2C Studio prototype | [https://guhanashok07.github.io/r2c-capstone/studio/](https://guhanashok07.github.io/r2c-capstone/studio/) | Guhan, Archana |
-| Pre-run alignment: paper map | [https://guhanashok07.github.io/r2c-capstone/pre-alignment/paper-map/](https://guhanashok07.github.io/r2c-capstone/pre-alignment/paper-map/) | Manman |
-| Pre-run alignment: compare approaches | [https://guhanashok07.github.io/r2c-capstone/pre-alignment/compare-approaches/](https://guhanashok07.github.io/r2c-capstone/pre-alignment/compare-approaches/) | Manman |
-| Output screen (a recorded R2C run) | [https://guhanashok07.github.io/r2c-capstone/output-screen/](https://guhanashok07.github.io/r2c-capstone/output-screen/#tab=experiment) | Nags |
-| Research to Research Gap | [https://guhanashok07.github.io/r2c-capstone/research-gap/](https://guhanashok07.github.io/r2c-capstone/research-gap/) | Nags |
-| Research to Simulation | [https://guhanashok07.github.io/r2c-capstone/simulation/](https://guhanashok07.github.io/r2c-capstone/simulation/) | Nags |
-| Research to Learn by Doing | [https://guhanashok07.github.io/r2c-capstone/learn-by-doing/](https://guhanashok07.github.io/r2c-capstone/learn-by-doing/) | Nags |
-| Design system v0.2 | [https://guhanashok07.github.io/r2c-capstone/design-system/](https://guhanashok07.github.io/r2c-capstone/design-system/) | Guhan, Manman |
+| Final report (online and PDF) | [https://r2c-capstone.vercel.app/report/](https://r2c-capstone.vercel.app/report/) | Team |
+| R2C Studio prototype | [https://r2c-capstone.vercel.app/studio/](https://r2c-capstone.vercel.app/studio/) | Guhan, Archana |
+| Pre-run alignment: paper map | [https://r2c-capstone.vercel.app/pre-alignment/paper-map/](https://r2c-capstone.vercel.app/pre-alignment/paper-map/) | Manman |
+| Pre-run alignment: compare approaches | [https://r2c-capstone.vercel.app/pre-alignment/compare-approaches/](https://r2c-capstone.vercel.app/pre-alignment/compare-approaches/) | Manman |
+| Output screen (a recorded R2C run) | [https://r2c-capstone.vercel.app/output-screen/](https://r2c-capstone.vercel.app/output-screen/#tab=experiment) | Nags |
+| Research to Research Gap | [https://r2c-capstone.vercel.app/research-gap/](https://r2c-capstone.vercel.app/research-gap/) | Nags |
+| Research to Simulation | [https://r2c-capstone.vercel.app/simulation/](https://r2c-capstone.vercel.app/simulation/) | Nags |
+| Research to Learn by Doing | [https://r2c-capstone.vercel.app/learn-by-doing/](https://r2c-capstone.vercel.app/learn-by-doing/) | Nags |
+| Design system v0.2 | [https://r2c-capstone.vercel.app/design-system/](https://r2c-capstone.vercel.app/design-system/) | Guhan, Manman |
 
 The R2C Studio app and the security sandbox need an R2C engine checkout, so they are not hosted; see below for how to run them.
 
-The site is built by [`site/build.sh`](site/build.sh) and deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main`. To preview it locally, run `bash site/build.sh` and serve `_site/` with `python3 -m http.server -d _site`.
+The site is built by [`site/build.sh`](site/build.sh) and hosted on Vercel as the project `r2c-capstone`. To update it, build into a folder named `r2c-capstone` and deploy that folder: `bash site/build.sh /tmp/r2c-capstone && cd /tmp/r2c-capstone && npx vercel deploy --prod`. To preview locally, run `bash site/build.sh` and serve `_site/` with `python3 -m http.server -d _site`.
 
 ## What is in here
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assembles the GitHub Pages site into _site/ from the prototypes and docs in this repo.
+# Assembles the live site (hosted on Vercel) into _site/ from the prototypes and docs in this repo.
 # Run from the repository root: bash site/build.sh
 set -euo pipefail
 OUT="${1:-_site}"

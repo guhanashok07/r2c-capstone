@@ -6,6 +6,18 @@ R2C turns a research paper into working code. Honda's 99P Labs built and open-so
 
 Start with the final report: [`docs/final-report/R2C Final Report.pdf`](docs/final-report/R2C%20Final%20Report.pdf). Its HTML source is in `docs/final-report/source`. The earlier Word version (`R2C Final Documentation.docx`, also as Markdown) is in the same folder. The team's Dec 1 working draft is kept unchanged next to it, and its checklist is also an appendix of the final report.
 
+## Live demos
+
+Each prototype is also live on its owner's GitHub Pages, so you can try it without installing anything.
+
+| Demo | Link |
+|---|---|
+| R2C Studio prototype | https://guhanashok07.github.io/r2c-frontend/ |
+| Research to Simulation | https://nagh2312.github.io/research-to-simulation/ |
+| Research to Learn by Doing | https://nagh2312.github.io/research-to-learn-by-doing/ |
+| Research to Research Gap | https://nagh2312.github.io/research-to-research-gap/ |
+| Output screen (a recorded R2C run) | https://nagh2312.github.io/r2c-output-screen/#tab=experiment |
+
 ## What is in here
 
 | Folder | What it is | Owner | Needs |

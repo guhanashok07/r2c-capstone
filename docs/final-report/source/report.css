@@ -169,3 +169,8 @@ h2.sub2{ font-size:17pt; font-weight:600; letter-spacing:-0.01em; margin:16pt 0 
 
 p:has(> b:only-child){ break-after:avoid; }
 h3, h4{ break-after:avoid; }
+
+@page wide{ size:Letter landscape; margin:0.5in 0.55in 0.55in 0.55in; }
+.wide{ page:wide; }
+.wide figure{ margin:0; }
+.wide figure img{ max-height:6.9in; width:auto; max-width:100%; display:block; margin:0 auto; }

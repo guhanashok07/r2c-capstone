@@ -3,24 +3,24 @@
 
 Final documentation · CMU MSPM capstone with Honda Research Institute (99P Labs) · December 2026
 
-This document is the final record of the Research to Code (R2C) capstone. It explains what we learned about the people who turn research papers into code, what we designed and built for them, how each piece works, and how a future team can pick the work up.
+This report is written for the Honda Research Institute 99P Labs team. It hands over our work on R2C: what we learned about the people who turn research papers into code, what we designed and built for them, what we recommend Honda do next, and how Honda's team can pick the work up.
 
 
 ## How to use this document
 
-Read the Executive Summary first. It is written so that someone who missed the final presentation can understand what we did, what we found and what we recommend. The sections after it give the problem, our approach and research, the options we weighed, the system and each feature track, then our recommendations, key learnings, experiments log and retrospective.
+Read the Executive Summary first. It stands on its own for anyone who missed the final presentation on Dec 4, and it lists our recommendations and the decisions we need from Honda. The sections after it give the problem, our approach and research, the options we weighed, the system and each feature track, then our recommendations, key learnings, experiments log and retrospective.
 
 All code, prototypes and design files live in one repository, r2c-capstone (github.com/guhanashok07/r2c-capstone). The section Artifacts and Links lists where each piece is and how to run it.
 
 
 ## Key terms
 
-- R2C engine. Honda 99P Labs' open-source pipeline that turns a research paper into an importable Python package and a trust report.
+R2C's own terms are used as in the R2C repository. These are the terms we introduce.
+
 - Code agent. An AI coding assistant a developer already uses, such as Claude Code, GitHub Copilot or Cursor.
 - MCP (Model Context Protocol). An open standard that lets a code agent call outside tools. An MCP plugin runs inside the user's code agent.
 - Pre-run alignment. Our flow for confirming what to build and which settings to use before any code is generated.
 - Setting. A value the code needs, such as a learning rate, batch size or preprocessing step. Papers often leave some out.
-- Trust label. R2C's rating of how far a result can be trusted, such as verified or draft, always shown with what it does not cover.
 - Wizard of Oz prototype. A prototype that looks and behaves like the product but scripts parts that are not built yet.
 
 ## Contents
@@ -62,41 +62,45 @@ All code, prototypes and design files live in one repository, r2c-capstone (gith
 
 ### Summary
 
-R2C turns a research paper into working code. Honda's 99P Labs open-sourced the R2C engine in September 2026. Our team was asked to make it usable by researchers and product teams. We found that writing code is not the hard part. The hard part is the settings a paper leaves out, which decide whether the code reproduces the paper's results.
+This report hands over the CMU MSPM capstone team's work on R2C to Honda Research Institute's 99P Labs. Our main finding is that the users who get trustworthy code from a paper first settle the settings the paper leaves out, and only then generate code. We recommend that Honda build this step, pre-run alignment, as an MCP plugin that runs inside the code agent researchers already use. All of our code, prototypes and documents are in one repository that Honda can pick up without us.
 
 
-## The problem
+## What we recommend Honda do
 
-Researchers and applied ML teams often need to rebuild a method from a paper before they can test it, compare it or build on it. In our research, the people who succeeded did one thing in common: they agreed on the paper's settings before they generated any code. People who generated everything in one go could not tell which setting caused a mismatch, and often abandoned the code.
+- Build pre-run alignment as an MCP plugin. The user confirms scope and every unclear setting before code is written, inside Claude Code, GitHub Copilot or Cursor. The agent's own model does the work, so R2C needs no API key of its own. We estimate about $0.60 to $1 of model cost per paper. The design is complete and ready to build.
+- Run the evaluation plan before building further. It measures how many settings R2C gets right or flags, and whether users find it better than the tool they use today, on 5 papers and 3 to 5 users. We have strong qualitative evidence but no measured results yet.
+- Merge the security sandbox into the main R2C repository. Today, LLM-written code runs on the user's computer with access to the API key, private files and the network. The sandbox closes this, is tested, and is 8 commits on top of R2C's main branch with no conflicts.
 
-The R2C engine already produces code and an honest trust report. However, it ran from a terminal, hid its state, and failed in ways users could not diagnose. When we set it up ourselves, we hit nine separate points of friction before a run started.
+## What we learned
+
+- Getting code is rarely the hard part. The hard part is the settings a paper leaves out, such as hyperparameters, preprocessing and evaluation details. When these are guessed, code runs but results do not match, and users cannot tell why.
+- The users who succeed align before they generate. In six interviews, the few success cases all confirmed scope and settings first and built one module at a time. Three concept tests of our prototype confirmed this, and all three users wanted it inside their own code agent rather than in a separate app.
+- R2C's enforced process and honest trust report are its real advantage over general code agents. Our benchmark did not show better code quality on its own, so we recommend positioning R2C on trust and process.
+- Most setup failures came from state the user could not see. We list specific engine issues in the Recommendations section.
+
+## What we built and where it stands
 
 
-## What we built
+| Piece | Owner | Status | Ready for Honda to |
+|---|---|---|---|
+| Pre-run alignment | Manman | Two prototypes and a complete plugin design | Build the MCP plugin from the design |
+| R2C Studio | Guhan | Prototype live on GitHub Pages. Working app that runs the real pipeline, with a chat assistant and an optional hosted mode with sign-in | Run today, or use as the home for team and hosted use |
+| Collaborative workspace | Archana | Prototype of shared projects, roles, branching conversations, continuing earlier research and an admin dashboard. Roles and sign-in already work on the Studio server | Extend onto the Studio server |
+| Outputs beyond code | Nags | Three prototypes (simulation, research gap, learning by doing) on demo data, plus extra output tabs for R2C's run viewer | Choose which to develop and connect to the engine |
+| Security sandbox | Boyu | Tested and merged in a fork of R2C | Review and merge into the main repository |
 
-- Pre-run alignment (Manman). A flow that maps the paper, lets the user choose which modules to build, and confirms every setting the paper leaves unclear before code is written. It is designed to run as an MCP plugin inside the code agent the user already has, such as Claude Code, GitHub Copilot or Cursor.
-- R2C Studio (Guhan). A clickable prototype and a working app that runs the real R2C pipeline without a terminal, explains why a run stopped, and includes a chat assistant that reads the run's files. A hosted mode adds sign-in, projects and access rules.
-- Collaborative workspace (Archana). Shared projects with roles, branching conversations, continuing from earlier research, and an admin dashboard, built into the Studio prototype.
-- Outputs beyond code (Nags). Three prototypes that turn a paper into a simulation, a research-gap analysis, or a hands-on lesson, plus extra output tabs for the R2C viewer.
-- Security sandbox (Boyu). Every step that runs LLM-written code now runs inside an OS-level sandbox with no network, no access to keys and no access to the home directory.
-
-## What this gives Honda
-
-- Evidence on who needs R2C and why: six user interviews, an expert interview, social listening, a benchmark of existing tools and three concept tests, all pointing to one need: confirm the paper's settings before generating code.
-- A tested design for that need (pre-run alignment), with a plan to build it as a plugin that runs inside the code agent users already have, so users pay nothing extra for models.
-- Working software Honda can run today: R2C Studio, which runs the real engine without a terminal, and a sandbox that makes it safe to run LLM-written code on a researcher's computer.
-- Three directions for getting research used beyond code (simulation, research gaps, hands-on learning), each with a working prototype.
-- One repository with every prototype, the app, the design system and this report, so a new team can start without the original team.
 
 ## What we did not get to
 
-We did not measure results. The evaluation plan in this document is written but has not been run, so our evidence is qualitative. The MCP plugin is designed but not built, and the outputs beyond code run on demo data.
+We did not measure results, so our evidence is qualitative. The MCP plugin is designed but not built. The outputs beyond code run on demo data and are not connected to the engine.
 
 
-## What we recommend next
+## Decisions we need from Honda
 
-Build pre-run alignment as an MCP plugin, run the evaluation plan in this document on five papers and three to five users, and contribute the sandbox back to Honda's main repository. The Recommendations for Next Steps and Handover section lists the full order of work.
-
+- Which code agents the plugin should support first.
+- Which run-folder files and fields Honda will keep stable, so that tools built on R2C do not break.
+- Whether the sandbox should become the default in the main repository.
+- Who will own R2C Studio if Honda wants a hosted version for its teams.
 
 # Problem Context and Problem Statement
 
@@ -114,16 +118,16 @@ Build pre-run alignment as an MCP plugin, run the evaluation plan in this docume
 
 ### Summary
 
-Many research papers cannot be turned into working code without guesswork, because they leave out settings that decide the result. Honda's R2C engine already turns papers into code with an honest trust report, but it was hard to use and did not help users settle those missing settings. Our problem was to make R2C useful to the people who rebuild methods from papers.
+Many research papers cannot be turned into working code without guesswork, because they leave out settings that decide the result. R2C already turns papers into code with an honest trust report, but it was hard to set up and run, and it did not give users a way to settle those missing settings before code was written. Our problem was to make R2C useful to the people who rebuild methods from papers.
 
 
 ## Context
 
 Researchers and engineers often need to rebuild a method from a paper before they can compare against it, extend it or decide whether to adopt it. Most papers do not come with usable code. One study found that only about 19.5% of papers at top machine learning conferences in 2024 released official code (Paper2Code, arXiv 2504.17192). AI agents can help, but they are not yet reliable on their own: in the PaperBench benchmark, the best agent reproduced about 21% of the graded parts of 20 papers, while machine learning PhDs reached about 41% in 48 hours (arXiv 2504.01848).
 
-Honda Research Institute's 99P Labs built R2C to close this gap and open-sourced it in September 2026. R2C runs a fixed 13-stage pipeline that turns a paper into an explained, importable Python package, checks it against tests written in advance, and labels how far the result can be trusted. Its strength is that the process is enforced by code, so the model does not grade its own work.
+99P Labs open-sourced R2C in September 2026 to close this gap. We do not describe the engine here. This section covers the problem as users experienced it.
 
-When our project began, R2C was used through a terminal, an agent window, a read-only progress page and a folder of markdown files. Honda brought our team in to solve this interface problem. After the midterm, Honda widened the brief: help bridge research to product, not only research to code.
+When our project began, R2C was used through a terminal, the opencode window, a read-only progress page and a folder of markdown files. Honda brought our team in to solve this interface problem. After the midterm, Honda widened the brief: help bridge research to product, not only research to code.
 
 
 ## What we found was really wrong
@@ -328,11 +332,9 @@ We weighed several ways to deliver R2C to users. We built a standalone web app f
 R2C has one engine and several surfaces around it. Honda's engine does the work of turning a paper into code. Our team built the surfaces that people use: R2C Studio, the pre-run alignment flow, the collaborative workspace and the outputs beyond code. Boyu's security sandbox protects the engine when it runs code written by an LLM.
 
 
-## The R2C engine (Honda 99P Labs)
+## The R2C engine
 
-The engine is open source at github.com/honda-research-institute/research2code. A Python driver runs 13 stages in a fixed order and sends each step to an LLM agent through an opencode server. The output is an explained, importable Python package plus a trust report: a label (such as verified or draft), a table of the paper's claims with their status, and a list of assumptions.
-
-The engine's strength is structural. The process is enforced by code rather than suggested by a prompt. Behavioral checks are written in advance and shown to fail on a broken version, so the model does not grade its own work. When a check fails, the engine stops instead of editing code until the check passes.
+Everything we built sits around the R2C engine (github.com/honda-research-institute/research2code) without changing its pipeline. The one exception is the security sandbox, which lives in a fork and is proposed for merging. We kept the engine's enforced process and trust report visible in every surface, because users and our benchmark both pointed to them as R2C's main advantage over general code agents.
 
 
 ## What we built around it
@@ -893,7 +895,23 @@ This section is for whoever picks R2C up next. It lists what to do first, what i
 | 7 | Live connectors for simulation and learning tools | Listed in each prototype; none are wired yet | prototypes/beyond-code |
 
 
-## Open questions for Honda
+## Feedback on the R2C engine
+
+We found these while setting up and running R2C, and while building Studio on top of it. Each is small, and fixing them would remove most of the setup friction we saw.
+
+
+| Issue | What happens | Suggested fix |
+|---|---|---|
+| Quota errors reported as server failures | When a free model quota ran out at Stage 1, REPORT.md said the model server connection had failed. The .halt file had the correct cause | Build the plain-language summary from the .halt file's reason and halt class |
+| Stale server reused after a settings change | r2c-start.sh attaches to a server already running on the port, so changes to .env have no effect until the old process is stopped by hand | Restart, or warn, when the running server was started with different settings |
+| .env and .env.example are easy to confuse | A key placed in .env.example is never read, with no message | Check for a key at start and say which file it must go in |
+| The run command looks like a shell command | /r2c-run only works inside opencode. Typed in a terminal it fails, and typed without the slash it is sent as chat and does nothing visible | Offer a shell entry point, such as a CLI that starts a run |
+| No confirmation that a run started | The live view kept saying "No runs yet" after launch | Show the run as soon as it is queued |
+| Provider limits shown as raw retries | Rate limits and overloads appear as red retry lines with no guidance | Explain the limit and suggest a fix, such as another model or a wait time |
+| Stopped banner on a finished run | One run view showed a red Stopped banner on a run marked completed with nothing halted | Check the banner logic against the run's final state |
+
+
+## Decisions we need from Honda
 
 - Which run-folder files and fields will stay stable for surfaces built on the engine?
 - Which code agents should the plugin support first: Claude Code, GitHub Copilot, Cursor or Devin?
@@ -902,7 +920,7 @@ This section is for whoever picks R2C up next. It lists what to do first, what i
 
 ## How to pick this up
 
-- Start with the README of the r2c-capstone repository. It explains every folder and how to run each piece.
+- Ask any team member for access to the r2c-capstone repository (github.com/guhanashok07/r2c-capstone), then start with its README. It explains every folder and how to run each piece.
 - The engine itself is not copied into the repository. Use Honda's repository, or Boyu's fork for the sandbox.
 - Every prototype runs on a laptop with Python 3 and a browser. None needs a paid key. The Studio app needs a model key to run the real pipeline.
 - For questions about a feature track, contact its owner in the Team & Contribution section.
@@ -1007,8 +1025,10 @@ Looking back on the semester as a team: what worked, what did not, and what we w
 
 ## What we would do differently
 
+These are also our suggestions for Honda's future student collaborations.
+
 - Agree on one shared repository, one design system and one shared definition of done in the first week.
-- Set up paid model keys and a stable test environment early, so live runs do not depend on free quotas.
+- Set up paid model keys and a stable test environment in the first weeks, so live runs do not depend on free quotas.
 - Run a small, measurable evaluation before the midterm, and repeat it at the end.
 - Choose a primary user segment earlier: academic researchers, applied ML teams or product teams.
 - Bring Honda's product perspective in from the start, alongside the research perspective.

@@ -138,7 +138,7 @@ figcaption b{ font-family:"Geist Mono",monospace; font-size:6.8pt; letter-spacin
 .team .p .mail{ font-family:"Geist Mono",monospace; font-size:7.4pt; color:var(--muted); }
 .team .p ul{ font-size:8.4pt; margin:5pt 0 0; }
 .refs{ font-size:8.2pt; padding-left:0; list-style:none; counter-reset:r; }
-.refs li{ counter-increment:r; display:grid; grid-template-columns:0.32in 1fr; padding:4pt 0; border-bottom:0.5pt solid var(--hair); break-inside:avoid; }
+.refs li{ counter-increment:r; display:grid; grid-template-columns:0.32in 1fr; padding:2.5pt 0; border-bottom:0.5pt solid var(--hair); break-inside:avoid; }
 .refs li::before{ content:"[" counter(r) "]"; font-family:"Geist Mono",monospace; color:var(--accent); font-size:7.4pt; }
 .url{ font-family:"Geist Mono",monospace; font-size:7.2pt; color:var(--accent); word-break:break-all; }
 .small{ font-size:8pt; color:var(--muted); }
@@ -177,3 +177,4 @@ h3, h4{ break-after:avoid; }
 .card.mainrepo{ border:0; border-left:3pt solid var(--accent); background:var(--accent-soft, #f6ebf3); }
 .card.mainrepo p b a{ color:var(--accent); font-size:9.6pt; }
 tr.mainrow td{ background:#f6ebf3; }
+.row + p{ margin-top:12pt; }

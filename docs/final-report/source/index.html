@@ -45,8 +45,8 @@
     <a href="#c4"><span class="n">04</span><span>User research<small>Interviews, social listening and concept tests</small></span><span class="pg" data-pg="c4">10</span></a>
     <a href="#c5"><span class="n">05</span><span>Solution options<small>What we weighed and what we chose</small></span><span class="pg" data-pg="c5">16</span></a>
     <a href="#c6"><span class="n">06</span><span>System overview<small>How the pieces fit around the R2C engine</small></span><span class="pg" data-pg="c6">17</span></a>
-    <a href="#c7"><span class="n">07</span><span>Pre-run alignment<small>The core feature, its agent design and evaluation plan</small></span><span class="pg" data-pg="c7">18</span></a>
-    <a href="#c8"><span class="n">08</span><span>R2C Studio and the Run Companion<small>The app that replaces the terminal, and its chat</small></span><span class="pg" data-pg="c8">27</span></a>
+    <a href="#c7"><span class="n">07</span><span>R2C Studio and the Run Companion<small>The app that replaces the terminal, and its chat</small></span><span class="pg" data-pg="c7">18</span></a>
+    <a href="#c8"><span class="n">08</span><span>Pre-run alignment<small>The core feature, its agent design and evaluation plan</small></span><span class="pg" data-pg="c8">22</span></a>
     <a href="#c9"><span class="n">09</span><span>Collaborative workspace<small>Shared projects, roles and branched conversations</small></span><span class="pg" data-pg="c9">31</span></a>
     <a href="#c10"><span class="n">10</span><span>Outputs beyond code<small>Simulation, research gaps and learning by doing</small></span><span class="pg" data-pg="c10">37</span></a>
     <a href="#c11"><span class="n">11</span><span>Security, performance and quality<small>Running LLM-written code safely</small></span><span class="pg" data-pg="c11">47</span></a>
@@ -54,9 +54,9 @@
     <a href="#c13"><span class="n">13</span><span>Process narrative and experiments log<small>What we tried, in order, including what failed</small></span><span class="pg" data-pg="c13">53</span></a>
     <a href="#c14"><span class="n">14</span><span>Key learnings<small>Our field guide for the next team</small></span><span class="pg" data-pg="c14">56</span></a>
     <a href="#c15"><span class="n">15</span><span>Recommendations and handover<small>What to do next, engine feedback, how to pick this up</small></span><span class="pg" data-pg="c15">58</span></a>
-    <a href="#c16"><span class="n">16</span><span>Retrospective<small>What went well, what did not, what we would change</small></span><span class="pg" data-pg="c16">60</span></a>
-    <a href="#c17"><span class="n">17</span><span>Team and acknowledgements<small>Who did what, and how to reach us</small></span><span class="pg" data-pg="c17">61</span></a>
-    <a href="#c18"><span class="n">18</span><span>Sources and artifacts<small>References, documents and where every file lives</small></span><span class="pg" data-pg="c18">62</span></a>
+    <a href="#c16"><span class="n">16</span><span>Retrospective<small>What went well, what did not, what we would change</small></span><span class="pg" data-pg="c16">59</span></a>
+    <a href="#c17"><span class="n">17</span><span>Team and acknowledgements<small>Who did what, and how to reach us</small></span><span class="pg" data-pg="c17">60</span></a>
+    <a href="#c18"><span class="n">18</span><span>Sources and artifacts<small>References, documents and where every file lives</small></span><span class="pg" data-pg="c18">61</span></a>
   </div>
   <h4 style="margin-top:18pt">Terms we use</h4>
   <table class="compact">
@@ -71,7 +71,7 @@
 </section>
 
 <!-- 1 EXECUTIVE SUMMARY -->
-<section id="c1" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1" class="on">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c1" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1" class="on">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">01</div><div><div class="eyebrow">For the 99P Labs team</div><h2>Executive summary</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">In one line</span>Users who get trustworthy code from a paper settle the paper's missing settings first. R2C should help them do that inside the tools they already use.</div>
@@ -88,17 +88,17 @@
   </div>
 
   <h3>What we recommend Honda do</h3>
-  <div class="rec"><div class="n">1</div><div><h5>Build pre-run alignment as an MCP plugin</h5><p>The user confirms scope and every unclear setting before code is written, inside Claude Code, GitHub Copilot or Cursor. The agent's own model does the work, so R2C needs no API key of its own. We estimate about $0.60 to $1 of model cost per paper. The design is complete and ready to build (Chapter 7).</p></div></div>
+  <div class="rec"><div class="n">1</div><div><h5>Build pre-run alignment as an MCP plugin</h5><p>The user confirms scope and every unclear setting before code is written, inside Claude Code, GitHub Copilot or Cursor. The agent's own model does the work, so R2C needs no API key of its own. We estimate about $0.60 to $1 of model cost per paper. The design is complete and ready to build (Chapter 8).</p></div></div>
   <div class="rec"><div class="n">2</div><div><h5>Give teams a shared workspace around each paper</h5><p>Researchers and engineers working on the same paper need to see each other's settings, decisions and evidence. We recommend keeping this shared context as plain files in a .r2c folder in the team's GitHub repository, so anyone who forks a reproduction gets its history too. Projects, roles and sign-in already work on the Studio server, which can become the base for the workspace (Chapter 9).</p></div></div>
   <div class="rec"><div class="n">3</div><div><h5>Add outputs beyond code on one output screen</h5><p>Code is not the only thing people need from a paper. One output screen, with a button for each output such as experiment, decision, evidence card, simulation and research gap, would serve researchers, product teams and new team members. On Honda's SDx platform, ten outputs would need four new agents and two new skills, running as a Stage 5 with the same driver and checks as stages 1 to 4 (Chapter 10).</p></div></div>
-  <div class="rec"><div class="n">4</div><div><h5>Measure and harden before scaling</h5><p>Run the evaluation plan on 5 papers with 3 to 5 users, so the gains we saw in interviews and concept tests can be put in numbers (Chapter 7). Merge the security sandbox, which is tested and sits 8 commits ahead of R2C's main branch with no conflicts, so LLM-written code cannot reach the user's API key, private files or network (Chapter 11).</p></div></div>
+  <div class="rec"><div class="n">4</div><div><h5>Measure and harden before scaling</h5><p>Run the evaluation plan on 5 papers with 3 to 5 users, so the gains we saw in interviews and concept tests can be put in numbers (Chapter 8). Merge the security sandbox, which is tested and sits 8 commits ahead of R2C's main branch with no conflicts, so LLM-written code cannot reach the user's API key, private files or network (Chapter 11).</p></div></div>
 
   <h3>What we learned</h3>
   <ul>
     <li><b>Missing settings are the problem, not code.</b> When hyperparameters, preprocessing or evaluation details are guessed, the code runs but results do not match, and users cannot tell why.</li>
     <li><b>Users who succeed align before they generate.</b> They pick the parts that matter, settle the settings, and build one module at a time. All three concept-test users wanted this flow inside their own code agent rather than in a separate app.</li>
     <li><b>R2C's enforced process and honest trust report are its advantage.</b> Our benchmark review did not show better code quality on its own, so we recommend positioning R2C on trust and process.</li>
-    <li><b>Most setup failures came from state the user could not see.</b> We list seven specific engine issues, each with a suggested fix, in Chapter 15.</li>
+    <li><b>Most setup failures came from state the user could not see.</b></li>
   </ul>
 
   <h3>What we built and where it stands</h3>
@@ -120,7 +120,7 @@
 </section>
 
 <!-- 2 PROBLEM -->
-<section id="c2" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2" class="on">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c2" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2" class="on">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">02</div><div><div class="eyebrow">Context</div><h2>Problem context and problem statement</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">Summary</span>Papers leave out settings that decide the result. R2C already produces code with an honest trust report, but it was hard to set up and gave users no way to settle those settings before code was written.</div>
@@ -155,12 +155,12 @@
   <ul>
     <li><b>In scope:</b> the user experience around Honda's engine, new features that help users understand and use papers, and the security of running generated code. We treated Honda's pipeline as fixed.</li>
     <li><b>Out of scope:</b> improving the engine's code quality or speed.</li>
-    <li><b>Success</b> means users can see and settle every unclear setting before code is generated, can run R2C without a terminal, and can hand the result to a team or product without losing the record of decisions. The evaluation plan in Chapter 7 turns this into measurable targets.</li>
+    <li><b>Success</b> means users can see and settle every unclear setting before code is generated, can run R2C without a terminal, and can hand the result to a team or product without losing the record of decisions. The evaluation plan in Chapter 8 turns this into measurable targets.</li>
   </ul>
 </section>
 
 <!-- 3 APPROACH -->
-<section id="c3" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3" class="on">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">03</div><div><div class="eyebrow">Method</div><h2>Our approach</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Five steps, with steps 3 and 4 run as a loop so that user feedback reshaped the prototypes before the designs were final.</div><div>
+<section id="c3" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3" class="on">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">03</div><div><div class="eyebrow">Method</div><h2>Our approach</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Five steps, with steps 3 and 4 run as a loop so that user feedback reshaped the prototypes before the designs were final.</div><div>
 <p class="lede">We took R2C from user research to system design in five steps: understand users, define directions, ideate and prototype, validate with users, and design the agent and system. Steps 3 and 4 ran as a loop, so user feedback reshaped the prototypes before the designs were final.</p>
 <p>The central finding came early and shaped everything after it. For code generated from a paper, the hard part is not generating the code but checking it against the paper. Users need to know what the paper leaves unsaid, what the AI filled in, and whether a mismatch in results is their fault or the paper's.</p></div></div><div class="flow">
     <div class="step"><span class="k">STEP 1</span><b>Understand users</b>Interviews, social listening, personas</div>
@@ -231,10 +231,10 @@
 </ul>
 <p><b>Why.</b> Users already work in coding agents such as Claude Code and Codex, and some companies allow only one approved model. Running inside the agent fits how users work today, and leaves the choice of model with the user and their company.</p>
 <p><b>Output.</b> A high-level implementation view, offered as a basis for discussion rather than a final build plan.</p>
-<p>In parallel with these five steps, we set up and ran the R2C engine ourselves and built R2C Studio, a web app that replaces the terminal (Chapter 8), and hardened how the engine runs generated code (Chapter 11). After the midterm review, each team member owned one track and reported weekly.</p></section>
+<p>In parallel with these five steps, we set up and ran the R2C engine ourselves and built R2C Studio, a web app that replaces the terminal (Chapter 7), and hardened how the engine runs generated code (Chapter 11). After the midterm review, each team member owned one track and reported weekly.</p></section>
 
 <!-- 4 RESEARCH -->
-<section id="c4" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4" class="on">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">04</div><div><div class="eyebrow">Evidence</div><h2>User research</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Two rounds of interviews, social listening and research-informed personas. The main finding: users who succeed agree on the paper's settings before they generate code.</div><div><p class="lede">We conducted 2 rounds of user research to capture real user needs and inform R2C’s product direction. Round 1 explored how researchers and engineers translate research papers into usable implementations, including their goals, workflows, and unmet needs. Round 2 gathered feedback on proposed concepts to refine the product’s value proposition and priorities. We complemented interviews with social listening to examine whether the needs identified appeared in broader research communities. Research-informed user archetypes also provided a shared foundation for synthetic users, helping the team consider different user perspectives throughout design and development.</p></div></div>
+<section id="c4" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4" class="on">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">04</div><div><div class="eyebrow">Evidence</div><h2>User research</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Two rounds of interviews, social listening and research-informed personas. The main finding: users who succeed agree on the paper's settings before they generate code.</div><div><p class="lede">We conducted 2 rounds of user research to capture real user needs and inform R2C’s product direction. Round 1 explored how researchers and engineers translate research papers into usable implementations, including their goals, workflows, and unmet needs. Round 2 gathered feedback on proposed concepts to refine the product’s value proposition and priorities. We complemented interviews with social listening to examine whether the needs identified appeared in broader research communities. Research-informed user archetypes also provided a shared foundation for synthetic users, helping the team consider different user perspectives throughout design and development.</p></div></div>
 <h3>Methodology</h3>
 <table><thead><tr><th>Method</th><th>Purpose</th><th>Sample / Scope</th></tr></thead><tbody><tr><td><b>R1: Exploratory interviews</b></td><td>Understand current workflows, validate the underlying need, and identify promising users and product opportunities.</td><td><b>4 primary interviewees:</b> two professors, one robotics engineer, and one PhD researcher. An additional 3 to 5 graduate students joined one session informally.</td></tr><tr><td><b>R2: Concept feedback interviews</b></td><td>Examine how proposed concepts fit existing workflows and refine feature priorities, usability, and differentiation.</td><td><b>3 interviews:</b> a robotics master’s student with industry research experience, an AI assistant professor and an AI master’s student.</td></tr><tr><td><b>Social listening (second pass)</b></td><td>Investigate naturally occurring discussions to corroborate and extend interview findings.</td><td><b>100 observation units</b> drawn from public posts and replies across five communities; these do not represent 100 independent users.</td></tr><tr><td><b>Synthetic users</b></td><td>Give the team a consistent reference for exploring user scenarios and reviewing design decisions.</td><td>Based on the research-informed archetypes and personas (Chapter 3)</td></tr></tbody></table>
 <h3>Interview Questions</h3>
@@ -337,7 +337,7 @@
 <h3>Mapping the research-to-product journey</h3>
 <p>Because the paper-to-product mode looked less crowded, the second sprint mapped how a product team moves a paper into a product, in seven steps and two loops. The first loop reproduces the research: frame the problem and select a paper, scope and build a reference implementation, and check it against the paper. The second loop adapts it for the product: plan the integration, adapt and test, check product fit on the team's own data, and audit, review and merge.</p>
 <p>For each step we compared the user's need with what OpenResearch and coding agents offer. The largest unmet needs were an approved hand-off from research to product, a standard way to evaluate product fit, and accountable code. We set three principles for choosing opportunities: focus on gaps that are proven and costly, do not compete on model performance, and win at the workflow layer through structure, evaluation, traceability and approval. This produced nine candidate capabilities. The five we ranked highest were a product integration contract builder, a two-layer evaluation (did the paper reproduce, and does it improve the product), scoping a paper into parts an AI can build, a verdict per claim with reasons for any mismatch, and an evidence-backed merge gate.</p>
-<p>On October 9, Ryan asked us to return to the core of R2C: its user experience and the forms its output takes. We paused the production hand-off work. Its ideas carried forward into pre-run alignment, the scoping step and the verdict per claim (Chapter 7), and into the "Bridging research to product" map (Chapter 10).</p>
+<p>On October 9, Ryan asked us to return to the core of R2C: its user experience and the forms its output takes. We paused the production hand-off work. Its ideas carried forward into pre-run alignment, the scoping step and the verdict per claim (Chapter 8), and into the "Bridging research to product" map (Chapter 10).</p>
 <h3>Does R2C save time? What published evidence says</h3>
 <p>We also reviewed published studies on whether AI agents reduce the time and effort of turning research into code.</p>
 <ul>
@@ -361,7 +361,7 @@
 </section>
 
 <!-- 5 OPTIONS -->
-<section id="c5" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5" class="on">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c5" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5" class="on">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">05</div><div><div class="eyebrow">Choices</div><h2>Solution options</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">Summary</span>We built a standalone web app first because it let us test the experience quickly. Users then told us they would rather use R2C inside the code agent they already have.</div>
@@ -396,7 +396,7 @@
 </section>
 
 <!-- 6 SYSTEM -->
-<section id="c6" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6" class="on">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c6" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6" class="on">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">06</div><div><div class="eyebrow">Architecture</div><h2>System overview</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">Summary</span>One engine, several surfaces. Everything we built sits around the R2C engine without changing its pipeline, except the security sandbox, which is proposed for merging.</div>
@@ -432,148 +432,12 @@
   </table>
 </section>
 
-<!-- 7 PRE-RUN ALIGNMENT -->
-<section id="c7" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7" class="on">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">07</div><div><div class="eyebrow">Feature track 1 · Core</div><h2>Pre-run alignment</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Gets the user and R2C to agree on what to build, and how, before any code is generated.<span class="stat">3</span>decision points for the user: scope, settings, and new gaps found while coding</div><div><p>Pre-run alignment gets the user and R2C to agree on what to build, and how, before any code is generated. It answers the question users ask most often: when my results don't match the paper, is it my mistake or the paper's?</p></div></div><p>The feature has three parts: an optional comparison of several papers, a review of the chosen paper, and a check of every setting that could move the results. Testing with 3 users added the multi-paper comparison. Earlier reviews moved the verdict, the setting check and the source of each value to where users need them first.</p>
-<h3>What it is</h3>
-<p>Pre-run alignment covers every step between uploading a paper and generating code. It has three parts.</p>
-<table><thead><tr><th>Part</th><th>What the user sees</th><th>What the user decides</th></tr></thead><tbody><tr><td>Compare approaches (optional)</td><td>Several papers on the same problem side by side: key results, metrics, conditions, and estimated run time</td><td>Which one or two papers are worth building</td></tr><tr><td>Review the paper</td><td>A brief with a one-line verdict, what is new, the paper's modules, and its claims with the strength of evidence behind each</td><td>Which modules to build and which claims to check</td></tr><tr><td>Check the settings</td><td>Every setting that could move the results: whether the paper states it, how much it matters, and where R2C's value comes from</td><td>Accept, change, or ask the authors about each value</td></tr></tbody></table>
-<p><b>Reviewing the paper</b> turns a long PDF into a structured map.</p>
-<ul>
-<li>A brief with three cells: the problem, the idea, and a verdict. The verdict says in one line how far the paper can be reproduced and what the main risk is.</li>
-<li>A "what's new" strip tags each module as new, modified, or reused, and highlights the main contribution.</li>
-<li>Premises are tagged as tested in this paper, borrowed from earlier work, or shown only once.</li>
-<li>Each claim shows the number to match, how strong its evidence is, and the compute needed to check it. Selecting a claim lights up the premises and modules it depends on.</li>
-<li>Users tick whole modules or single parts, or use presets such as "All new parts". Parts left unticked become empty interfaces instead of code.</li>
-</ul>
-<p><b>Check the settings</b> lists the settings before the run, sorted by impact.</p>
-<ul>
-<li><b>Impact:</b> high, medium, or low, based on how much the setting could move the results.</li>
-<li><b>Status:</b> not stated, partly stated, contradictory, or different across tables.</li>
-<li><b>Source of R2C's value:</b> the paper, cited work, common practice, an AI guess, or a reply from the authors.</li>
-<li><b>Actions:</b> accept the value, change it, enter the user's own value, or add the question to a list for the authors.</li>
-<li><b>Alignment log:</b> every decision is kept with its reason, and any decision can be reverted.</li>
-</ul>
-<h3>User problem it solves</h3>
-<p>The biggest pain in turning a paper into code is the detail the paper leaves out, not the code itself. Data splits, batch sizes, training protocols and metric definitions are often unstated (37 of 205 posts in our social listening). Users find these gaps weeks into the work, when results don't match and they can't tell why.</p>
-<p>AI tools make this harder to see. Generated code skips key structure, runs to thousands of lines, and presents guesses as facts. Users can't tell which parts came from the paper and which the AI made up.</p>
-<p>Each persona meets the problem at a different point, so each enters the feature at a different part.</p>
-<table><thead><tr><th>Persona</th><th>Core question</th><th>Where the problem hits</th><th>What Pre-run alignment gives them</th></tr></thead><tbody><tr><td>A: PhD student building a baseline</td><td>Why don't my numbers match the paper?</td><td>Unstated settings found after a long run</td><td>Every setting that could move the numbers, before the run, with its impact and source</td></tr><tr><td>B: Industry R&amp;D engineer</td><td>Will this part work in my pipeline?</td><td>Rebuilding the whole paper when only one part is needed</td><td>What is new, the option to build only those modules, and gaps for those modules alone</td></tr><tr><td>C: Senior researcher</td><td>Is this paper worth my team's time?</td><td>Judging trust from reputation, with no clear view of the evidence</td><td>A one-line verdict, plus how strong the evidence is behind each claim</td></tr></tbody></table>
-<figure>
-    <img src="img/cmp-2.jpg" alt="Compare approaches screen">
-    <figcaption><b>Figure 7.1</b>Compare approaches (December 4 prototype). Three papers on training with wrong labels. The page states plainly which headline numbers can be compared and which cannot, because each paper used a different setup.</figcaption>
-  </figure><h3>User flow</h3>
-<p>Users with one paper go straight to Review the paper; users with several compare them first. Every path passes through the setting check, so no code is generated until the user has seen each gap and decided how to fill it. If a new gap appears during generation, R2C stops and asks instead of guessing.</p>
-<h3>Feedback received from users</h3>
-<p>Feedback came in two rounds. First, a structured review against our three evidence-based personas caught design problems early. Then testing with 3 real users surfaced a need we had not planned for.</p>
-<p><b>Round 1: review against the personas.</b> We walked each persona through the prototype and rated how well it answered their core question.</p>
-<table><thead><tr><th>Finding</th><th>Persona</th><th>What it meant for the design</th></tr></thead><tbody><tr><td>No one-line verdict before the run; the verdict sat behind scope confirmation</td><td>C, A</td><td>C could not decide whether the paper was worth the team's time</td></tr><tr><td>The source of each value R2C filled in was not shown</td><td>A, C</td><td>Users could not tell a value from the paper from an AI guess</td></tr><tr><td>The setting check appeared only after users confirmed the scope</td><td>A</td><td>A builds the whole paper anyway, so the extra step delayed the answer A needed most</td></tr><tr><td>No way to send questions to the authors from the setting check</td><td>A</td><td>Author replies strongly predict success: 22 of 26 reproductions succeeded when authors replied, 1 of 24 when they didn't</td></tr><tr><td>Too many settings shown at equal weight</td><td>A, C</td><td>Users wanted to know which settings actually move the numbers</td></tr></tbody></table>
-<p>What worked and was kept: the "what's new" strip, module ticks with stubs for unbuilt parts, premise tags, per-claim evidence strength, and the alignment log.</p>
-<p><b>Round 2: testing with 3 users.</b> Users said that before generating code, they sometimes want to compare the methods and results of several papers on the same problem, then pick the one or two worth building. They need this only some of the time, not for every paper. When they do use it, it should lead straight into generation without starting over.</p>
-<p>Across the 3 user sessions and the midterm review with Honda on November 9, we also heard the following.</p>
-  <table>
-    <thead><tr><th>Feedback</th><th>What we did</th></tr></thead>
-    <tbody>
-      <tr><td>The flow matched how researchers work. The modular build and per-module audit resonated</td><td>Kept it as the core flow and documented the workflow and design rationale</td></tr>
-      <tr><td>Multi-paper comparison is the next priority, especially for product teams</td><td>Added Compare approaches before Review the paper</td></tr>
-      <tr><td>Academics anchor on the paper; product teams care about their own environment</td><td>Let users test approaches on their own data and metric</td></tr>
-      <tr><td>Bridge research to product</td><td>Show how the alignment log can carry into production guardrails</td></tr>
-      <tr><td>It should work as a plugin for VS Code, Devin or through MCP</td><td>Designed the MCP plugin</td></tr>
-    </tbody>
-  </table>
-  
-<h3>Improvements</h3>
-<p>Each piece of feedback led to a specific change in the design.</p>
-<table><thead><tr><th>Feedback</th><th>Change</th></tr></thead><tbody><tr><td>No verdict before the run</td><td>Added a verdict cell to the paper brief: one line on how far the paper can be reproduced and its main risk</td></tr><tr><td>Source of each value not shown</td><td>Every value now carries a source tag: the paper, cited work, common practice, an AI guess, or an author reply. AI guesses are marked with a dashed orange tag so they stand out</td></tr><tr><td>Setting check hidden behind scope confirmation</td><td>The setting check now appears from the start with the full paper as the default scope. It is marked provisional until the user confirms the scope</td></tr><tr><td>No way to ask the authors</td><td>Added a questions-for-authors list. Users add a question from any setting, and replies flow back in as a value source</td></tr><tr><td>Too many settings at equal weight</td><td>Settings are grouped by impact, with high-impact ones first and lower-impact ones listed separately</td></tr><tr><td>Need to compare several papers</td><td>Added Compare approaches as an optional first step (below)</td></tr></tbody></table>
-<p><b>Compare approaches.</b> This was the main addition after testing with users.</p>
-<ul>
-<li><b>Entry.</b> When users click New paper, a pop-up asks whether they have one paper or several to compare. Users with one paper can ask R2C to suggest papers that solve the same problem with a different method.</li>
-<li><b>Default comparison.</b> R2C compares what each paper reports: key results, metrics, the conditions behind them, and the estimated time to run the full method. Nothing runs by default.</li>
-<li><b>Optional small runs.</b> Users who set their own conditions and metrics can run each method at small scale. This mainly serves Persona B, who cares about results on their own data. If a run isn't possible, R2C names the data that is missing.</li>
-<li><b>Hand-off.</b> The papers users pick go straight into Review the paper, so no work is repeated.</li>
-</ul>
-<h3>Compare approaches in more detail</h3>
-  <ul>
-    <li><b>Entry.</b> When users click New paper, a pop-up asks whether they have one paper or several (Figure 7.2). Users with one paper can ask R2C to suggest papers that solve the same problem with a different method. Papers that already compared themselves against the user's paper come first, because they often hold a fair comparison.</li>
-    <li><b>Default comparison.</b> R2C does a light read of each paper: the problem, the method, the headline results and the setup behind them. Nothing runs by default. In the example, the one fair comparison comes from a paper that re-ran another method under its own setup: the same method scored 87.62% in its own paper and 75.20% in the other paper's setup.</li>
-    <li><b>Optional small runs.</b> Users who set their own conditions and metrics can run each method at small scale. A method that needs an input the user does not have is shown as "could not run", with what is missing. Every step shows an estimated cost first.</li>
-    <li><b>Hand-off.</b> The papers users pick go straight into Review the paper, so no work is repeated.</li>
-  </ul>
-  <figure style="width:62%">
-    <img src="img/cmp-1.jpg" alt="New paper pop-up">
-    <figcaption><b>Figure 7.2</b>Starting a new paper: one paper, or several to compare.</figcaption>
-  </figure><p><b>Route for existing code.</b> We also added a second route after upload. Users choose to generate new code or to check code they already have against the paper. The sidebar shows the steps for the route they chose.</p>
-<h3 class="pb">System design: pre-run alignment as an MCP plugin</h3>
-<p>Pre-alignment is an MCP plugin that runs inside the code agent the user already works in. That makes the experience seamless, and since there is no extra API key, the user pays nothing extra on top of the agent they already have. R2C leads and checks: its pipeline hands the agent one step at a time, the agent’s own model does the work, and R2C verifies each result with code before saving it. The user confirms scope and unclear settings in the fullscreen R2C screen, and the agent then writes the code in the same project, which makes the path to production smooth.</p>
-
-<p>We propose building R2C Pre-alignment as an MCP plugin that runs inside the code agent the user already works in, such as Claude Code, GitHub Copilot or Cursor.</p>
-<p><b>Why MCP</b></p>
-<ul>
-<li><b>Seamless.</b> Users never leave their code agent. They ask the agent to read a paper, and Pre-alignment opens right there, fullscreen. There is no new app to learn and no switching between tools.</li>
-<li><b>No extra API cost.</b> R2C calls no model of its own and needs no API key. Every step runs on the model the user already pays for. At Claude Sonnet 5.5 API rates, reading and checking one paper costs about $0.60 (estimate).</li>
-<li><b>A smoother path to production.</b> The confirmed settings, the code and the record of every decision all live in the user’s own project and agent. Moving from a reproduction to production work continues in the same place, with the same history.</li>
-</ul>
-<p><b>How it works</b></p>
-<p>R2C has three layers inside the plugin:</p>
-<ol>
-<li><b>R2C screen (top).</b> The existing prototype, opened fullscreen in the code agent. Here the user reviews the paper, sets the scope, confirms unclear settings and handles new gaps.</li>
-<li><b>Tools and pipeline (middle).</b> Tools are fixed functions the agent calls. The pipeline holds R2C’s steps, prompts and checks. It hands the agent one step at a time, with only the paper sections that step needs. The agent’s model does the work and hands back the result. R2C checks it with code before saving and only then gives the next step, so the agent can’t skip steps or flood its context with the whole paper.</li>
-<li><b>Shared files (bottom).</b> Local files that hold the paper map, settings, gaps and log. The screen, tools and pipeline all read and write them.</li>
-</ol>
-<figure class="plain">
-    <img src="img/d-mcp-structure-final.jpg" alt="System structure diagram">
-    <figcaption><b>Figure 7.3</b>Pre-run alignment lives inside the user's code agent (Claude Code, Copilot or Cursor). Three layers inside the plugin: the R2C screen, tools with the pipeline and critique, and shared files in a .r2c folder. Tools shown: analyze_paper, next_step, save_result, get_settings, report_gap. From the final presentation.</figcaption>
-  </figure><p><b>Critique runs beside each step.</b> Code checks, such as quote matching and parse quality, are free. Model checks cover only high-impact items and items in doubt. Anything critique can’t resolve goes to the user in Pre-alignment, and the agent never fills an unclear value silently.</p>
-<p><b>The user decides at three points:</b> scope, Pre-alignment, and new gaps found while coding. Everything else runs in the background, already checked. Once settings are confirmed, the agent writes the code with its own model and tools, and reports back anything the paper leaves unclear.</p>
-<h3>Agent structure: user, agent and critique</h3>
-<p>Pre-alignment turns a research paper into code through three layers that work together. The <b>user</b> makes the decisions. The <b>agent</b> does the reading and building. <b>Critique</b> checks each agent step before its result reaches the user. The user steps in at three points only; everything else runs in the background, already checked.</p>
-<h3>Design Principle</h3>
-<ul>
-<li><b>Precision.</b> Every setting carries an exact quote from the paper, checked against the original text. The scan runs three times so that a setting missed once is caught, and a model from a different provider gives a second opinion where runs disagree.</li>
-<li><b>Controlled cost.</b> Each step reads only the part of the paper it needs, and the scan covers only the modules in scope. Extra LLM checks go only to items in doubt, one round each. R2C’s own spend stays under $2 per paper, about $1 at the recommended setting (rough estimate; real cost depends on the model the user picks).</li>
-<li><b>The user stays in control.</b> The user decides and resolves any dispute. No unclear value is filled silently, and every change is recorded in the Alignment log.</li>
-<li><b>Builds on what users already have.</b> Coding runs in the code agent the user already pays for, so R2C focuses on reading the paper well.</li>
-</ul>
-<figure class="plain">
-    <img src="img/d-agent-overview-final.jpg" alt="Agent overview diagram">
-    <figcaption><b>Figure 7.4</b>Agent overview: user and agent work together; critique checks quality. Black boxes are plain code; light plum boxes use an LLM; white boxes are the user; a star marks a critical validation. From the final presentation.</figcaption>
-  </figure><h3>How to read the overview</h3>
-<table><thead><tr><th>Lane</th><th>Who</th><th>What it shows</th></tr></thead><tbody><tr><td>User</td><td>The researcher or engineer</td><td>What the user does at each stage</td></tr><tr><td>Agent</td><td>R2C’s pipeline, then the user’s code agent</td><td>The actions taken to turn the paper into code</td></tr><tr><td>Critique</td><td>Checks attached to agent steps</td><td>How each result is verified before it is used</td></tr></tbody></table>
-<p><b>Color key:</b> light plum boxes use an LLM; black boxes are plain code with no LLM; white boxes are the user. Every agent and critique step is one or the other, so the slide shows at a glance where model cost and judgment come in.</p>
-<h3>User lane: four steps, three decisions</h3>
-<p>The user’s steps match the tabs in the R2C prototype. The user reads in the first step and decides in the other three.</p>
-<table><thead><tr><th>Step</th><th>What the user does</th><th>Decision</th></tr></thead><tbody><tr><td>1 · Review the paper</td><td>Reads the brief: problem, contributions, claims and how strong the evidence is</td><td>None; this is understanding</td></tr><tr><td>2 · Set scope</td><td>Picks which modules to build</td><td><b>Which modules to build</b></td></tr><tr><td>3 · Pre-run alignment</td><td>Confirms settings the paper leaves unclear, and resolves any disputes critique could not settle</td><td><b>Which value to use</b></td></tr><tr><td>4 · Code and test</td><td>Handles new gaps found while the code is written</td><td><b>How to handle each new gap</b></td></tr></tbody></table>
-<h3>Agent lane: six steps in a straight line</h3>
-<p>The pipeline runs in a fixed order. Each step reads only the part of the paper it needs and writes structured results that the next step uses. Only the first step runs without an LLM.</p>
-<table><thead><tr><th>Step</th><th>What the agent does</th><th>Runs on</th></tr></thead><tbody><tr><td>Parse</td><td>Breaks the PDF into sections, tables, equations and references, each tagged with its page and section</td><td>Code</td></tr><tr><td>Map the paper</td><td>Understands the argument: problem, contributions, premises, claims</td><td>LLM</td></tr><tr><td>Split modules</td><td>Divides the method into buildable modules and records what each needs and produces</td><td>LLM</td></tr><tr><td>Scan settings</td><td>Finds every setting for the in-scope modules, each with an exact quote from the paper</td><td>LLM</td></tr><tr><td>Fill gaps</td><td>Proposes a temporary value for each setting the paper leaves out, with its source and impact</td><td>LLM</td></tr><tr><td>Write and test</td><td>Writes and tests the code for the in-scope modules</td><td>LLM, in the user’s own code agent</td></tr></tbody></table>
-<p><b>Why Parse needs no LLM.</b> A PDF already stores each word, its position and its font size. Parse reads these out and sorts them by rule: large bold lines are headings, aligned rows are tables. It copies the text exactly, which later steps rely on to check quotes. Understanding starts at Map the paper, which is where the LLM comes in.</p>
-<h3>Critique lane: a check under each step</h3>
-<p>Each check sits under the step it verifies. If it finds a problem, the result goes back to that step to be fixed and retried. The user never sees results that failed a check.</p>
-<table><thead><tr><th>Check</th><th>Verifies</th><th>Step it checks</th><th>Runs on</th></tr></thead><tbody><tr><td>Parse check</td><td>Tables that don’t line up, garbled equations, pages with almost no text</td><td>Parse</td><td>Code</td></tr><tr><td>Module fit check</td><td>Every module’s inputs come from another module, and the modules cover the whole method</td><td>Split modules</td><td>LLM, after a quick code check</td></tr><tr><td>Consistency check</td><td>The scan is run three times; every quote is found in the paper and the runs agree</td><td>Scan settings</td><td>LLM (two extra runs), compared by code</td></tr><tr><td>Second opinion</td><td>Only the settings where the three runs disagree</td><td>Scan settings</td><td>LLM from a different provider</td></tr><tr><td>Source check</td><td>Each high-impact temporary value has a real basis</td><td>Fill gaps</td><td>LLM</td></tr><tr><td>Code vs settings</td><td>The values in the code match the settings the user confirmed</td><td>Write and test</td><td>LLM, in the user’s code agent</td></tr></tbody></table>
-<p><b>When critique can’t settle it.</b> If the Second opinion or the Source check still can’t resolve an item, it doesn’t guess. The item goes to the user as a dispute in Pre-run alignment, next to the other gaps, and the user chooses the value. Most items resolve automatically, so the user sees only a few per paper.</p>
-<h3>How the lanes connect</h3>
-<p>Three links tie the lanes together.</p>
-<ol>
-<li><b>Scope directs the agent.</b> The modules the user picks in Set scope go into Scan settings. From there the scan, gap filling and code cover only those modules. If the user changes nothing, the scope is the whole paper.</li>
-<li><b>Disputes come back to the user.</b> Items critique can’t resolve appear in Pre-run alignment for the user to decide. The agent never settles a disagreement by guessing.</li>
-<li><b>Coding happens in the user’s own code agent.</b> R2C hands over each module’s spec and the confirmed settings through a small connector (an MCP server). Copilot, Claude Code or Cursor writes the code. When it finds something the paper doesn’t make clear, it reports a new gap, and that gap appears in Code and test for the user.</li>
-</ol>
-<h3>Evaluation plan <span class="chip c-slate">Not yet run</span></h3>
-  <table>
-    <thead><tr><th style="width:0.95in"></th><th>Intrinsic: is the output right?</th><th>Extrinsic: does it help users?</th></tr></thead>
-    <tbody>
-      <tr><td>North star</td><td>Setting alignment rate: the share of settings that are right, or are gaps the user accepted knowingly</td><td>User satisfaction, 1 to 5, against the tool they use today (3 means the same)</td></tr>
-      <tr><td>Sub-measures</td><td>Stated-setting accuracy, missing-setting detection rate, default accuracy (reported separately)</td><td>Time to finish code generation against their own past reproduction; ratings for auditability, workflow fit and understanding</td></tr>
-      <tr><td>Test set</td><td>5 papers from machine learning and robotics, on a mid-tier model</td><td>3 to 5 users, each bringing 1 or 2 papers they have already reproduced</td></tr>
-    </tbody>
-  </table>
-</section>
-
 <!-- 8 STUDIO -->
-<section id="c8" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8" class="on">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">08</div><div><div class="eyebrow">Interface</div><h2>R2C Studio and the Run Companion</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>A local app that puts the whole R2C pipeline behind one screen.<span class="stat">9</span>points of friction we hit before our first run started, all caused by hidden state</div><div><p class="lede">R2C itself runs from a terminal. That works for the engineers who built it but not for a researcher who only wants to turn a paper into code. R2C Studio is a local app that puts the whole R2C pipeline behind one screen: you pick a paper, start a run, watch it, read the results and ask questions about them, without opening a terminal. It has three parts: the app itself, a chat assistant called the Run Companion, and a demo mode used for the sponsor demo.</p></div></div><h3>Why we built it</h3>
+<section id="c7" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7" class="on">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">07</div><div><div class="eyebrow">Interface</div><h2>R2C Studio and the Run Companion</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>A local app that puts the whole R2C pipeline behind one screen.<span class="stat">9</span>points of friction we hit before our first run started, all caused by hidden state</div><div><p class="lede">R2C itself runs from a terminal. That works for the engineers who built it but not for a researcher who only wants to turn a paper into code. R2C Studio is a local app that puts the whole R2C pipeline behind one screen: you pick a paper, start a run, watch it, read the results and ask questions about them, without opening a terminal. It has three parts: the app itself, a chat assistant called the Run Companion, and a demo mode used for the sponsor demo.</p></div></div><h3>Why we built it</h3>
   <p>When we set R2C up ourselves, the run command looked like a shell command but only worked inside opencode. The API key template was easy to confuse with the real settings file. The start script silently reused a server running with old settings. Provider limits showed up as red retry lines. Nothing confirmed that a run had started. When the free model quota ran out, the plain-language report said the server connection had failed. Every piece of state was hidden until something failed.</p>
   <figure>
     <img src="img/studio-workspace.jpg" alt="R2C Studio workspace">
-    <figcaption><b>Figure 8.1</b>R2C Studio prototype: the conversation and its branches on the left, and the run pane on the right. The trust label always comes with what it covers and what it does not.</figcaption>
+    <figcaption><b>Figure 7.1</b>R2C Studio prototype: the conversation and its branches on the left, and the run pane on the right. The trust label always comes with what it covers and what it does not.</figcaption>
   </figure>
   <h3>1. R2C Studio app</h3>
 <ul>
@@ -621,8 +485,144 @@
 <h4>What is not built yet</h4>
 <p>Editing code from chat is out of scope for now. It needs write access, re-running checks, and a way to undo changes, so it needs its own design work.</p><div class="note"><span class="k">Status</span>The prototype is public on GitHub Pages. The app works locally against the real engine and has tests. Hosted mode is built and tested locally but has not been used by real users. Editing code from chat is out of scope: it needs write access, re-running checks and undo, so it needs its own design.</div></section>
 
+<!-- 7 PRE-RUN ALIGNMENT -->
+<section id="c8" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8" class="on">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">08</div><div><div class="eyebrow">Feature track 1 · Core</div><h2>Pre-run alignment</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Gets the user and R2C to agree on what to build, and how, before any code is generated.<span class="stat">3</span>decision points for the user: scope, settings, and new gaps found while coding</div><div><p>Pre-run alignment gets the user and R2C to agree on what to build, and how, before any code is generated. It answers the question users ask most often: when my results don't match the paper, is it my mistake or the paper's?</p></div></div><p>The feature has three parts: an optional comparison of several papers, a review of the chosen paper, and a check of every setting that could move the results. Testing with 3 users added the multi-paper comparison. Earlier reviews moved the verdict, the setting check and the source of each value to where users need them first.</p>
+<h3>What it is</h3>
+<p>Pre-run alignment covers every step between uploading a paper and generating code. It has three parts.</p>
+<table><thead><tr><th>Part</th><th>What the user sees</th><th>What the user decides</th></tr></thead><tbody><tr><td>Compare approaches (optional)</td><td>Several papers on the same problem side by side: key results, metrics, conditions, and estimated run time</td><td>Which one or two papers are worth building</td></tr><tr><td>Review the paper</td><td>A brief with a one-line verdict, what is new, the paper's modules, and its claims with the strength of evidence behind each</td><td>Which modules to build and which claims to check</td></tr><tr><td>Check the settings</td><td>Every setting that could move the results: whether the paper states it, how much it matters, and where R2C's value comes from</td><td>Accept, change, or ask the authors about each value</td></tr></tbody></table>
+<p><b>Reviewing the paper</b> turns a long PDF into a structured map.</p>
+<ul>
+<li>A brief with three cells: the problem, the idea, and a verdict. The verdict says in one line how far the paper can be reproduced and what the main risk is.</li>
+<li>A "what's new" strip tags each module as new, modified, or reused, and highlights the main contribution.</li>
+<li>Premises are tagged as tested in this paper, borrowed from earlier work, or shown only once.</li>
+<li>Each claim shows the number to match, how strong its evidence is, and the compute needed to check it. Selecting a claim lights up the premises and modules it depends on.</li>
+<li>Users tick whole modules or single parts, or use presets such as "All new parts". Parts left unticked become empty interfaces instead of code.</li>
+</ul>
+<p><b>Check the settings</b> lists the settings before the run, sorted by impact.</p>
+<ul>
+<li><b>Impact:</b> high, medium, or low, based on how much the setting could move the results.</li>
+<li><b>Status:</b> not stated, partly stated, contradictory, or different across tables.</li>
+<li><b>Source of R2C's value:</b> the paper, cited work, common practice, an AI guess, or a reply from the authors.</li>
+<li><b>Actions:</b> accept the value, change it, enter the user's own value, or add the question to a list for the authors.</li>
+<li><b>Alignment log:</b> every decision is kept with its reason, and any decision can be reverted.</li>
+</ul>
+<h3>User problem it solves</h3>
+<p>The biggest pain in turning a paper into code is the detail the paper leaves out, not the code itself. Data splits, batch sizes, training protocols and metric definitions are often unstated (37 of 205 posts in our social listening). Users find these gaps weeks into the work, when results don't match and they can't tell why.</p>
+<p>AI tools make this harder to see. Generated code skips key structure, runs to thousands of lines, and presents guesses as facts. Users can't tell which parts came from the paper and which the AI made up.</p>
+<p>Each persona meets the problem at a different point, so each enters the feature at a different part.</p>
+<table><thead><tr><th>Persona</th><th>Core question</th><th>Where the problem hits</th><th>What Pre-run alignment gives them</th></tr></thead><tbody><tr><td>A: PhD student building a baseline</td><td>Why don't my numbers match the paper?</td><td>Unstated settings found after a long run</td><td>Every setting that could move the numbers, before the run, with its impact and source</td></tr><tr><td>B: Industry R&amp;D engineer</td><td>Will this part work in my pipeline?</td><td>Rebuilding the whole paper when only one part is needed</td><td>What is new, the option to build only those modules, and gaps for those modules alone</td></tr><tr><td>C: Senior researcher</td><td>Is this paper worth my team's time?</td><td>Judging trust from reputation, with no clear view of the evidence</td><td>A one-line verdict, plus how strong the evidence is behind each claim</td></tr></tbody></table>
+<figure>
+    <img src="img/cmp-2.jpg" alt="Compare approaches screen">
+    <figcaption><b>Figure 8.1</b>Compare approaches (December 4 prototype). Three papers on training with wrong labels. The page states plainly which headline numbers can be compared and which cannot, because each paper used a different setup.</figcaption>
+  </figure><h3>User flow</h3>
+<p>Users with one paper go straight to Review the paper; users with several compare them first. Every path passes through the setting check, so no code is generated until the user has seen each gap and decided how to fill it. If a new gap appears during generation, R2C stops and asks instead of guessing.</p>
+<h3>Feedback received from users</h3>
+<p>Feedback came in two rounds. First, a structured review against our three evidence-based personas caught design problems early. Then testing with 3 real users surfaced a need we had not planned for.</p>
+<p><b>Round 1: review against the personas.</b> We walked each persona through the prototype and rated how well it answered their core question.</p>
+<table><thead><tr><th>Finding</th><th>Persona</th><th>What it meant for the design</th></tr></thead><tbody><tr><td>No one-line verdict before the run; the verdict sat behind scope confirmation</td><td>C, A</td><td>C could not decide whether the paper was worth the team's time</td></tr><tr><td>The source of each value R2C filled in was not shown</td><td>A, C</td><td>Users could not tell a value from the paper from an AI guess</td></tr><tr><td>The setting check appeared only after users confirmed the scope</td><td>A</td><td>A builds the whole paper anyway, so the extra step delayed the answer A needed most</td></tr><tr><td>No way to send questions to the authors from the setting check</td><td>A</td><td>Author replies strongly predict success: 22 of 26 reproductions succeeded when authors replied, 1 of 24 when they didn't</td></tr><tr><td>Too many settings shown at equal weight</td><td>A, C</td><td>Users wanted to know which settings actually move the numbers</td></tr></tbody></table>
+<p>What worked and was kept: the "what's new" strip, module ticks with stubs for unbuilt parts, premise tags, per-claim evidence strength, and the alignment log.</p>
+<p><b>Round 2: testing with 3 users.</b> Users said that before generating code, they sometimes want to compare the methods and results of several papers on the same problem, then pick the one or two worth building. They need this only some of the time, not for every paper. When they do use it, it should lead straight into generation without starting over.</p>
+<p>Across the 3 user sessions and the midterm review with Honda on November 9, we also heard the following.</p>
+  <table>
+    <thead><tr><th>Feedback</th><th>What we did</th></tr></thead>
+    <tbody>
+      <tr><td>The flow matched how researchers work. The modular build and per-module audit resonated</td><td>Kept it as the core flow and documented the workflow and design rationale</td></tr>
+      <tr><td>Multi-paper comparison is the next priority, especially for product teams</td><td>Added Compare approaches before Review the paper</td></tr>
+      <tr><td>Academics anchor on the paper; product teams care about their own environment</td><td>Let users test approaches on their own data and metric</td></tr>
+      <tr><td>Bridge research to product</td><td>Show how the alignment log can carry into production guardrails</td></tr>
+      <tr><td>It should work as a plugin for VS Code, Devin or through MCP</td><td>Designed the MCP plugin</td></tr>
+    </tbody>
+  </table>
+  
+<h3>Improvements</h3>
+<p>Each piece of feedback led to a specific change in the design.</p>
+<table><thead><tr><th>Feedback</th><th>Change</th></tr></thead><tbody><tr><td>No verdict before the run</td><td>Added a verdict cell to the paper brief: one line on how far the paper can be reproduced and its main risk</td></tr><tr><td>Source of each value not shown</td><td>Every value now carries a source tag: the paper, cited work, common practice, an AI guess, or an author reply. AI guesses are marked with a dashed orange tag so they stand out</td></tr><tr><td>Setting check hidden behind scope confirmation</td><td>The setting check now appears from the start with the full paper as the default scope. It is marked provisional until the user confirms the scope</td></tr><tr><td>No way to ask the authors</td><td>Added a questions-for-authors list. Users add a question from any setting, and replies flow back in as a value source</td></tr><tr><td>Too many settings at equal weight</td><td>Settings are grouped by impact, with high-impact ones first and lower-impact ones listed separately</td></tr><tr><td>Need to compare several papers</td><td>Added Compare approaches as an optional first step (below)</td></tr></tbody></table>
+<p><b>Compare approaches.</b> This was the main addition after testing with users.</p>
+<ul>
+<li><b>Entry.</b> When users click New paper, a pop-up asks whether they have one paper or several to compare. Users with one paper can ask R2C to suggest papers that solve the same problem with a different method.</li>
+<li><b>Default comparison.</b> R2C compares what each paper reports: key results, metrics, the conditions behind them, and the estimated time to run the full method. Nothing runs by default.</li>
+<li><b>Optional small runs.</b> Users who set their own conditions and metrics can run each method at small scale. This mainly serves Persona B, who cares about results on their own data. If a run isn't possible, R2C names the data that is missing.</li>
+<li><b>Hand-off.</b> The papers users pick go straight into Review the paper, so no work is repeated.</li>
+</ul>
+<h3>Compare approaches in more detail</h3>
+  <ul>
+    <li><b>Entry.</b> When users click New paper, a pop-up asks whether they have one paper or several (Figure 8.2). Users with one paper can ask R2C to suggest papers that solve the same problem with a different method. Papers that already compared themselves against the user's paper come first, because they often hold a fair comparison.</li>
+    <li><b>Default comparison.</b> R2C does a light read of each paper: the problem, the method, the headline results and the setup behind them. Nothing runs by default. In the example, the one fair comparison comes from a paper that re-ran another method under its own setup: the same method scored 87.62% in its own paper and 75.20% in the other paper's setup.</li>
+    <li><b>Optional small runs.</b> Users who set their own conditions and metrics can run each method at small scale. A method that needs an input the user does not have is shown as "could not run", with what is missing. Every step shows an estimated cost first.</li>
+    <li><b>Hand-off.</b> The papers users pick go straight into Review the paper, so no work is repeated.</li>
+  </ul>
+  <figure style="width:62%">
+    <img src="img/cmp-1.jpg" alt="New paper pop-up">
+    <figcaption><b>Figure 8.2</b>Starting a new paper: one paper, or several to compare.</figcaption>
+  </figure><p><b>Route for existing code.</b> We also added a second route after upload. Users choose to generate new code or to check code they already have against the paper. The sidebar shows the steps for the route they chose.</p>
+<h3 class="pb">System design: pre-run alignment as an MCP plugin</h3>
+<p>Pre-alignment is an MCP plugin that runs inside the code agent the user already works in. That makes the experience seamless, and since there is no extra API key, the user pays nothing extra on top of the agent they already have. R2C leads and checks: its pipeline hands the agent one step at a time, the agent’s own model does the work, and R2C verifies each result with code before saving it. The user confirms scope and unclear settings in the fullscreen R2C screen, and the agent then writes the code in the same project, which makes the path to production smooth.</p>
+
+<p>We propose building R2C Pre-alignment as an MCP plugin that runs inside the code agent the user already works in, such as Claude Code, GitHub Copilot or Cursor.</p>
+<p><b>Why MCP</b></p>
+<ul>
+<li><b>Seamless.</b> Users never leave their code agent. They ask the agent to read a paper, and Pre-alignment opens right there, fullscreen. There is no new app to learn and no switching between tools.</li>
+<li><b>No extra API cost.</b> R2C calls no model of its own and needs no API key. Every step runs on the model the user already pays for. At Claude Sonnet 5.5 API rates, reading and checking one paper costs about $0.60 (estimate).</li>
+<li><b>A smoother path to production.</b> The confirmed settings, the code and the record of every decision all live in the user’s own project and agent. Moving from a reproduction to production work continues in the same place, with the same history.</li>
+</ul>
+<p><b>How it works</b></p>
+<p>R2C has three layers inside the plugin:</p>
+<ol>
+<li><b>R2C screen (top).</b> The existing prototype, opened fullscreen in the code agent. Here the user reviews the paper, sets the scope, confirms unclear settings and handles new gaps.</li>
+<li><b>Tools and pipeline (middle).</b> Tools are fixed functions the agent calls. The pipeline holds R2C’s steps, prompts and checks. It hands the agent one step at a time, with only the paper sections that step needs. The agent’s model does the work and hands back the result. R2C checks it with code before saving and only then gives the next step, so the agent can’t skip steps or flood its context with the whole paper.</li>
+<li><b>Shared files (bottom).</b> Local files that hold the paper map, settings, gaps and log. The screen, tools and pipeline all read and write them.</li>
+</ol>
+<figure class="plain">
+    <img src="img/d-mcp-structure-final.jpg" alt="System structure diagram">
+    <figcaption><b>Figure 8.3</b>Pre-run alignment lives inside the user's code agent (Claude Code, Copilot or Cursor). Three layers inside the plugin: the R2C screen, tools with the pipeline and critique, and shared files in a .r2c folder. Tools shown: analyze_paper, next_step, save_result, get_settings, report_gap. From the final presentation.</figcaption>
+  </figure><p><b>Critique runs beside each step.</b> Code checks, such as quote matching and parse quality, are free. Model checks cover only high-impact items and items in doubt. Anything critique can’t resolve goes to the user in Pre-alignment, and the agent never fills an unclear value silently.</p>
+<p><b>The user decides at three points:</b> scope, Pre-alignment, and new gaps found while coding. Everything else runs in the background, already checked. Once settings are confirmed, the agent writes the code with its own model and tools, and reports back anything the paper leaves unclear.</p>
+<h3>Agent structure: user, agent and critique</h3>
+<p>Pre-alignment turns a research paper into code through three layers that work together. The <b>user</b> makes the decisions. The <b>agent</b> does the reading and building. <b>Critique</b> checks each agent step before its result reaches the user. The user steps in at three points only; everything else runs in the background, already checked.</p>
+<h3>Design Principle</h3>
+<ul>
+<li><b>Precision.</b> Every setting carries an exact quote from the paper, checked against the original text. The scan runs three times so that a setting missed once is caught, and a model from a different provider gives a second opinion where runs disagree.</li>
+<li><b>Controlled cost.</b> Each step reads only the part of the paper it needs, and the scan covers only the modules in scope. Extra LLM checks go only to items in doubt, one round each. R2C’s own spend stays under $2 per paper, about $1 at the recommended setting (rough estimate; real cost depends on the model the user picks).</li>
+<li><b>The user stays in control.</b> The user decides and resolves any dispute. No unclear value is filled silently, and every change is recorded in the Alignment log.</li>
+<li><b>Builds on what users already have.</b> Coding runs in the code agent the user already pays for, so R2C focuses on reading the paper well.</li>
+</ul>
+<figure class="plain">
+    <img src="img/d-agent-overview-final.jpg" alt="Agent overview diagram">
+    <figcaption><b>Figure 8.4</b>Agent overview: user and agent work together; critique checks quality. Black boxes are plain code; light plum boxes use an LLM; white boxes are the user; a star marks a critical validation. From the final presentation.</figcaption>
+  </figure><h3>How to read the overview</h3>
+<table><thead><tr><th>Lane</th><th>Who</th><th>What it shows</th></tr></thead><tbody><tr><td>User</td><td>The researcher or engineer</td><td>What the user does at each stage</td></tr><tr><td>Agent</td><td>R2C’s pipeline, then the user’s code agent</td><td>The actions taken to turn the paper into code</td></tr><tr><td>Critique</td><td>Checks attached to agent steps</td><td>How each result is verified before it is used</td></tr></tbody></table>
+<p><b>Color key:</b> light plum boxes use an LLM; black boxes are plain code with no LLM; white boxes are the user. Every agent and critique step is one or the other, so the slide shows at a glance where model cost and judgment come in.</p>
+<h3>User lane: four steps, three decisions</h3>
+<p>The user’s steps match the tabs in the R2C prototype. The user reads in the first step and decides in the other three.</p>
+<table><thead><tr><th>Step</th><th>What the user does</th><th>Decision</th></tr></thead><tbody><tr><td>1 · Review the paper</td><td>Reads the brief: problem, contributions, claims and how strong the evidence is</td><td>None; this is understanding</td></tr><tr><td>2 · Set scope</td><td>Picks which modules to build</td><td><b>Which modules to build</b></td></tr><tr><td>3 · Pre-run alignment</td><td>Confirms settings the paper leaves unclear, and resolves any disputes critique could not settle</td><td><b>Which value to use</b></td></tr><tr><td>4 · Code and test</td><td>Handles new gaps found while the code is written</td><td><b>How to handle each new gap</b></td></tr></tbody></table>
+<h3>Agent lane: six steps in a straight line</h3>
+<p>The pipeline runs in a fixed order. Each step reads only the part of the paper it needs and writes structured results that the next step uses. Only the first step runs without an LLM.</p>
+<table><thead><tr><th>Step</th><th>What the agent does</th><th>Runs on</th></tr></thead><tbody><tr><td>Parse</td><td>Breaks the PDF into sections, tables, equations and references, each tagged with its page and section</td><td>Code</td></tr><tr><td>Map the paper</td><td>Understands the argument: problem, contributions, premises, claims</td><td>LLM</td></tr><tr><td>Split modules</td><td>Divides the method into buildable modules and records what each needs and produces</td><td>LLM</td></tr><tr><td>Scan settings</td><td>Finds every setting for the in-scope modules, each with an exact quote from the paper</td><td>LLM</td></tr><tr><td>Fill gaps</td><td>Proposes a temporary value for each setting the paper leaves out, with its source and impact</td><td>LLM</td></tr><tr><td>Write and test</td><td>Writes and tests the code for the in-scope modules</td><td>LLM, in the user’s own code agent</td></tr></tbody></table>
+<p><b>Why Parse needs no LLM.</b> A PDF already stores each word, its position and its font size. Parse reads these out and sorts them by rule: large bold lines are headings, aligned rows are tables. It copies the text exactly, which later steps rely on to check quotes. Understanding starts at Map the paper, which is where the LLM comes in.</p>
+<h3>Critique lane: a check under each step</h3>
+<p>Each check sits under the step it verifies. If it finds a problem, the result goes back to that step to be fixed and retried. The user never sees results that failed a check.</p>
+<table><thead><tr><th>Check</th><th>Verifies</th><th>Step it checks</th><th>Runs on</th></tr></thead><tbody><tr><td>Parse check</td><td>Tables that don’t line up, garbled equations, pages with almost no text</td><td>Parse</td><td>Code</td></tr><tr><td>Module fit check</td><td>Every module’s inputs come from another module, and the modules cover the whole method</td><td>Split modules</td><td>LLM, after a quick code check</td></tr><tr><td>Consistency check</td><td>The scan is run three times; every quote is found in the paper and the runs agree</td><td>Scan settings</td><td>LLM (two extra runs), compared by code</td></tr><tr><td>Second opinion</td><td>Only the settings where the three runs disagree</td><td>Scan settings</td><td>LLM from a different provider</td></tr><tr><td>Source check</td><td>Each high-impact temporary value has a real basis</td><td>Fill gaps</td><td>LLM</td></tr><tr><td>Code vs settings</td><td>The values in the code match the settings the user confirmed</td><td>Write and test</td><td>LLM, in the user’s code agent</td></tr></tbody></table>
+<p><b>When critique can’t settle it.</b> If the Second opinion or the Source check still can’t resolve an item, it doesn’t guess. The item goes to the user as a dispute in Pre-run alignment, next to the other gaps, and the user chooses the value. Most items resolve automatically, so the user sees only a few per paper.</p>
+<h3>How the lanes connect</h3>
+<p>Three links tie the lanes together.</p>
+<ol>
+<li><b>Scope directs the agent.</b> The modules the user picks in Set scope go into Scan settings. From there the scan, gap filling and code cover only those modules. If the user changes nothing, the scope is the whole paper.</li>
+<li><b>Disputes come back to the user.</b> Items critique can’t resolve appear in Pre-run alignment for the user to decide. The agent never settles a disagreement by guessing.</li>
+<li><b>Coding happens in the user’s own code agent.</b> R2C hands over each module’s spec and the confirmed settings through a small connector (an MCP server). Copilot, Claude Code or Cursor writes the code. When it finds something the paper doesn’t make clear, it reports a new gap, and that gap appears in Code and test for the user.</li>
+</ol>
+<h3>Evaluation plan <span class="chip c-slate">Not yet run</span></h3>
+  <table>
+    <thead><tr><th style="width:0.95in"></th><th>Intrinsic: is the output right?</th><th>Extrinsic: does it help users?</th></tr></thead>
+    <tbody>
+      <tr><td>North star</td><td>Setting alignment rate: the share of settings that are right, or are gaps the user accepted knowingly</td><td>User satisfaction, 1 to 5, against the tool they use today (3 means the same)</td></tr>
+      <tr><td>Sub-measures</td><td>Stated-setting accuracy, missing-setting detection rate, default accuracy (reported separately)</td><td>Time to finish code generation against their own past reproduction; ratings for auditability, workflow fit and understanding</td></tr>
+      <tr><td>Test set</td><td>5 papers from machine learning and robotics, on a mid-tier model</td><td>3 to 5 users, each bringing 1 or 2 papers they have already reproduced</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <!-- 9 COLLABORATION -->
-<section id="c9" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9" class="on">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">09</div><div><div class="eyebrow">Feature track 2</div><h2>Collaborative workspace</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Moves R2C from a single-paper, single-user tool toward a shared research workspace.<span class="stat">70–80%</span>of the work was planning and alignment across teams, in one participant's experience</div><div><div><p class="lede">Collaborative R2C is an extension of the existing Research-to-Code platform. It helps several researchers work together inside one shared workspace in R2C: they can build on earlier research instead of reproducing it again, explore different implementation approaches, and compare their work and results.</p>
+<section id="c9" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9" class="on">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">09</div><div><div class="eyebrow">Feature track 2</div><h2>Collaborative workspace</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Moves R2C from a single-paper, single-user tool toward a shared research workspace.<span class="stat">70–80%</span>of the work was planning and alignment across teams, in one participant's experience</div><div><div><p class="lede">Collaborative R2C is an extension of the existing Research-to-Code platform. It helps several researchers work together inside one shared workspace in R2C: they can build on earlier research instead of reproducing it again, explore different implementation approaches, and compare their work and results.</p>
 <p>The existing R2C experience focuses on converting a research paper into code. However, research does not always begin with a new paper or end with a successful implementation. Researchers often work in teams, revisit earlier experiments, investigate alternative hypotheses and build on the work of other contributors. We designed the collaboration module to support these activities within R2C itself, keeping research conversations, implementation decisions, generated outputs (including code and other artifacts) and experimental evidence connected throughout the research lifecycle. The main objective is to move R2C from a single-paper, single-user experience toward a continuous and collaborative research environment.</p></div></div></div><h3>What user problems does it solve?</h3>
 <p>During discovery, which included four researcher interviews and an analysis of 205 online posts, we explored how researchers reproduce academic papers, use AI tools and collaborate on implementation. One professor said that implementation work is often delegated to students. Another participant said that planning and alignment across teams took about 70 to 80% of the work in their experience. These observations led us to look beyond the technical challenges of code generation and consider the coordination, knowledge-transfer and knowledge-sharing challenges around research reproduction.</p><h3>What it includes</h3><table>
     <thead><tr><th style="width:1.6in">Feature</th><th>What it does</th></tr></thead>
@@ -694,7 +694,7 @@
 </section>
 
 <!-- 10 BEYOND CODE -->
-<section id="c10" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10" class="on">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c10" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10" class="on">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">10</div><div><div class="eyebrow">Feature track 3</div><h2>Outputs beyond code</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">Summary</span>Code is not the only thing people need from a paper. Three standalone prototypes and extra output tabs for R2C's run viewer.</div>
@@ -787,7 +787,7 @@
 </section>
 
 <!-- 11 SECURITY -->
-<section id="c11" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11" class="on">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c11" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11" class="on">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">11</div><div><div class="eyebrow">Engine</div><h2>Security, performance and quality</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">Summary</span>R2C runs code an LLM wrote, on the user's own computer. The fork now runs every step of generated code inside an OS-level sandbox.<span class="stat">8</span>commits ahead of Honda's main branch, 0 behind, tested</div>
@@ -820,7 +820,7 @@
 </section>
 
 <!-- 12 DESIGN + JOURNEY -->
-<section id="c12" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12" class="on">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">12</div><div><div class="eyebrow">Experience</div><h2>Design system and user journey</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Four surfaces were built by different people and looked like separate products. One design system now gives them a single set of rules.</div><div><p class="lede">R2C has four surfaces built by different people: Pre-alignment, the Collaborative Workspace, R2C Studio and outputs beyond code. Each started with its own fonts, colors and corner styles, so side by side they looked like separate products. The design system gives all four one set of rules for color, type, spacing and components. It is written for the designers and developers who pick up R2C after us.</p></div></div><figure style="width:62%"><img src="img/design-system.jpg" alt="Design system"><figcaption><b>Figure 12.1</b>R2C Studio Design System v0.2 (HTML and PDF in docs/design-system).</figcaption></figure><h3>Base decisions</h3>
+<section id="c12" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12" class="on">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav><div class="chap-head"><div class="num">12</div><div><div class="eyebrow">Experience</div><h2>Design system and user journey</h2></div></div><div class="row"><div class="rail"><span class="label">Summary</span>Four surfaces were built by different people and looked like separate products. One design system now gives them a single set of rules.</div><div><p class="lede">R2C has four surfaces built by different people: Pre-alignment, the Collaborative Workspace, R2C Studio and outputs beyond code. Each started with its own fonts, colors and corner styles, so side by side they looked like separate products. The design system gives all four one set of rules for color, type, spacing and components. It is written for the designers and developers who pick up R2C after us.</p></div></div><figure style="width:62%"><img src="img/design-system.jpg" alt="Design system"><figcaption><b>Figure 12.1</b>R2C Studio Design System v0.2 (HTML and PDF in docs/design-system).</figcaption></figure><h3>Base decisions</h3>
 <p>We kept the base of Studio Design System v0.1: Geist type, rounded corners, a plum accent and dark mode. The Pre-alignment prototype used Archivo, square corners and lime green. We chose v0.1 because it already matched the R2C Studio code. Switching to the prototype's style would have meant rework with no benefit for users.</p>
 <h3>Color rules</h3>
 <p>Color carries meaning, not decoration. Every state that uses color also has a second cue, such as a text label, an icon or a border style, so no meaning depends on color alone.</p>
@@ -866,7 +866,7 @@
 </section>
 
 <!-- 13 PROCESS LOG -->
-<section id="c13" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13" class="on">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c13" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13" class="on">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">13</div><div><div class="eyebrow">For Honda's internal reference</div><h2>Process narrative and experiments log</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">Format</span>Each entry gives the date, what we tried and how, the result, including failures, and what we did next.</div>
@@ -924,7 +924,7 @@
 </section>
 
 <!-- 14 LEARNINGS -->
-<section id="c14" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14" class="on">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c14" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14" class="on">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">14</div><div><div class="eyebrow">Learnings field guide</div><h2>Key learnings</h2></div></div>
   <div class="row">
     <div class="rail"><span class="label">For</span>Whoever builds paper-to-code tools next. Each lesson names when we learned it and why it holds.</div>
@@ -955,14 +955,14 @@
 </section>
 
 <!-- 15 RECOMMENDATIONS -->
-<section id="c15" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15" class="on">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c15" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15" class="on">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">15</div><div><div class="eyebrow">For whoever picks this up</div><h2>Recommendations and handover</h2></div></div>
   <h3 style="margin-top:0">Recommended order of work</h3>
   <table class="compact">
     <thead><tr><th style="width:0.3in">#</th><th style="width:2.5in">Work</th><th>Why</th><th style="width:2in">Start from</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Build pre-run alignment as an MCP plugin</td><td>Users want R2C inside their own code agent, with no separate API key</td><td>Chapter 7; prototypes/pre-alignment</td></tr>
-      <tr><td>2</td><td>Run the evaluation plan</td><td>Turns what we heard in interviews and concept tests into numbers</td><td>Chapter 7</td></tr>
+      <tr><td>1</td><td>Build pre-run alignment as an MCP plugin</td><td>Users want R2C inside their own code agent, with no separate API key</td><td>Chapter 8; prototypes/pre-alignment</td></tr>
+      <tr><td>2</td><td>Run the evaluation plan</td><td>Turns what we heard in interviews and concept tests into numbers</td><td>Chapter 8</td></tr>
       <tr><td>3</td><td>Merge the security sandbox</td><td>Every R2C user runs LLM-written code on their own computer</td><td>Chapter 11; engine/security-sandbox</td></tr>
       <tr><td>4</td><td>Add Compare approaches and default-first settings to the product</td><td>Both came out of concept testing</td><td>prototypes/pre-alignment</td></tr>
       <tr><td>5</td><td>Move collaborative features onto the hosted Studio server</td><td>The server already enforces roles; branching and analytics are browser-only</td><td>apps/r2c-studio</td></tr>
@@ -977,25 +977,12 @@
     <li>Every prototype runs on a laptop with Python 3 and a browser, and none needs a paid key. The Studio app needs a model key to run the real pipeline.</li>
     <li>For questions about a track, contact its owner (Chapter 17).</li>
   </ul>
-  <h3>Feedback on the R2C engine</h3>
-  <p>We found these while setting up and running R2C and building Studio on top of it. Each is small, and fixing them would remove most of the setup friction we saw.</p>
-  <table class="compact">
-    <thead><tr><th style="width:1.85in">Issue</th><th>What happens</th><th style="width:2.35in">Suggested fix</th></tr></thead>
-    <tbody>
-      <tr><td>Quota errors reported as server failures</td><td>When a free quota ran out at Stage 1, REPORT.md said the model server connection had failed. The .halt file had the correct cause</td><td>Build the plain-language summary from the .halt file's reason and halt class</td></tr>
-      <tr><td>Stale server reused after a settings change</td><td>r2c-start.sh attaches to a server already running on the port, so .env changes have no effect until the old process is stopped</td><td>Restart, or warn, when the running server has different settings</td></tr>
-      <tr><td>.env and .env.example are easy to confuse</td><td>A key placed in .env.example is never read, with no message</td><td>Check for a key at start and say which file it belongs in</td></tr>
-      <tr><td>The run command looks like a shell command</td><td>/r2c-run only works inside opencode. In a terminal it fails; without the slash it is sent as chat and does nothing visible</td><td>Offer a shell entry point, such as a CLI that starts a run</td></tr>
-      <tr><td>No confirmation that a run started</td><td>The live view kept saying "No runs yet" after launch</td><td>Show the run as soon as it is queued</td></tr>
-      <tr><td>Provider limits shown as raw retries</td><td>Rate limits appear as red retry lines with no guidance</td><td>Explain the limit and suggest another model or a wait time</td></tr>
-      <tr><td>Stopped banner on a finished run</td><td>One run view showed a red Stopped banner on a completed run with nothing halted</td><td>Check the banner logic against the run's final state</td></tr>
-    </tbody>
-  </table>
+  
   
 </section>
 
 <!-- 16 RETRO -->
-<section id="c16" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16" class="on">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
+<section id="c16" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16" class="on">Retro</a><a href="#c17">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">16</div><div><div class="eyebrow">Looking back</div><h2>Retrospective</h2></div></div>
   <div class="grid2" style="margin-top:0">
     <div>
@@ -1030,7 +1017,7 @@
 </section>
 
 <!-- 17 TEAM -->
-<section id="c17" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17" class="on">Team</a><a href="#c18">Sources</a></nav>
+<section id="c17" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17" class="on">Team</a><a href="#c18">Sources</a></nav>
   <div class="chap-head"><div class="num">17</div><div><div class="eyebrow">Contacts for follow-up</div><h2>Team and acknowledgements</h2></div></div>
   <p class="lede">The product team are students in the Master of Science in Product Management (MSPM), class of 2026, Tepper School of Business, Carnegie Mellon University. They worked with two engineering students from CMU's Information Networking Institute. Ryan asked that Honda be able to reach us after the project, and we are happy to answer questions.</p>
   <div class="team">
@@ -1055,7 +1042,7 @@
 </section>
 
 <!-- 18 SOURCES -->
-<section id="c18" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Alignment</a><a href="#c8">Studio</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18" class="on">Sources</a></nav>
+<section id="c18" class="chapter"><nav class="chapnav"><a class="home" href="#contents">Contents</a><a href="#c1">Summary</a><a href="#c2">Problem</a><a href="#c3">Approach</a><a href="#c4">Research</a><a href="#c5">Options</a><a href="#c6">System</a><a href="#c7">Studio</a><a href="#c8">Alignment</a><a href="#c9">Collaboration</a><a href="#c10">Beyond code</a><a href="#c11">Security</a><a href="#c12">Design</a><a href="#c13">Process log</a><a href="#c14">Learnings</a><a href="#c15">Next steps</a><a href="#c16">Retro</a><a href="#c17">Team</a><a href="#c18" class="on">Sources</a></nav>
   <div class="chap-head"><div class="num">18</div><div><div class="eyebrow">Bibliography and artifact index</div><h2>Sources and artifacts</h2></div></div>
   <div class="card mainrepo" style="margin-bottom:12pt"><span class="k">Main repository</span><p><b><a href="https://github.com/guhanashok07/r2c-capstone">github.com/guhanashok07/r2c-capstone</a></b><br>Start here. Every prototype, app and document in this report is in this repository, and its README explains how to run each piece.</p></div>
   <h3>References</h3>

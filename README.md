@@ -4,7 +4,7 @@ All the code, prototypes, design files and documentation from the Research to Co
 
 R2C turns a research paper into working code. Honda's 99P Labs built and open-sourced the R2C engine. Our team designed and built the parts people use around it. This repository brings every team member's work into one place so a future team can pick it up.
 
-Start with the final report: [`docs/final-report/R2C Final Documentation.docx`](docs/final-report/) (also as Markdown in the same folder). The team's Dec 1 working draft is kept unchanged next to it, and its checklist is also an appendix of the final report.
+Start with the final report: [`docs/final-report/R2C Final Report.pdf`](docs/final-report/R2C%20Final%20Report.pdf). Its HTML source is in `docs/final-report/source`. The earlier Word version (`R2C Final Documentation.docx`, also as Markdown) is in the same folder. The team's Dec 1 working draft is kept unchanged next to it, and its checklist is also an appendix of the final report.
 
 ## What is in here
 

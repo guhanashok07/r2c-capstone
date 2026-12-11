@@ -1,0 +1,198 @@
+/* Look-alike connector workspaces. Mapped to the path-planning demo, not live products. */
+html, body { margin: 0; height: 100%; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+#cx-app { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.cx-map {
+  display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 6px 12px; font-size: 12px; background: #111; color: #eee;
+}
+.cx-map a { color: #fff; }
+.cx-top, .cx-ribbon, .cx-body, .cx-status { min-width: 0; }
+.cx-top { display: flex; align-items: center; gap: 14px; height: 42px; padding: 0 12px; }
+.cx-logo { font-weight: 700; letter-spacing: -0.02em; }
+.cx-file { opacity: 0.8; font-size: 12px; }
+.cx-ribbon { display: flex; gap: 2px; padding: 4px 8px; font-size: 12px; }
+.cx-ribbon span { padding: 4px 10px; border-radius: 3px; }
+.cx-ribbon span.on { font-weight: 700; }
+.cx-body { flex: 1; display: grid; grid-template-columns: 180px 1fr 220px; min-height: 0; }
+.cx-side, .cx-props { overflow: auto; padding: 8px; font-size: 12px; }
+.cx-side button, .cx-tool {
+  display: block; width: 100%; text-align: left; margin: 0 0 4px; padding: 6px 8px;
+  border: 0; background: transparent; color: inherit; font: inherit; cursor: default;
+}
+.cx-stage { position: relative; min-height: 0; }
+.cx-stage canvas { width: 100%; height: 100%; display: block; }
+.cx-overlay {
+  position: absolute; left: 16px; bottom: 16px; padding: 10px 12px;
+  border-radius: 6px; font-size: 13px; max-width: 320px;
+}
+.cx-overlay button {
+  margin-top: 8px; border: 0; border-radius: 4px; padding: 6px 12px;
+  font-weight: 700; cursor: pointer;
+}
+.cx-props dl { display: grid; grid-template-columns: 78px 1fr; gap: 4px 8px; margin: 0; }
+.cx-props dt { opacity: 0.7; }
+.cx-props dd { margin: 0; }
+.cx-status { height: 28px; display: flex; align-items: center; padding: 0 10px; font-family: ui-monospace, monospace; font-size: 12px; }
+h1 { font-size: 14px; margin: 0 0 8px; }
+
+/* AutoCAD-like dark ribbon and model space */
+.theme-autocad { background: #2d2d30; color: #f3f3f3; }
+.theme-autocad .cx-top { background: #1e1e1e; }
+.theme-autocad .cx-logo { color: #0696d7; }
+.theme-autocad .cx-ribbon { background: #3e3e42; }
+.theme-autocad .cx-ribbon span.on { background: #094771; }
+.theme-autocad .cx-side, .theme-autocad .cx-props { background: #252526; }
+.theme-autocad .cx-stage { background: #0c0c0c; }
+.theme-autocad .cx-status { background: #1e1e1e; color: #dcdcdc; }
+.theme-autocad .cx-overlay { background: rgba(30,30,30,0.92); border: 1px solid #0696d7; }
+.theme-autocad .cx-overlay button { background: #0696d7; color: #fff; }
+
+/* Tinkercad-like light browser CAD */
+.theme-tinkercad { background: #f4f7fb; color: #1b2838; }
+.theme-tinkercad .cx-top { background: #1473e6; color: #fff; }
+.theme-tinkercad .cx-logo { color: #fff; }
+.theme-tinkercad .cx-ribbon { background: #fff; border-bottom: 1px solid #d5deea; }
+.theme-tinkercad .cx-ribbon span.on { background: #e8f1fc; color: #1473e6; }
+.theme-tinkercad .cx-side { background: #fff; border-right: 1px solid #d5deea; }
+.theme-tinkercad .cx-props { background: #fff; border-left: 1px solid #d5deea; }
+.theme-tinkercad .cx-stage { background: #e7eef6; }
+.theme-tinkercad .cx-status { background: #fff; border-top: 1px solid #d5deea; color: #3d4d63; }
+.theme-tinkercad .cx-overlay { background: #fff; border: 1px solid #1473e6; color: #1b2838; }
+.theme-tinkercad .cx-overlay button { background: #1473e6; color: #fff; }
+
+/* SimScale-like cloud CAE */
+.theme-simscale { background: #f5f7fa; color: #1f2933; }
+.theme-simscale .cx-top { background: #0b3a5b; color: #fff; }
+.theme-simscale .cx-ribbon { background: #fff; border-bottom: 1px solid #d9e2ec; }
+.theme-simscale .cx-ribbon span.on { color: #0b6e99; border-bottom: 2px solid #0b6e99; }
+.theme-simscale .cx-side { background: #fff; border-right: 1px solid #d9e2ec; }
+.theme-simscale .cx-props { background: #fff; border-left: 1px solid #d9e2ec; }
+.theme-simscale .cx-stage { background: #e4ebf2; }
+.theme-simscale .cx-status { background: #0b3a5b; color: #d9e2ec; }
+.theme-simscale .cx-overlay { background: #fff; border: 1px solid #0b6e99; }
+.theme-simscale .cx-overlay button { background: #0b6e99; color: #fff; }
+
+/* Simulink-like diagram */
+.theme-matlab { background: #f3f3f3; color: #222; }
+.theme-matlab .cx-top { background: #cb2026; color: #fff; }
+.theme-matlab .cx-ribbon { background: #fff; border-bottom: 1px solid #ddd; }
+.theme-matlab .cx-ribbon span.on { background: #fff4f4; color: #cb2026; }
+.theme-matlab .cx-side, .theme-matlab .cx-props { background: #fafafa; }
+.theme-matlab .cx-stage { background: #fff; }
+.theme-matlab .cx-status { background: #eee; border-top: 1px solid #ccc; }
+.theme-matlab .cx-overlay { background: #fff; border: 1px solid #cb2026; }
+.theme-matlab .cx-overlay button { background: #0076a8; color: #fff; }
+
+/* Gazebo / Webots dark robot sims */
+.theme-gazebo, .theme-webots { background: #2a2a2a; color: #eee; }
+.theme-gazebo .cx-top, .theme-webots .cx-top { background: #1b1b1b; }
+.theme-gazebo .cx-logo { color: #f2a900; }
+.theme-webots .cx-logo { color: #6fbf4a; }
+.theme-gazebo .cx-ribbon, .theme-webots .cx-ribbon { background: #333; }
+.theme-gazebo .cx-ribbon span.on, .theme-webots .cx-ribbon span.on { background: #444; }
+.theme-gazebo .cx-side, .theme-gazebo .cx-props,
+.theme-webots .cx-side, .theme-webots .cx-props { background: #242424; }
+.theme-gazebo .cx-stage, .theme-webots .cx-stage { background: #1a1a1a; }
+.theme-gazebo .cx-status, .theme-webots .cx-status { background: #111; }
+.theme-gazebo .cx-overlay, .theme-webots .cx-overlay { background: #222; border: 1px solid #666; }
+.theme-gazebo .cx-overlay button { background: #f2a900; color: #111; }
+.theme-webots .cx-overlay button { background: #6fbf4a; color: #111; }
+
+/* Unity-like editor */
+.theme-unity { background: #383838; color: #e6e6e6; }
+.theme-unity .cx-top { background: #2b2b2b; }
+.theme-unity .cx-logo { color: #fff; }
+.theme-unity .cx-ribbon { background: #3c3c3c; }
+.theme-unity .cx-ribbon span.on { background: #4a4a4a; }
+.theme-unity .cx-side, .theme-unity .cx-props { background: #333; }
+.theme-unity .cx-stage { background: #2f2f2f; }
+.theme-unity .cx-status { background: #2b2b2b; }
+.theme-unity .cx-overlay { background: #2b2b2b; border: 1px solid #888; }
+.theme-unity .cx-overlay button { background: #c4c4c4; color: #111; }
+
+/* Unreal-like editor */
+.theme-unreal { background: #1b1b1b; color: #ddd; }
+.theme-unreal .cx-top { background: #111; }
+.theme-unreal .cx-logo { color: #fff; }
+.theme-unreal .cx-ribbon { background: #202020; }
+.theme-unreal .cx-ribbon span.on { box-shadow: inset 0 -2px 0 #0e86ca; }
+.theme-unreal .cx-side, .theme-unreal .cx-props { background: #242424; }
+.theme-unreal .cx-stage { background: #151515; }
+.theme-unreal .cx-status { background: #111; }
+.theme-unreal .cx-overlay { background: #1e1e1e; border: 1px solid #0e86ca; }
+.theme-unreal .cx-overlay button { background: #0e86ca; color: #fff; }
+
+/* ANSYS Workbench-like schematic */
+.theme-ansys { background: #eef2f6; color: #1a2332; }
+.theme-ansys .cx-top { background: #003865; color: #fff; }
+.theme-ansys .cx-ribbon { background: #fff; border-bottom: 1px solid #c9d3df; }
+.theme-ansys .cx-ribbon span.on { color: #003865; font-weight: 700; }
+.theme-ansys .cx-side, .theme-ansys .cx-props { background: #fff; }
+.theme-ansys .cx-stage { background: #f7f9fb; }
+.theme-ansys .cx-status { background: #003865; color: #d6e2ee; }
+.theme-ansys .cx-overlay { background: #fff; border: 1px solid #003865; }
+.theme-ansys .cx-overlay button { background: #ffb81c; color: #111; }
+
+/* COMSOL-like model builder */
+.theme-comsol { background: #f7f7f7; color: #222; }
+.theme-comsol .cx-top { background: #0a4f8a; color: #fff; }
+.theme-comsol .cx-ribbon { background: #e8eef5; }
+.theme-comsol .cx-ribbon span.on { background: #fff; }
+.theme-comsol .cx-side { background: #fff; border-right: 1px solid #d0d7e2; }
+.theme-comsol .cx-props { background: #fff; border-left: 1px solid #d0d7e2; }
+.theme-comsol .cx-stage { background: #fff; }
+.theme-comsol .cx-status { background: #0a4f8a; color: #e8eef5; }
+.theme-comsol .cx-overlay { background: #fff; border: 1px solid #0a4f8a; }
+.theme-comsol .cx-overlay button { background: #0a4f8a; color: #fff; }
+
+/* Blender-like viewport */
+.theme-blender { background: #1d1d1d; color: #e0e0e0; }
+.theme-blender .cx-top { background: #2b2b2b; }
+.theme-blender .cx-logo { color: #e87d0d; }
+.theme-blender .cx-ribbon { background: #303030; }
+.theme-blender .cx-ribbon span.on { background: #3d3d3d; }
+.theme-blender .cx-side, .theme-blender .cx-props { background: #282828; }
+.theme-blender .cx-stage { background: #1a1a1a; }
+.theme-blender .cx-status { background: #222; }
+.theme-blender .cx-overlay { background: #2b2b2b; border: 1px solid #e87d0d; }
+.theme-blender .cx-overlay button { background: #e87d0d; color: #111; }
+
+/* MuJoCo / PyBullet viewer */
+.theme-mujoco { background: #111418; color: #e8eef2; }
+.theme-mujoco .cx-top { background: #0c1014; }
+.theme-mujoco .cx-logo { color: #7fd1c3; }
+.theme-mujoco .cx-ribbon { background: #171c22; }
+.theme-mujoco .cx-side, .theme-mujoco .cx-props { background: #14181d; font-family: ui-monospace, monospace; }
+.theme-mujoco .cx-stage { background: #0e1216; }
+.theme-mujoco .cx-status { background: #0c1014; color: #7fd1c3; }
+.theme-mujoco .cx-overlay { background: #14181d; border: 1px solid #7fd1c3; }
+.theme-mujoco .cx-overlay button { background: #7fd1c3; color: #111; }
+
+/* Isaac Sim-like dark viewport with green accent */
+.theme-isaac { background: #0e0e0e; color: #eee; }
+.theme-isaac .cx-top { background: #000; }
+.theme-isaac .cx-logo { color: #76b900; }
+.theme-isaac .cx-ribbon { background: #1a1a1a; }
+.theme-isaac .cx-ribbon span.on { box-shadow: inset 0 -2px 0 #76b900; }
+.theme-isaac .cx-side, .theme-isaac .cx-props { background: #161616; }
+.theme-isaac .cx-stage { background: #101010; }
+.theme-isaac .cx-status { background: #000; color: #76b900; }
+.theme-isaac .cx-overlay { background: #161616; border: 1px solid #76b900; }
+.theme-isaac .cx-overlay button { background: #76b900; color: #111; }
+
+/* OpenModelica OMEdit-like diagram */
+.theme-openmodelica { background: #f3f6f4; color: #1c2b22; }
+.theme-openmodelica .cx-top { background: #1f7a4d; color: #fff; }
+.theme-openmodelica .cx-ribbon { background: #fff; border-bottom: 1px solid #cfe0d6; }
+.theme-openmodelica .cx-ribbon span.on { background: #e7f5ee; }
+.theme-openmodelica .cx-side, .theme-openmodelica .cx-props { background: #fff; }
+.theme-openmodelica .cx-stage { background: #fff; }
+.theme-openmodelica .cx-status { background: #1f7a4d; color: #e7f5ee; }
+.theme-openmodelica .cx-overlay { background: #fff; border: 1px solid #1f7a4d; }
+.theme-openmodelica .cx-overlay button { background: #1f7a4d; color: #fff; }
+
+@media (max-width: 800px) {
+  .cx-body { grid-template-columns: 1fr; }
+  .cx-side, .cx-props { display: none; }
+}

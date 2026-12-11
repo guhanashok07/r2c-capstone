@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R2C Capstone · Live prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{ --ink:#0b0b0c; --ink2:#2d2d32; --muted:#6a6a70; --hair:#e6e6e8; --accent:#7a2e6b; --accent-soft:#f6ebf3; --bg:#fafafa; }
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:Geist,-apple-system,"Helvetica Neue",Arial,sans-serif; color:var(--ink2); background:var(--bg); line-height:1.55; }
+main{ max-width:1040px; margin:0 auto; padding:56px 28px 72px; }
+.eyebrow{ font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+h1{ font-size:40px; line-height:1.1; color:var(--ink); margin:10px 0 14px; letter-spacing:-0.02em; font-weight:600; }
+.lede{ font-size:18px; max-width:720px; margin:0 0 28px; }
+h2{ font-size:20px; color:var(--ink); margin:44px 0 14px; font-weight:600; }
+a{ color:var(--accent); }
+.report{ display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; background:#fff; border-left:4px solid var(--accent); padding:20px 24px; }
+.report p{ margin:4px 0 0; max-width:600px; }
+.report h3{ margin:0; font-size:18px; color:var(--ink); }
+.btns{ display:flex; gap:10px; flex-wrap:wrap; }
+.btn{ font-family:"Geist Mono",monospace; font-size:13px; text-decoration:none; padding:9px 14px; border:1px solid var(--accent); color:var(--accent); background:#fff; }
+.btn.solid{ background:var(--accent); color:#fff; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.card{ background:#fff; border:1px solid var(--hair); padding:18px 20px; display:flex; flex-direction:column; text-decoration:none; color:inherit; transition:border-color .15s; }
+a.card:hover{ border-color:var(--accent); }
+.card .track{ font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.card h3{ margin:6px 0 6px; font-size:17px; color:var(--ink); }
+.card p{ margin:0 0 14px; font-size:14px; flex:1; }
+.card .meta{ display:flex; justify-content:space-between; font-size:13px; color:var(--muted); border-top:1px solid var(--hair); padding-top:10px; }
+.card .open{ color:var(--accent); font-family:"Geist Mono",monospace; }
+.card.local{ background:transparent; border-style:dashed; }
+footer{ margin-top:56px; padding-top:18px; border-top:1px solid var(--hair); font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">CMU MSPM capstone · Honda Research Institute, 99P Labs · Fall 2026</div>
+  <h1>Research to Code (R2C)</h1>
+  <p class="lede">R2C turns a research paper into working code. Our team designed and built the parts people use around it. Every prototype below runs in the browser with sample or recorded data, and its source code is in the <a href="https://github.com/guhanashok07/r2c-capstone">r2c-capstone repository</a>.</p>
+
+  <div class="report">
+    <div>
+      <h3>Final report</h3>
+      <p>What we learned from the people who turn research papers into code, what we designed and built for them, and what we recommend HRI do next.</p>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="report/">Read online</a>
+      <a class="btn" href="report/R2C-Final-Report.pdf">PDF</a>
+    </div>
+  </div>
+
+  <h2>Prototypes</h2>
+  <div class="grid">
+    <a class="card" href="studio/">
+      <span class="track">Interface</span>
+      <h3>R2C Studio</h3>
+      <p>The researcher workspace and the collaborative workspace: shared projects, roles, branching conversations, continuing from earlier research and an admin dashboard. The run data comes from a real R2C run; chat replies and team activity are sample data.</p>
+      <div class="meta"><span>Guhan, Archana</span><span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="pre-alignment/paper-map/">
+      <span class="track">Feature track 1 · Pre-run alignment</span>
+      <h3>Review the paper and confirm settings</h3>
+      <p>Review the paper, set the scope, and confirm or dispute every setting that could move the results before any code is written. Every decision goes into an alignment log.</p>
+      <div class="meta"><span>Manman</span><span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="pre-alignment/compare-approaches/">
+      <span class="track">Feature track 1 · Pre-run alignment</span>
+      <h3>Compare approaches</h3>
+      <p>The December 4 version, which adds an optional first step: compare several papers that solve the same problem before choosing one to build.</p>
+      <div class="meta"><span>Manman</span><span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="output-screen/#tab=experiment">
+      <span class="track">Feature track 3 · Outputs beyond code</span>
+      <h3>Output screen</h3>
+      <p>A recorded R2C run on a Bayesian active learning paper, shown in the output screen with one tab per output. It opens on the Experiment tab.</p>
+      <div class="meta"><span>Nags</span><span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="research-gap/">
+      <span class="track">Feature track 3 · Outputs beyond code</span>
+      <h3>Research to Research Gap</h3>
+      <p>Shows what a paper still leaves open. Each gap is labelled as stated by the authors or inferred from the paper, and adjacent ideas get a market check with demo figures.</p>
+      <div class="meta"><span>Nags</span><span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="simulation/">
+      <span class="track">Feature track 3 · Outputs beyond code</span>
+      <h3>Research to Simulation</h3>
+      <p>Turns a method into an interactive simulation. The demo is a path planner: change the start, goal and obstacles and watch it run. Results separate what the paper supports from assumptions.</p>
+      <div class="meta"><span>Nags</span><span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="learn-by-doing/">
+      <span class="track">Feature track 3 · Outputs beyond code</span>
+      <h3>Research to Learn by Doing</h3>
+      <p>A guided exercise for students and new team members: read the method, run it on a small dataset, explain the result, and get feedback on mistakes.</p>
+      <div class="meta"><span>Nags</span><span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="design-system/">
+      <span class="track">Experience</span>
+      <h3>Design system v0.2</h3>
+      <p>Type, color, spacing and components shared by R2C Studio and pre-run alignment, so the pieces can be combined into one product.</p>
+      <div class="meta"><span>Guhan, Manman</span><span class="open">Open →</span></div>
+    </a>
+  </div>
+
+  <h2>Runs on your own computer</h2>
+  <div class="grid">
+    <a class="card local" href="https://github.com/guhanashok07/r2c-capstone/tree/main/apps/r2c-studio">
+      <span class="track">Interface</span>
+      <h3>R2C Studio app and Run Companion</h3>
+      <p>The working app that runs the real R2C pipeline, with a read-only chat assistant and an optional hosted mode with sign-in. It needs an R2C engine checkout and a model key, so it is not hosted here.</p>
+      <div class="meta"><span>Guhan</span><span class="open">Source →</span></div>
+    </a>
+    <a class="card local" href="https://github.com/guhanashok07/r2c-capstone/tree/main/engine/security-sandbox">
+      <span class="track">Engine</span>
+      <h3>Security sandbox</h3>
+      <p>Runs each step of LLM-written code in an OS-level sandbox with no network and no access to keys or private files. Tested in a fork of the R2C engine.</p>
+      <div class="meta"><span>Boyu</span><span class="open">Source →</span></div>
+    </a>
+  </div>
+
+  <footer>
+    Manman Lu, Archana Vijayan Kamath, Guhan Ashok Ganesh and Nagashree Hanumanthappa (MSPM, Tepper School of Business), with Boyu Liu and Yanze Lu (Information Networking Institute), Carnegie Mellon University. Built on <a href="https://github.com/honda-research-institute/research2code">research2code</a> by Honda Research Institute, 99P Labs.
+  </footer>
+</main>
+</body>
+</html>

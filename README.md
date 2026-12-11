@@ -6,17 +6,25 @@ R2C turns a research paper into working code. HRI's 99P Labs built and open-sour
 
 Start with the final report: [`docs/final-report/R2C Final Report.pdf`](docs/final-report/R2C%20Final%20Report.pdf). Its HTML source is in `docs/final-report/source`. The earlier Word version (`R2C Final Documentation.docx`, also as Markdown) is in the same folder. The team's Dec 1 working draft is kept unchanged next to it, and its checklist is also an appendix of the final report.
 
-## Live demos
+## Live site
 
-Each prototype is also live on its owner's GitHub Pages, so you can try it without installing anything.
+Everything that runs in a browser is hosted together at **[guhanashok07.github.io/r2c-capstone](https://guhanashok07.github.io/r2c-capstone/)**, with the final report.
 
-| Demo | Link |
-|---|---|
-| R2C Studio prototype | https://guhanashok07.github.io/r2c-frontend/ |
-| Research to Simulation | https://nagh2312.github.io/research-to-simulation/ |
-| Research to Learn by Doing | https://nagh2312.github.io/research-to-learn-by-doing/ |
-| Research to Research Gap | https://nagh2312.github.io/research-to-research-gap/ |
-| Output screen (a recorded R2C run) | https://nagh2312.github.io/r2c-output-screen/#tab=experiment |
+| Piece | Link | Owner |
+|---|---|---|
+| Final report (online and PDF) | [https://guhanashok07.github.io/r2c-capstone/report/](https://guhanashok07.github.io/r2c-capstone/report/) | Team |
+| R2C Studio prototype | [https://guhanashok07.github.io/r2c-capstone/studio/](https://guhanashok07.github.io/r2c-capstone/studio/) | Guhan, Archana |
+| Pre-run alignment: paper map | [https://guhanashok07.github.io/r2c-capstone/pre-alignment/paper-map/](https://guhanashok07.github.io/r2c-capstone/pre-alignment/paper-map/) | Manman |
+| Pre-run alignment: compare approaches | [https://guhanashok07.github.io/r2c-capstone/pre-alignment/compare-approaches/](https://guhanashok07.github.io/r2c-capstone/pre-alignment/compare-approaches/) | Manman |
+| Output screen (a recorded R2C run) | [https://guhanashok07.github.io/r2c-capstone/output-screen/](https://guhanashok07.github.io/r2c-capstone/output-screen/#tab=experiment) | Nags |
+| Research to Research Gap | [https://guhanashok07.github.io/r2c-capstone/research-gap/](https://guhanashok07.github.io/r2c-capstone/research-gap/) | Nags |
+| Research to Simulation | [https://guhanashok07.github.io/r2c-capstone/simulation/](https://guhanashok07.github.io/r2c-capstone/simulation/) | Nags |
+| Research to Learn by Doing | [https://guhanashok07.github.io/r2c-capstone/learn-by-doing/](https://guhanashok07.github.io/r2c-capstone/learn-by-doing/) | Nags |
+| Design system v0.2 | [https://guhanashok07.github.io/r2c-capstone/design-system/](https://guhanashok07.github.io/r2c-capstone/design-system/) | Guhan, Manman |
+
+The R2C Studio app and the security sandbox need an R2C engine checkout, so they are not hosted; see below for how to run them.
+
+The site is built by [`site/build.sh`](site/build.sh) and deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main`. To preview it locally, run `bash site/build.sh` and serve `_site/` with `python3 -m http.server -d _site`.
 
 ## What is in here
 
@@ -29,6 +37,8 @@ Each prototype is also live on its owner's GitHub Pages, so you can try it witho
 | [`prototypes/beyond-code/research-to-research-gap`](prototypes/beyond-code/research-to-research-gap) | Findings, limitations, research gaps and next steps from a paper | Nags | Python 3 |
 | [`prototypes/beyond-code/research-to-learn-by-doing`](prototypes/beyond-code/research-to-learn-by-doing) | Turn a method into a guided, hands-on lesson | Nags | Python 3 |
 | [`prototypes/beyond-code/output-screen-tabs`](prototypes/beyond-code/output-screen-tabs) | Extra output tabs for the R2C run viewer | Nags | An R2C engine checkout |
+| `prototypes/beyond-code/*/site` | Static builds of Nags's four prototypes, used by the live site | Nags | A browser |
+| [`site`](site) | Landing page and build script for the live site | Guhan | |
 | [`apps/r2c-studio`](apps/r2c-studio) | R2C Studio app: runs the real pipeline, chat assistant, optional hosted mode with sign-in | Guhan | An R2C engine checkout and a model key |
 | [`apps/deploy`](apps/deploy) | Fly.io deploy scripts for hosted R2C Studio | Guhan | A Fly.io account |
 | [`docs/final-report`](docs/final-report) | Final documentation | Team | |
@@ -107,12 +117,13 @@ This repository is a snapshot made on Dec 10, 2026. The original repositories ke
 | `apps/r2c-studio`, `apps/deploy` | `guhanashok07/r2c-frontend`, branch `studio-backend` at `ee7f521` |
 | `prototypes/beyond-code/research-to-*` | `nagh2312/CMU-X-research2code`, branches `redesign/rts-workbench-ui` (`8e3d4d7`), `redesign/rtrg-workbench-ui` (`d1c4581`), `redesign/rtlbd-workbench-ui` (`3aafd21`) |
 | `prototypes/beyond-code/output-screen-tabs` | `nagh2312/CMU-X-research2code`, `main` at `7244be0` |
+| `prototypes/beyond-code/*/site` | `nagh2312/research-to-research-gap` (`dbd561c`), `research-to-simulation` (`5a961a8`), `research-to-learn-by-doing` (`4746d8f`) and `r2c-output-screen` (`5ab634f`), copied Dec 11, 2026 |
 | `prototypes/pre-alignment` | Manman's design exports (paper map v1, Nov 2026; Compare approaches, Dec 4, 2026) |
 | `engine/security-sandbox` | `Ender-600/research2code`, `main` at `872e559`, diffed against `honda-research-institute/research2code` `main` |
 
 ## Team
 
-Manman Lu, Archana Vijayan Kamath, Guhan Ashok Ganesh, Nags Hanumanthappa and Boyu Liu. Contacts and roles are in the final report, section **Team & Contribution**. HRI counterpart: Ryan Lingo.
+Manman Lu, Archana Vijayan Kamath, Guhan Ashok Ganesh and Nags Hanumanthappa, with Boyu Liu and Yanze Lu from the Information Networking Institute. Contacts and roles are in the final report, section **Team & Contribution**. HRI counterpart: Ryan Lingo.
 
 ## Rules for working here
 

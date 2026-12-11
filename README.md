@@ -98,7 +98,7 @@ It opens http://127.0.0.1:5180. Add `?demo` to the address for the scripted demo
 
 | Piece | State |
 |---|---|
-| R2C Studio prototype | Complete. Live on GitHub Pages |
+| R2C Studio prototype | Complete. Live at r2c-capstone.vercel.app/studio |
 | R2C Studio app | Works locally against the real engine, with tests. Hosted mode built and tested locally, not used by real users |
 | Pre-run alignment | Prototypes and full design. The MCP plugin version is designed but not built |
 | Outputs beyond code | Prototypes on demo data. Not connected to the R2C agents |
